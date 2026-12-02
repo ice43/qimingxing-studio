@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="启明星的个人游戏开发主页。观看《灰潮远征军》实机攻略，下载 Windows 免费序章试玩。">
+  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。查看六项玩法机制与第 3、6、9 关实机，下载 Windows 免费序章试玩。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="settings.js?v=5" defer></script>
-  <script src="site.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="settings.js?v=6" defer></script>
+  <script src="site.js?v=6" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -26,8 +26,8 @@
         <span>启明星</span>
       </a>
       <nav aria-label="主导航">
-        <a href="#games">游戏介绍</a>
-        <a href="#footage">实机攻略</a>
+        <a href="#games">玩法</a>
+        <a href="#footage">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
       <a class="header-trial" href="#play">免费试玩 <span aria-hidden="true">↗</span></a>
@@ -44,12 +44,12 @@
         <div class="hero-copy">
           <p class="hero-genre">单人奇幻战棋</p>
           <h1 id="game-title">灰潮远征军</h1>
-          <p class="hero-intro">布阵迎敌，与友军协力迎战巨神。</p>
+          <p class="hero-intro">灰烛村杳无音讯。作为边境军将军雷恩哈特，你要指挥队伍穿过林道、守住誓桥，追查一枚残缺军牌背后的真相。</p>
           <div class="actions">
-            <a class="button button-gold" href="#play">下载序章 <span aria-hidden="true">↓</span></a>
+            <a class="button button-gold" id="hero-download" href="#play">下载 Windows 试玩 <span aria-hidden="true">↓</span></a>
             <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 观看实机</a>
           </div>
-          <p class="hero-platform">Windows x64 · 免费序章试玩</p>
+          <p class="hero-platform">Windows x64 · 免费试玩序章三关 <a href="#play">安装说明</a></p>
         </div>
       </div>
     </section>
@@ -58,11 +58,47 @@
       <div class="featured">
         <img class="featured-art" src="assets/greytide-cast.webp" width="1440" height="960" loading="lazy" alt="《灰潮远征军》的雷恩哈特与同行队员">
         <div class="featured-copy">
-          <h2 id="works-title">游戏介绍</h2>
-          <p>从皇家护卫雷恩哈特的回忆开始。在营地学习布阵，随队进入金殿，最后与友军协力迎战巨神。</p>
-          <a class="text-link" href="#footage">查看实机攻略 <span aria-hidden="true">↓</span></a>
+          <h2 id="works-title">在棋盘上指挥一支部队</h2>
+          <p>部署盾兵守狭口，让游侠从侧翼补位，给炮兵留出开火的位置。先看下一个行动的是谁，再决定该追击、换防，还是把技能留给下一波。</p>
+          <p>完整战役包含序章三关与正式九关。玩家从教学演练一路打到伏击护车、雪谷遭遇、双营防守和巨神终战，中途可选择完成会师、圣堂两条支线。</p>
+          <a class="text-link" id="campaign-link" href="#campaign">查看全部关卡 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <ul class="mechanics" aria-label="六项玩法机制">
+        <li><h3>元素</h3><p>火会沿草地蔓延，水能灭火。先铺水再用雷，可利用湿润衔接法术。</p></li>
+        <li><h3>速度</h3><p>先攻决定开场顺序，速度决定之后的出手节奏。敌我单位在同一条行动序列里交错行动。</p></li>
+        <li><h3>事件</h3><p>战场上护住车辆、营地和队友，可能换来后续支援。调查文书并核对证据，可影响终战的剧情分支。</p></li>
+        <li><h3>构筑</h3><p>战前选人、布阵，为不同槽位装配技能。狭口阻击、范围清敌和救援需要不同分工。</p></li>
+        <li><h3>地形</h3><p>草地可藏伏兵，墙体和狭口影响射线与通路。调整站位也要给友军留出换防和撤离空间。</p></li>
+        <li><h3>资源</h3><p>在消耗能量、使用大招前，看看下一轮是否需要救援或集中输出。双营战中还能护送补给车入营，恢复并提高营地耐久。</p></li>
+      </ul>
+      <details class="campaign-list" id="campaign">
+        <summary>序章与正式战役关卡</summary>
+        <div class="campaign-columns">
+          <div>
+            <h3>序章三关</h3>
+            <ol>
+              <li><strong>整军出征</strong> 练习部署、移动、攻击和技能。</li>
+              <li><strong>知敌而战</strong> 分辨护甲与法抗，练习水雷协作。</li>
+              <li><strong>巨神镇压</strong> 调度友军和突袭，练习攻击巨神核心。</li>
+            </ol>
+          </div>
+          <div>
+            <h3>正式九关</h3>
+            <ol>
+              <li><strong>灰潮初燃</strong> 带两名亲卫接敌，维持小队接应。</li>
+              <li><strong>烛页余光</strong> 穿过高墙防线，处理侧翼威胁与地火。</li>
+              <li><strong>暮影猎径</strong> 在林道埋伏，歼敌并保住至少一辆军用货车。</li>
+              <li><strong>霜痕断谷</strong> 应对寒甲与震地，迫使雪怪撤离。</li>
+              <li><strong>烛路·断道接防</strong> 雷恩哈特带所选友军突破狭口。</li>
+              <li><strong>誓桥·双营会师</strong> 分兵守营，接应补给车与援军。<small>可选支线</small></li>
+              <li><strong>坠翼圣堂</strong> 应对四波进攻，借水晶塔援助守住圣座。<small>可选支线</small></li>
+              <li><strong>黑暗灯塔</strong> 应对守塔法师的元素转译与成年雪怪。</li>
+              <li><strong>万烛之心</strong> 处理终战的多阶段战斗，在核心暴露时集中输出。</li>
+            </ol>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="media-band section" id="footage" aria-labelledby="footage-title">
@@ -70,6 +106,29 @@
         <div class="section-heading">
           <h2 id="footage-title">实机攻略</h2>
         </div>
+        <div class="encounters" aria-label="实机代表关卡">
+          <a href="#guide-chapters" data-guide-jump="21">
+            <img src="assets/grassfire.jpg" width="1280" height="800" loading="lazy" alt="林道草地燃起火线">
+            <span><strong>暮影猎径</strong><small>第 3 关 · 林道伏击与护车</small></span>
+          </a>
+          <a href="#guide-chapters" data-guide-jump="247.767">
+            <img src="assets/twin-camps.jpg" width="960" height="608" loading="lazy" alt="誓桥战场的营地和技能范围">
+            <span><strong>誓桥·双营会师</strong><small>第 6 关 · 双营防守与接应</small></span>
+          </a>
+          <a href="#guide-chapters" data-guide-jump="1624">
+            <img src="assets/titan-core.jpg" width="1280" height="720" loading="lazy" alt="队伍围住巨神周围的作战区域">
+            <span><strong>万烛之心</strong><small>第 9 关 · 四部位与核心窗口</small></span>
+          </a>
+        </div>
+        <details class="lesson-clip quick-clip" id="quick-clip">
+          <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
+          <div class="video-panel">
+            <video controls playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">
+              <source src="assets/gameplay.mp4" type="video/mp4">
+              <a href="assets/gameplay.mp4">打开 72 秒实机速览</a>
+            </video>
+          </div>
+        </details>
         <div class="guide-layout">
           <div class="guide-main">
             <div class="guide-screen">
@@ -84,6 +143,7 @@
               </div>
               <div class="guide-actions">
                 <a class="guide-jump" href="#guide-chapters">选章节 <span aria-hidden="true">↓</span></a>
+                <a href="#quick-clip">72 秒速览 <span aria-hidden="true">↑</span></a>
                 <a id="guide-file" class="guide-file" target="_blank" rel="noopener" hidden>打开 MP4 <span aria-hidden="true">↗</span></a>
               </div>
             </div>
@@ -102,7 +162,7 @@
                 <button type="button" data-seek="21" aria-controls="guide-video" disabled>
                   <span class="timecode">00:21</span>
                   <span>
-                    <span class="guide-chapter-title">第 3 关 · 暮影林道</span>
+                    <span class="guide-chapter-title">第 3 关 · 暮影猎径</span>
                     <span class="guide-tip">歼敌时至少保住一辆货车。优先处理能打到货车的敌人。</span>
                   </span>
                 </button>
@@ -111,7 +171,7 @@
                 <button type="button" data-seek="247.767" aria-controls="guide-video" disabled>
                   <span class="timecode">04:08</span>
                   <span>
-                    <span class="guide-chapter-title">第 6 关 · 誓桥双营会师</span>
+                    <span class="guide-chapter-title">第 6 关 · 誓桥·双营会师</span>
                     <span class="guide-tip">分兵照看两座大营，留出回援路线，及时补上受压的一侧。</span>
                   </span>
                 </button>
@@ -162,14 +222,15 @@
         <div class="trial-intro">
           <p class="trial-edition">参赛试玩版 · 免费体验</p>
           <h2 id="trial-title">Windows 试玩</h2>
-          <p>Windows x64 · 序章 1–3</p>
+          <p>Windows x64 · 序章三关 · ZIP 约 643 MB</p>
+          <p class="trial-scope">可体验部署、行动顺序、元素协作和巨神教学。上方实机攻略来自完整战役。</p>
           <div class="download-actions" id="download-actions" hidden>
             <a class="download-direct" id="download-link" hidden>
               <span><strong>直链下载 ZIP</strong><small>GitHub Releases</small></span>
               <span class="download-arrow" aria-hidden="true">↓</span>
             </a>
             <div class="baidu-option" id="baidu-option" hidden>
-              <a id="baidu-link" target="_blank" rel="noopener">百度网盘 <span class="download-arrow" aria-hidden="true">↗</span></a>
+              <a id="baidu-link" target="_blank" rel="noopener">百度网盘备选 <span class="download-arrow" aria-hidden="true">↗</span></a>
               <div class="baidu-code" id="baidu-code" hidden>
                 <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
                 <button type="button" id="copy-code">复制</button>
@@ -194,7 +255,7 @@
       <div class="shell about-grid">
         <div>
           <h2 id="about-title">关于启明星</h2>
-          <p>启明星是我的个人游戏开发代号。我目前正在制作奇幻战棋《灰潮远征军》。</p>
+          <p>我是云梦瑶，在启明星名下创作游戏。我从 Unity 战棋教程做起，后来用团结引擎开发《灰潮远征军》，主要负责策划、程序开发和实机调试。</p>
         </div>
         <div class="ai-notes">
           <h3>AI 使用说明</h3>
@@ -211,7 +272,7 @@
   <footer class="shell footer">
     <div>
       <a class="brand brand-small" href="#top"><span class="star" aria-hidden="true"></span> 启明星</a>
-      <p class="copyright">© 2026 启明星。原创内容保留权利。第三方素材按各自许可使用。</p>
+      <p class="copyright">© 2026 启明星 · 云梦瑶。第三方素材按各自许可使用。</p>
     </div>
     <div class="footer-links">
       <a class="footer-about" href="#creator">关于启明星</a>

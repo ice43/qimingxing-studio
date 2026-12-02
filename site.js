@@ -14,6 +14,7 @@ function showLink(id, address) {
 
 const settings = window.qimingxingStudio;
 const directAvailable = showLink("download-link", settings?.downloadUrl);
+if (directAvailable) showLink("hero-download", settings.downloadUrl);
 const baiduAvailable = showLink("baidu-link", settings?.baiduUrl);
 const hasDownload = directAvailable || baiduAvailable;
 document.getElementById("download-actions").hidden = !hasDownload;
@@ -43,6 +44,13 @@ if (baiduAvailable) {
   }
 }
 
+document.getElementById("campaign-link").addEventListener("click", () => {
+  document.getElementById("campaign").open = true;
+});
+document.querySelector('a[href="#quick-clip"]').addEventListener("click", () => {
+  document.getElementById("quick-clip").open = true;
+});
+
 const guide = document.getElementById("guide-video");
 const guideStatus = document.getElementById("guide-status");
 const timestamps = Array.from(document.querySelectorAll("button[data-seek]"));
@@ -60,17 +68,29 @@ if (showLink("guide-file", settings?.guideVideoUrl)) {
     }
   }
 
+  function playGuideAt(seconds, { scroll, focus }) {
+    guide.currentTime = seconds;
+    updateGuideChapter();
+    guide.play().catch(() => {});
+    if (focus) guide.focus({ preventScroll: true });
+    if (scroll) guide.scrollIntoView({ block: "start" });
+  }
+
   updateGuideChapter();
   for (const button of timestamps) {
     button.disabled = false;
     button.addEventListener("click", event => {
-      guide.currentTime = Number(button.dataset.seek);
-      updateGuideChapter();
-      guide.play().catch(() => {});
-      if (stackedGuide.matches) {
-        if (event.detail === 0) guide.focus({ preventScroll: true });
-        guide.scrollIntoView({ block: "start" });
-      }
+      playGuideAt(Number(button.dataset.seek), {
+        scroll: stackedGuide.matches,
+        focus: stackedGuide.matches && event.detail === 0
+      });
+    });
+  }
+  for (const encounter of document.querySelectorAll("a[data-guide-jump]")) {
+    encounter.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      playGuideAt(Number(encounter.dataset.guideJump), { scroll: true, focus: event.detail === 0 });
     });
   }
   guide.addEventListener("timeupdate", updateGuideChapter);
