@@ -1,0 +1,4 @@
+window.qimingxingStudio = {
+  downloadUrl: "",
+  baiduUrl: ""
+};
