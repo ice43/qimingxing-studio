@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="启明星官网。观看《灰潮远征军》42 分钟实机攻略，下载 Windows 免费序章试玩。">
+  <meta name="description" content="启明星的个人游戏开发主页。观看《灰潮远征军》实机攻略，下载 Windows 免费序章试玩。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="settings.js?v=3" defer></script>
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="settings.js?v=4" defer></script>
+  <script src="site.js?v=4" defer></script>
   <title>启明星</title>
 </head>
 <body>
@@ -28,7 +28,7 @@
       <nav aria-label="主导航">
         <a href="#games">游戏作品</a>
         <a href="#footage">实机攻略</a>
-        <a href="#creator">关于</a>
+        <a class="nav-about" href="#creator">关于</a>
       </nav>
       <a class="header-trial" href="#play">免费试玩 <span aria-hidden="true">↗</span></a>
     </div>
@@ -44,9 +44,9 @@
         <div class="hero-copy">
           <h1 id="studio-title">启明星</h1>
           <div class="hero-divider" aria-hidden="true"></div>
-          <p class="hero-intro">独立游戏创作，专注奇幻战棋。</p>
+          <p class="hero-intro">《灰潮远征军》 · 奇幻战棋</p>
           <div class="actions">
-            <a class="button button-gold" href="#games">探索作品 <span aria-hidden="true">↓</span></a>
+            <a class="button button-gold" href="#play">下载序章 <span aria-hidden="true">↓</span></a>
             <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 实机攻略</a>
           </div>
         </div>
@@ -132,19 +132,51 @@
                 <p>42 分 47 秒 · 攻略字幕 · 实机 1.25 倍速</p>
                 <p id="guide-status" role="status">完整版视频正在发布。</p>
               </div>
-              <a id="guide-file" class="guide-file" hidden>打开 MP4 <span aria-hidden="true">↗</span></a>
+              <div class="guide-actions">
+                <a class="guide-jump" href="#guide-chapters">选章节 <span aria-hidden="true">↓</span></a>
+                <a id="guide-file" class="guide-file" target="_blank" rel="noopener" hidden>打开 MP4 <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
             <p class="video-credits">配乐含 HorrorPen 的《Winds Of Stories》。<a href="https://opengameart.org/content/winds-of-stories">曲目来源</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
           </div>
-          <div class="guide-chapters">
-            <h3>视频章节</h3>
+          <section class="guide-chapters" id="guide-chapters" aria-labelledby="guide-chapters-title">
+            <h3 id="guide-chapters-title">视频章节</h3>
             <ol>
-              <li><button type="button" data-seek="0" disabled><span class="timecode">00:00</span><span>玩法与目标说明</span></button></li>
-              <li><button type="button" data-seek="21" disabled><span class="timecode">00:21</span><span>第 3 关 · 暮影林道</span></button><p>歼敌时至少保住一辆货车。优先处理能打到货车的敌人。</p></li>
-              <li><button type="button" data-seek="247.767" disabled><span class="timecode">04:08</span><span>第 6 关 · 誓桥双营会师</span></button><p>分兵照看两座大营，留出回援路线，及时补上受压的一侧。</p></li>
-              <li><button type="button" data-seek="1624" disabled><span class="timecode">27:04</span><span>第 9 关 · 万烛之心</span></button><p>先破坏保护核心的部位，出现「击破·承伤×3」时再集中输出。</p></li>
+              <li>
+                <button type="button" data-seek="0" aria-controls="guide-video" disabled>
+                  <span class="timecode">00:00</span>
+                  <span class="guide-chapter-title">玩法与目标说明</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-seek="21" aria-controls="guide-video" disabled>
+                  <span class="timecode">00:21</span>
+                  <span>
+                    <span class="guide-chapter-title">第 3 关 · 暮影林道</span>
+                    <span class="guide-tip">歼敌时至少保住一辆货车。优先处理能打到货车的敌人。</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-seek="247.767" aria-controls="guide-video" disabled>
+                  <span class="timecode">04:08</span>
+                  <span>
+                    <span class="guide-chapter-title">第 6 关 · 誓桥双营会师</span>
+                    <span class="guide-tip">分兵照看两座大营，留出回援路线，及时补上受压的一侧。</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-seek="1624" aria-controls="guide-video" disabled>
+                  <span class="timecode">27:04</span>
+                  <span>
+                    <span class="guide-chapter-title">第 9 关 · 万烛之心</span>
+                    <span class="guide-tip">先破坏保护核心的部位，出现「击破·承伤×3」时再集中输出。</span>
+                  </span>
+                </button>
+              </li>
             </ol>
-          </div>
+          </section>
         </div>
         <details class="lesson-clip" id="lesson-clip">
           <summary>序章技能演示 <span>22 秒</span></summary>
@@ -181,18 +213,30 @@
           <p class="trial-edition">参赛试玩版 · 免费体验</p>
           <h2 id="trial-title">Windows 试玩</h2>
           <p>Windows x64 · 序章 1–3</p>
-          <div class="actions download-actions">
-            <a class="button button-gold" id="download-link" hidden>直链下载 ZIP <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" id="baidu-link" hidden>百度网盘 <span aria-hidden="true">↗</span></a>
+          <div class="download-actions" id="download-actions" hidden>
+            <a class="download-direct" id="download-link" hidden>
+              <span><strong>直链下载 ZIP</strong><small>GitHub Releases</small></span>
+              <span class="download-arrow" aria-hidden="true">↓</span>
+            </a>
+            <div class="baidu-option" id="baidu-option" hidden>
+              <a id="baidu-link" target="_blank" rel="noopener">百度网盘 <span class="download-arrow" aria-hidden="true">↗</span></a>
+              <div class="baidu-code" id="baidu-code" hidden>
+                <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
+                <button type="button" id="copy-code">复制</button>
+                <p class="visually-hidden" id="copy-status" role="status"></p>
+              </div>
+            </div>
           </div>
           <p class="download-status" id="download-status">试玩下载链接待发布。</p>
-          <p class="download-status" id="baidu-status" hidden>百度网盘分享待生成。</p>
         </div>
-        <ol class="launch-steps">
-          <li>下载后完整解压 ZIP。</li>
-          <li>双击游戏目录里的 <code>Greytide-Prologue.exe</code>。</li>
-          <li>在主菜单选择「开始序章试玩」。</li>
-        </ol>
+        <div class="trial-instructions">
+          <h3>启动游戏</h3>
+          <ol class="launch-steps">
+            <li>下载后完整解压 ZIP。</li>
+            <li>双击游戏目录里的 <code>Greytide-Prologue.exe</code>。</li>
+            <li>在主菜单选择「开始序章试玩」。</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -200,7 +244,7 @@
       <div class="shell about-grid">
         <div>
           <h2 id="about-title">关于启明星</h2>
-          <p>云梦瑶从 Unity 战棋教程入门，使用团结引擎开发《灰潮远征军》，主要负责玩法设计、程序开发和实机调试。</p>
+          <p>启明星是我的个人游戏开发代号。我目前正在制作奇幻战棋《灰潮远征军》。</p>
         </div>
         <div class="ai-notes">
           <h3>AI 使用说明</h3>
@@ -219,7 +263,10 @@
       <a class="brand brand-small" href="#top"><span class="star" aria-hidden="true"></span> 启明星</a>
       <p class="copyright">© 2026 启明星。原创内容保留权利。第三方素材按各自许可使用。</p>
     </div>
-    <a class="back-to-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    <div class="footer-links">
+      <a class="footer-about" href="#creator">关于启明星</a>
+      <a class="back-to-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 </body>
 </html>
