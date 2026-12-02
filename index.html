@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
-  <meta property="og:title" content="启明星">
+  <meta property="og:title" content="灰潮远征军 · 启明星">
   <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》，开放 Windows 序章试玩。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="settings.js?v=4" defer></script>
-  <script src="site.js?v=4" defer></script>
-  <title>启明星</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="settings.js?v=5" defer></script>
+  <script src="site.js?v=5" defer></script>
+  <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -26,7 +26,7 @@
         <span>启明星</span>
       </a>
       <nav aria-label="主导航">
-        <a href="#games">游戏作品</a>
+        <a href="#games">游戏介绍</a>
         <a href="#footage">实机攻略</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
@@ -35,82 +35,32 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="studio-title">
+    <section class="hero" aria-labelledby="game-title">
       <picture class="hero-art">
         <source media="(max-width: 620px)" srcset="assets/studio-hero-mobile.webp">
         <img src="assets/studio-hero.webp" width="2200" height="1238" alt="" fetchpriority="high">
       </picture>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <h1 id="studio-title">启明星</h1>
-          <div class="hero-divider" aria-hidden="true"></div>
-          <p class="hero-intro">《灰潮远征军》 · 奇幻战棋</p>
+          <p class="hero-genre">单人奇幻战棋</p>
+          <h1 id="game-title">灰潮远征军</h1>
+          <p class="hero-intro">布阵迎敌，与友军协力迎战巨神。</p>
           <div class="actions">
             <a class="button button-gold" href="#play">下载序章 <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 实机攻略</a>
+            <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 观看实机</a>
           </div>
+          <p class="hero-platform">Windows x64 · 免费序章试玩</p>
         </div>
-        <a class="art-credit" href="#games">《灰潮远征军》游戏原画 <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
     <section class="shell section works" id="games" aria-labelledby="works-title">
-      <div class="section-heading">
-        <h2 id="works-title">游戏作品</h2>
-      </div>
-
-      <article class="featured" aria-labelledby="game-title">
+      <div class="featured">
         <img class="featured-art" src="assets/greytide-cast.webp" width="1440" height="960" loading="lazy" alt="《灰潮远征军》的雷恩哈特与同行队员">
         <div class="featured-copy">
-          <p class="game-meta">单人奇幻战棋 <span aria-hidden="true">·</span> Windows</p>
-          <h3 id="game-title">灰潮远征军</h3>
+          <h2 id="works-title">游戏介绍</h2>
           <p>从皇家护卫雷恩哈特的回忆开始。在营地学习布阵，随队进入金殿，最后与友军协力迎战巨神。</p>
-          <div class="actions">
-            <a class="button button-gold" href="#play">序章试玩 <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="#gameplay">探索序章</a>
-          </div>
-        </div>
-      </article>
-
-    </section>
-
-    <section class="tactics-band section" id="gameplay" aria-labelledby="tactics-title">
-      <div class="shell">
-        <div class="section-heading"><h2 id="tactics-title">三段序章</h2></div>
-        <div class="chapter-tabs" role="tablist" aria-labelledby="tactics-title" hidden>
-          <button type="button" role="tab" id="tab-camp" aria-selected="true" aria-controls="chapter-camp"><span>序章 1</span>接应营地</button>
-          <button type="button" role="tab" id="tab-palace" aria-selected="false" aria-controls="chapter-palace" tabindex="-1"><span>序章 2</span>龙誓金殿</button>
-          <button type="button" role="tab" id="tab-titan" aria-selected="false" aria-controls="chapter-titan" tabindex="-1"><span>序章 3</span>巨神镇压</button>
-        </div>
-        <div class="chapter-panels">
-          <article class="chapter-panel" id="chapter-camp" aria-label="序章 1 接应营地">
-            <a class="image-link" href="assets/prologue-camp.webp" aria-label="查看营地教学画面">
-              <img src="assets/prologue-camp.webp" width="1280" height="720" loading="lazy" alt="维尔兰在营地示范龙翼俯冲的攻击范围">
-            </a>
-            <div class="chapter-copy">
-              <h3>接应营地</h3>
-              <p>跟随维尔兰练习部署、移动和出手，随后接应补给车并击退敌军。</p>
-              <a class="text-link" href="#lesson-clip">观看技能演示 <span aria-hidden="true">↘</span></a>
-            </div>
-          </article>
-          <article class="chapter-panel" id="chapter-palace" aria-label="序章 2 龙誓金殿">
-            <a class="image-link" href="assets/prologue-palace.webp" aria-label="查看龙誓金殿场景">
-              <img src="assets/prologue-palace.webp" width="1280" height="720" loading="lazy" alt="龙誓金殿的金色石柱、旗帜与地毯">
-            </a>
-            <div class="chapter-copy">
-              <h3>龙誓金殿</h3>
-              <p>在金殿学习判断法术伤害和目标范围，运用不同法术推进战斗。</p>
-            </div>
-          </article>
-          <article class="chapter-panel" id="chapter-titan" aria-label="序章 3 巨神镇压">
-            <a class="image-link" href="assets/prologue-titan.webp" aria-label="查看序章巨神战实机大图">
-              <img src="assets/prologue-titan.webp" width="1280" height="720" loading="lazy" alt="序章巨神战的阵地、友军和行动顺序栏">
-            </a>
-            <div class="chapter-copy">
-              <h3>巨神镇压</h3>
-              <p>装配「指挥友军」，把握行动顺序，合力进攻巨神。</p>
-            </div>
-          </article>
+          <a class="text-link" href="#footage">查看实机攻略 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -118,7 +68,7 @@
     <section class="media-band section" id="footage" aria-labelledby="footage-title">
       <div class="shell">
         <div class="section-heading">
-          <h2 id="footage-title">实机与攻略</h2>
+          <h2 id="footage-title">实机攻略</h2>
         </div>
         <div class="guide-layout">
           <div class="guide-main">

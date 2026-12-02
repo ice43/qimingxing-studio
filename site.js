@@ -43,47 +43,6 @@ if (baiduAvailable) {
   }
 }
 
-const chapterList = document.querySelector(".chapter-tabs");
-const chapters = Array.from(chapterList.querySelectorAll('[role="tab"]'), tab => ({
-  tab,
-  panel: document.getElementById(tab.getAttribute("aria-controls"))
-}));
-
-function selectChapter(selected) {
-  for (const chapter of chapters) {
-    const active = chapter === selected;
-    chapter.tab.setAttribute("aria-selected", String(active));
-    chapter.tab.tabIndex = active ? 0 : -1;
-    chapter.panel.hidden = !active;
-  }
-}
-
-for (const [index, chapter] of chapters.entries()) {
-  chapter.panel.setAttribute("role", "tabpanel");
-  chapter.panel.setAttribute("aria-labelledby", chapter.tab.id);
-  chapter.tab.addEventListener("click", () => selectChapter(chapter));
-  chapter.tab.addEventListener("keydown", event => {
-    const targets = {
-      ArrowLeft: (index - 1 + chapters.length) % chapters.length,
-      ArrowRight: (index + 1) % chapters.length,
-      Home: 0,
-      End: chapters.length - 1
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    const next = chapters[targets[event.key]];
-    selectChapter(next);
-    next.tab.focus();
-  });
-}
-
-selectChapter(chapters[0]);
-chapterList.hidden = false;
-
-document.querySelector('a[href="#lesson-clip"]').addEventListener("click", () => {
-  document.getElementById("lesson-clip").open = true;
-});
-
 const guide = document.getElementById("guide-video");
 const guideStatus = document.getElementById("guide-status");
 const timestamps = Array.from(document.querySelectorAll("button[data-seek]"));
