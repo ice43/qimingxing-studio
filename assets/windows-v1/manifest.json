@@ -1,0 +1,202 @@
+{
+  "name": "Greytide-Prologue-Windows-x64.zip",
+  "bytes": 642646097,
+  "sha256": "10bc8391864046e14df9b707fda079c6dd58393a1d3c3b109f282ca53ab57b69",
+  "parts": [
+    {
+      "file": "part-01.bin",
+      "bytes": 16777216,
+      "sha256": "9b705d1ff309897daab180a6eeb8c7bf15bd9948a256e2d2a65f1e3f211685cd"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 16777216,
+      "sha256": "0568aa7c3bde53011731dc37016a8821f3d2ab4792ef417e3f1c64de6932ef7c"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 16777216,
+      "sha256": "1a2d5c8dd3da8f09b1cc895e0474072d8c4f94760b92ef6f3bcd675de6d485f4"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 16777216,
+      "sha256": "cb7d7dee23aee1bc8e6e84739356526a3e18eb9920c76b966c7467b61dc7c137"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 16777216,
+      "sha256": "4042cf870fad34a52f9e3a0fc661063b94eb087fe4eeeca4653cd0100feaf399"
+    },
+    {
+      "file": "part-06.bin",
+      "bytes": 16777216,
+      "sha256": "64e686fd481540644719f8ef2f09cb69f836bcc4bb8242cb231084884d030a5d"
+    },
+    {
+      "file": "part-07.bin",
+      "bytes": 16777216,
+      "sha256": "988e57a02f48108be91bfad759ac9c1e3134ab8ad94f832c2693d1695fe85075"
+    },
+    {
+      "file": "part-08.bin",
+      "bytes": 16777216,
+      "sha256": "08759e231229d46376d2a86bcf0577277bd38cffe9673e98bc4a7347ff43d822"
+    },
+    {
+      "file": "part-09.bin",
+      "bytes": 16777216,
+      "sha256": "88d35d41b2a10e785f5f111ff9f044dc4e9bc7a8cc408ce4d2f005fe639e0b2a"
+    },
+    {
+      "file": "part-10.bin",
+      "bytes": 16777216,
+      "sha256": "6c81ce6fe29e37457d1dbe9045a7a94a3a93b62f2714a293259747d6548580eb"
+    },
+    {
+      "file": "part-11.bin",
+      "bytes": 16777216,
+      "sha256": "0fcbf24d99e824a0999bbfd6804e7a6999ff8bc6a75f18024bdf57285209411c"
+    },
+    {
+      "file": "part-12.bin",
+      "bytes": 16777216,
+      "sha256": "0f70ac14d247b590671bb32ddd0a3fd549cf37ad7326b968bfae2d4fcfed9ac8"
+    },
+    {
+      "file": "part-13.bin",
+      "bytes": 16777216,
+      "sha256": "16ae9839186b7444d9e54251434dba93ffde7efbcc02a10a2b16dca614a8958f"
+    },
+    {
+      "file": "part-14.bin",
+      "bytes": 16777216,
+      "sha256": "95ed4f0f90fda1e2508735265d48b80467e713478a5510488d4ef6a424d74d12"
+    },
+    {
+      "file": "part-15.bin",
+      "bytes": 16777216,
+      "sha256": "fd6b1b5b737a3539fb770c76c5fc895bdeb8dd44aef8970a88997978a7a9099e"
+    },
+    {
+      "file": "part-16.bin",
+      "bytes": 16777216,
+      "sha256": "c594dcf19def9d93edaa2f02dd3db4d23b044656d92ef49bfc7166d1c180bd76"
+    },
+    {
+      "file": "part-17.bin",
+      "bytes": 16777216,
+      "sha256": "a2dc70c8856d694b03d49c2976d13e9e6374d3fdfca22a10cb1971d6fd5c4314"
+    },
+    {
+      "file": "part-18.bin",
+      "bytes": 16777216,
+      "sha256": "0f4f5405288521ac3f35e039966e89376c79f1a8aef4343f6949733338cfaf7f"
+    },
+    {
+      "file": "part-19.bin",
+      "bytes": 16777216,
+      "sha256": "20b93f7a72472b90a0911a2a9152a00b20d0d96b769e8f2b2209e0ea81c0962e"
+    },
+    {
+      "file": "part-20.bin",
+      "bytes": 16777216,
+      "sha256": "94972b3a0ce239956446522e54d842c2cd051c4a97b5425f39df03cbd79494b4"
+    },
+    {
+      "file": "part-21.bin",
+      "bytes": 16777216,
+      "sha256": "9f21c53b2997a55f4e2fe44f2135c1a4f9459fa13b42421c96311cc0fc3e2f6c"
+    },
+    {
+      "file": "part-22.bin",
+      "bytes": 16777216,
+      "sha256": "e23fed30cd976a7ece54bb7498476ed2002d6e7cef42a212a07009b2029960de"
+    },
+    {
+      "file": "part-23.bin",
+      "bytes": 16777216,
+      "sha256": "1f257703da2b7d7d602251fdb4af75d26d261c5a51737d0f337a8b00202ee939"
+    },
+    {
+      "file": "part-24.bin",
+      "bytes": 16777216,
+      "sha256": "9f152cce6d5ac66c03da6c7fc2c69c9f0e1b17f4e7eb06d8bc02d28093349023"
+    },
+    {
+      "file": "part-25.bin",
+      "bytes": 16777216,
+      "sha256": "e136c004605d337c95be489d6afdda486506de778224fd05b3f718cb78d3552f"
+    },
+    {
+      "file": "part-26.bin",
+      "bytes": 16777216,
+      "sha256": "c6efcb712854e368a87055f0f4b0c89492f327c9ba6122ab8745a741fa9ee3ac"
+    },
+    {
+      "file": "part-27.bin",
+      "bytes": 16777216,
+      "sha256": "25f64497d6dc17228a837153f9293131500715c943a8810d2a95567f0c9fc011"
+    },
+    {
+      "file": "part-28.bin",
+      "bytes": 16777216,
+      "sha256": "0b7448b549297797e4eb6529e3dbb09f4b483006c054784f51ea5ac7f7c1c8d7"
+    },
+    {
+      "file": "part-29.bin",
+      "bytes": 16777216,
+      "sha256": "730e7eaaa6a1011bca84844c5d7b9e4227e4005897fa4e1cb9fe5c4fa59ed245"
+    },
+    {
+      "file": "part-30.bin",
+      "bytes": 16777216,
+      "sha256": "0cb70a008a144e8e6ea732d9857f71fd186b93aed4144aa4491c072ec4c4ff41"
+    },
+    {
+      "file": "part-31.bin",
+      "bytes": 16777216,
+      "sha256": "fd47388317f606c899715c86eb27c337dd68618b4dd2cecf5f39464d294c9b6a"
+    },
+    {
+      "file": "part-32.bin",
+      "bytes": 16777216,
+      "sha256": "07290112a15b0ad351ae26fd377c1b775ea1b754edd3b2cd06d321eba745448b"
+    },
+    {
+      "file": "part-33.bin",
+      "bytes": 16777216,
+      "sha256": "3388734bee194051d24d7323108586097e7bf13a9a01578db99da4691d398335"
+    },
+    {
+      "file": "part-34.bin",
+      "bytes": 16777216,
+      "sha256": "30f14b3e6cbdec830afce7d47d9a97289468c48c0de48f92cf7e21ba8ad6a3cf"
+    },
+    {
+      "file": "part-35.bin",
+      "bytes": 16777216,
+      "sha256": "ccac5be7f91cf7cb7c10b94b5b2afa4a6d8a7ca81930a5e4594696a2c1224f73"
+    },
+    {
+      "file": "part-36.bin",
+      "bytes": 16777216,
+      "sha256": "77b8e64e1daed3e18a403445afa1c6783b4a0e1c8cf3c7052efec56ab4012f1a"
+    },
+    {
+      "file": "part-37.bin",
+      "bytes": 16777216,
+      "sha256": "4faeb108c536f5fcb36e32e272e0e3b77e808c26cc9de0aa1013928e09192263"
+    },
+    {
+      "file": "part-38.bin",
+      "bytes": 16777216,
+      "sha256": "f471930d250e59e269c2650f08cfc5c5bb54838557b0c676b31d4982d1ecee0a"
+    },
+    {
+      "file": "part-39.bin",
+      "bytes": 5111889,
+      "sha256": "fa9cf7d1b7fb68eb624c50b430e7138f9b42b067c6c15752fc997e44f66bc1a9"
+    }
+  ]
+}
