@@ -250,7 +250,7 @@ nav a:hover, .back-to-top:hover { color: var(--gold); }
   justify-content: space-between;
   align-items: center;
   gap: 12px 24px;
-  margin-bottom: 24px;
+  margin: 12px 0 24px;
   padding: 16px 20px;
   border: 1px solid var(--line);
   background: var(--raised);
@@ -259,6 +259,14 @@ nav a:hover, .back-to-top:hover { color: var(--gold); }
 .footage-download p { margin-top: 4px; color: var(--muted); font-size: .9rem; }
 .footage-download code { color: var(--ivory); overflow-wrap: anywhere; }
 .footage-download .button { min-height: 44px; white-space: nowrap; }
+.footage-download-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.footage-download button { cursor: pointer; }
+.footage-download button:disabled { opacity: .58; cursor: wait; }
+.windows-progress { flex: 1 1 100%; }
+.windows-progress progress { width: 100%; height: 12px; accent-color: var(--gold); }
+.windows-progress p { margin-block: 8px; }
+#footage-download-title { scroll-margin-top: calc(var(--header) + 12px); }
+.quick-clip .video-panel video { display: block; max-height: 58vh; }
 h2 { font-size: clamp(2.05rem, 4.45vw, 3.95rem); letter-spacing: .01em; }
 .featured {
   display: grid;

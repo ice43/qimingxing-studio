@@ -12,9 +12,10 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script src="settings.js?v=9" defer></script>
   <script src="site.js?v=8" defer></script>
+  <script src="windows-download.js?v=1" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -106,12 +107,30 @@
         <div class="section-heading">
           <h2 id="footage-title">实机攻略</h2>
         </div>
+        <details class="lesson-clip quick-clip" id="quick-clip" open>
+          <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
+          <div class="video-panel">
+            <video controls playsinline webkit-playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">
+              <source src="assets/gameplay.mp4" type="video/mp4">
+              <a href="assets/gameplay.mp4">打开 72 秒实机速览</a>
+            </video>
+          </div>
+        </details>
         <aside class="footage-download" aria-labelledby="footage-download-title">
           <div>
             <h3 id="footage-download-title">Windows 序章试玩下载</h3>
-            <p>百度网盘提取码 <code>ng89</code>。下载后完整解压，再打开 <code>Greytide-Prologue.exe</code>。</p>
+            <p>约 643 MB。完整解压后运行 <code>Greytide-Prologue.exe</code>。</p>
+            <p>百度网盘提取码 <code>ng89</code>。<a href="assets/greytide-trial-guide.pdf">安装与评审指南（PDF）</a></p>
           </div>
-          <a class="button button-gold" href="https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89" target="_blank" rel="noopener">百度网盘下载</a>
+          <div class="footage-download-actions">
+            <button class="button button-gold" id="windows-fast-button" type="button" hidden>快速下载 Windows ZIP</button>
+            <a class="button button-outline" href="https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89" target="_blank" rel="noopener">百度网盘下载</a>
+          </div>
+          <div class="windows-progress" id="windows-progress" hidden>
+            <progress id="windows-progress-bar" aria-label="下载进度" value="0" max="100"></progress>
+            <p id="windows-progress-message" role="status"></p>
+            <button class="button button-outline" id="windows-cancel-button" type="button">取消下载</button>
+          </div>
         </aside>
         <div class="encounters" aria-label="实机代表关卡">
           <a href="#guide-chapters" data-guide-jump="21">
@@ -127,15 +146,6 @@
             <span><strong>万烛之心</strong><small>第 9 关 · 四部位与核心窗口</small></span>
           </a>
         </div>
-        <details class="lesson-clip quick-clip" id="quick-clip">
-          <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
-          <div class="video-panel">
-            <video controls playsinline webkit-playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">
-              <source src="assets/gameplay.mp4" type="video/mp4">
-              <a href="assets/gameplay.mp4">打开 72 秒实机速览</a>
-            </video>
-          </div>
-        </details>
         <div class="guide-layout">
           <div class="guide-main">
             <div class="guide-screen">
@@ -239,7 +249,7 @@
           <p class="trial-scope">可体验部署、行动顺序、元素协作和巨神教学。上方实机攻略来自完整战役。</p>
           <p class="trial-scope" id="trial-wechat" hidden>微信内可点右上角菜单，选择「在浏览器打开」后再下载。</p>
           <p><a class="trial-video-link" href="assets/greytide-trial-guide.pdf">打开试玩安装与评审指南（PDF）</a></p>
-          <p class="trial-scope">转发请用<a href="https://ice43.github.io/qimingxing-studio/#play">官网试玩页</a>。Windows 可优先用百度网盘，连接 GitHub 正常时也可直接下载。</p>
+          <p class="trial-scope">转发请用<a href="https://ice43.github.io/qimingxing-studio/#play">官网试玩页</a>。Windows 可使用浏览器快速下载或百度网盘。</p>
           <noscript>
             <p><a href="https://github.com/ice43/qimingxing-studio/releases/tag/greytide-prologue-v1.0">在发布页选择 Windows ZIP 或 Android APK</a></p>
             <p><a href="https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89">Windows 百度网盘下载</a> · 提取码 ng89</p>
@@ -249,6 +259,7 @@
           <section class="trial-instructions" id="trial-windows" aria-labelledby="trial-windows-title">
             <h3 id="trial-windows-title">Windows 电脑版</h3>
             <p class="platform-meta">Windows x64 · ZIP 约 643 MB</p>
+            <p><a class="trial-video-link" href="#footage-download-title">打开浏览器快速下载</a></p>
             <div class="download-actions" id="download-actions" hidden>
               <div class="baidu-option" id="baidu-option" hidden>
                 <a id="baidu-link" target="_blank" rel="noopener">百度网盘下载 <span class="download-arrow" aria-hidden="true">↗</span></a>
