@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。查看实机攻略、序章试玩下载和各设备的安装说明。">
+  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。查看正式战役全部九关的通关目标、机制和实战攻略，以及序章试玩下载。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script src="settings.js?v=12" defer></script>
-  <script src="site.js?v=8" defer></script>
+  <script src="site.js?v=9" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=1" defer></script>
   <title>灰潮远征军 · 启明星</title>
@@ -29,6 +29,7 @@
       </a>
       <nav aria-label="主导航">
         <a href="#games">玩法</a>
+        <a class="nav-campaign" href="#campaign">攻略</a>
         <a href="#footage">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
@@ -63,7 +64,7 @@
           <h2 id="works-title">在棋盘上指挥一支部队</h2>
           <p>部署盾兵守狭口，让游侠从侧翼补位，给炮兵留出开火的位置。先看下一个行动的是谁，再决定该追击、换防，还是把技能留给下一波。</p>
           <p>完整战役包含序章三关与正式九关。玩家从教学演练一路打到伏击护车、雪谷遭遇、双营防守和巨神终战，中途可选择完成会师、圣堂两条支线。</p>
-          <a class="text-link" id="campaign-link" href="#campaign">查看全部关卡 <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#campaign">查看九关攻略 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <ul class="mechanics" aria-label="六项玩法机制">
@@ -74,33 +75,221 @@
         <li><h3>地形</h3><p>草地可藏伏兵，墙体和狭口影响射线与通路。调整站位也要给友军留出换防和撤离空间。</p></li>
         <li><h3>资源</h3><p>在消耗能量、使用大招前，看看下一轮是否需要救援或集中输出。双营战中还能护送补给车入营，恢复并提高营地耐久。</p></li>
       </ul>
-      <details class="campaign-list" id="campaign">
-        <summary>序章与正式战役关卡</summary>
-        <div class="campaign-columns">
-          <div>
-            <h3>序章三关</h3>
-            <ol>
-              <li><strong>整军出征</strong> 练习部署、移动、攻击和技能。</li>
-              <li><strong>知敌而战</strong> 分辨护甲与法抗，练习水雷协作。</li>
-              <li><strong>巨神镇压</strong> 调度友军和突袭，练习攻击巨神核心。</li>
-            </ol>
-          </div>
-          <div>
-            <h3>正式九关</h3>
-            <ol>
-              <li><strong>灰潮初燃</strong> 带两名亲卫接敌，维持小队接应。</li>
-              <li><strong>烛页余光</strong> 穿过高墙防线，处理侧翼威胁与地火。</li>
-              <li><strong>暮影猎径</strong> 在林道埋伏，歼敌并保住至少一辆军用货车。</li>
-              <li><strong>霜痕断谷</strong> 应对寒甲与震地，迫使雪怪撤离。</li>
-              <li><strong>烛路·断道接防</strong> 雷恩哈特带所选友军突破狭口。</li>
-              <li><strong>誓桥·双营会师</strong> 分兵守营，接应补给车与援军。<small>可选支线</small></li>
-              <li><strong>坠翼圣堂</strong> 应对四波进攻，借水晶塔援助守住圣座。<small>可选支线</small></li>
-              <li><strong>黑暗灯塔</strong> 应对守塔法师的元素转译与成年雪怪。</li>
-              <li><strong>万烛之心</strong> 处理终战的多阶段战斗，在核心暴露时集中输出。</li>
-            </ol>
-          </div>
+    </section>
+
+    <section class="campaign section" id="campaign" aria-labelledby="campaign-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="campaign-title">九关攻略</h2>
         </div>
-      </details>
+        <p class="campaign-intro">查阅正式战役各关的通关目标、独有机制和实战打法。第 6、7 关可选，完成支线可获得后续支援或解锁角色形态。</p>
+        <ol class="campaign-index" aria-label="跳转到指定关卡">
+          <li><a href="#chapter-1" aria-label="第 1 关 灰潮初燃">01</a></li>
+          <li><a href="#chapter-2" aria-label="第 2 关 烛页余光">02</a></li>
+          <li><a href="#chapter-3" aria-label="第 3 关 暮影猎径">03</a></li>
+          <li><a href="#chapter-4" aria-label="第 4 关 霜痕断谷">04</a></li>
+          <li><a href="#chapter-5" aria-label="第 5 关 烛路·断道接防">05</a></li>
+          <li><a href="#chapter-6" aria-label="第 6 关 誓桥·双营会师">06</a></li>
+          <li><a href="#chapter-7" aria-label="第 7 关 坠翼圣堂">07</a></li>
+          <li><a href="#chapter-8" aria-label="第 8 关 黑暗灯塔">08</a></li>
+          <li><a href="#chapter-9" aria-label="第 9 关 万烛之心">09</a></li>
+        </ol>
+
+        <div class="campaign-grid">
+          <article class="mission" id="chapter-1" aria-labelledby="chapter-1-title">
+            <img class="mission-image" src="assets/campaign/chapter-01.webp" width="800" height="450" loading="lazy" decoding="async" alt="雷恩哈特与两位亲卫在灰烛村哨站迎击亡灵">
+            <div class="mission-body">
+              <p class="mission-number">第 1 关</p>
+              <h3 id="chapter-1-title">灰潮初燃</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>带霍恩和洛克突破村口，消灭全部敌军。</dd></div>
+                <div><dt>机制</dt><dd>雷恩哈特与两位亲卫小队接战。主路和侧巷都能走，狭口适合分批接敌。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>开局把敌方先头引到路口，让两位亲卫保持能接应的距离。雷恩哈特移动后要留出回撤路径。</li>
+                  <li>按行动条先处理即将出手、又够得到我方的敌人。暂时打不到人的残兵可以留到下一轮。</li>
+                  <li>想保留亲卫后续随队资格，霍恩和洛克需要在第 1 至 4 关逐关参战并存活通关。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-2" aria-labelledby="chapter-2-title">
+            <img class="mission-image" src="assets/campaign/chapter-02.webp" width="800" height="450" loading="lazy" decoding="async" alt="烛典藏所的高墙隔开庭院和书廊">
+            <div class="mission-body">
+              <p class="mission-number">第 2 关</p>
+              <h3 id="chapter-2-title">烛页余光</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>突破藏所外围防线，歼灭敌军并保护可控队伍。</dd></div>
+                <div><dt>机制</dt><dd>高墙影响射线与法术威力。蓝焰图腾和夜裔猎杀者会压缩后排的安全站位。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>让雷恩哈特卡住能通往后排的侧路。猎杀者下一次行动能接近烛典术士时，优先拦截。</li>
+                  <li>烛典站在能支援前排、身后有退格的位置。遇到高墙干扰先换角度，等队伍安全再拆图腾。</li>
+                  <li>面对厚甲可用法术或水火配合，高法抗目标交给物理输出。战场安全后实际调查文书，留下线索记录。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-3" aria-labelledby="chapter-3-title">
+            <img class="mission-image" src="assets/campaign/chapter-03.webp" width="800" height="450" loading="lazy" decoding="async" alt="暮影林道上的草地燃起一道火线">
+            <div class="mission-body">
+              <p class="mission-number">第 3 关</p>
+              <h3 id="chapter-3-title">暮影猎径</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>伏击运输队，清场并保住至少一辆货车。</dd></div>
+                <div><dt>机制</dt><dd>先选埋伏点，等车队入场后发动突袭。火沿草地蔓延，水能扑灭草火。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>部署时让主力拦住靠近货车的路线，另一侧留机动手补位。确认车队入场后点「发动突袭」，趁敌人空过一次自然行动开打。</li>
+                  <li>先清能打到货车的突进和远程。用火逼出草地中的敌人前，先看火势会不会蔓延到己方防线，必要时留水系技能控制火线。</li>
+                  <li>尽量保住两辆车和实际出战的游侠。游侠参战存活记录关系到<a href="#chapter-6">第 6 关支援</a>。</li>
+                </ol>
+              </details>
+              <a class="mission-video" href="#guide-chapters" data-guide-jump="21">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-4" aria-labelledby="chapter-4-title">
+            <img class="mission-image" src="assets/campaign/chapter-04.webp" width="800" height="450" loading="lazy" decoding="async" alt="雪怪首领与队伍在霜痕断谷交战">
+            <div class="mission-body">
+              <p class="mission-number">第 4 关</p>
+              <h3 id="chapter-4-title">霜痕断谷</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>保住雷恩哈特，把雪怪生命压到 40% 或以下，迫使它撤离。</dd></div>
+                <div><dt>机制</dt><dd>震地有范围预警。寒甲破裂会提前雪怪自己的行动，大型雪怪无法冻结。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>先清一侧护卫，给远程和治疗腾出退路。震地预警出现时优先离开核心区，再让其余人撤出外圈。</li>
+                  <li>破寒甲前先看行动条，确保下一次震地前有人能补血或调位。友军被冻结时安排净化或破冰。</li>
+                  <li>靠近 40% 撤离线时，把能稳定命中的技能留给雪怪。准备过线时可暂缓追击远处杂兵。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-5" aria-labelledby="chapter-5-title">
+            <img class="mission-image" src="assets/campaign/chapter-05.webp" width="800" height="450" loading="lazy" decoding="async" alt="雷恩哈特与支援部队在烛路前哨接防">
+            <div class="mission-body">
+              <p class="mission-number">第 5 关</p>
+              <h3 id="chapter-5-title">烛路·断道接防</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>歼灭堵路的亡灵，打通撤离通道。雷恩哈特倒下则失败。</dd></div>
+                <div><dt>机制</dt><dd>雷恩哈特是唯一常规可控角色。战前最多选 6 名已解锁的 AI 支援，战中可用军令调度。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>编队时给拦截、远程和恢复都留位置。开局让前排守狭口，远程找能覆盖交战区的射线。</li>
+                  <li>借南北侧路接近后排祭徒。将军保持在队友能回援的位置，给治疗留一条不被高台和前排堵住的路。</li>
+                  <li>优先用军令调动下一位能出手的友军。将军承压时先收缩清近敌，再继续推进。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-6" aria-labelledby="chapter-6-title">
+            <img class="mission-image" src="assets/campaign/chapter-06.webp" width="800" height="450" loading="lazy" decoding="async" alt="誓桥两座大营与守军的战斗区域">
+            <div class="mission-body">
+              <p class="mission-number">第 6 关 <span class="mission-optional">可选支线</span></p>
+              <h3 id="chapter-6-title">誓桥·双营会师</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>击退三波敌军，至少保住一座大营。</dd></div>
+                <div><dt>机制</dt><dd>补给车入营可恢复并提高营地生命。第二波敌军入场后，主角援军按全场自然行动次数到达。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>两座营各留基本防线，中路留一名机动队员换防。看到敌人能打到即将入营的车时，先接车并清出门洞。</li>
+                  <li>第二波实际入场后，全场累计 4 次自然行动，雷恩哈特与战前选好的支援从西侧接应。入口被占时让位。</li>
+                  <li>已解锁游侠支援时，守线吃紧可在第二波直接接援。防线稳固可把这次机会留到第三波，选敌后空格发动突袭。</li>
+                </ol>
+              </details>
+              <a class="mission-video" href="#guide-chapters" data-guide-jump="247.767">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-7" aria-labelledby="chapter-7-title">
+            <img class="mission-image" src="assets/campaign/chapter-07.webp" width="800" height="450" loading="lazy" decoding="async" alt="坠翼圣堂的圣座、环廊和两座水晶塔">
+            <div class="mission-body">
+              <p class="mission-number">第 7 关 <span class="mission-optional">可选支线</span></p>
+              <h3 id="chapter-7-title">坠翼圣堂</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>击退四波进攻并守住圣座。</dd></div>
+                <div><dt>机制</dt><dd>敌军从双翼、东廊、西廊、南门依次进攻。水晶塔行动时可给守军支援或修复圣座。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>下一波会按行动计时推进。上一波接近收尾时就往下一入口换防，圣座旁留一队拦截能直接打到它的敌人。</li>
+                  <li>水晶塔每次行动选一项指令。关键队员受控时选「澄明」，圣座缺耐久时用「回光」对圣座修复。</li>
+                  <li>要尝试战中飞升，让伊蕾西娅在自己行动、落地且尚未攻击时靠近圣座进入仪式，留出返回格，第四波满足条件后可飞升。守完四波也可战后解锁第二形态。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-8" aria-labelledby="chapter-8-title">
+            <img class="mission-image" src="assets/campaign/chapter-08.webp" width="800" height="450" loading="lazy" decoding="async" alt="队伍在黑暗灯塔的狭窄庭院部署迎战">
+            <div class="mission-body">
+              <p class="mission-number">第 8 关</p>
+              <h3 id="chapter-8-title">黑暗灯塔</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>先后处理塞勒斯的阶段变化，击败他和成年雪怪。</dd></div>
+                <div><dt>机制</dt><dd>塞勒斯在 90%、70%、50% 生命阈值获得护盾。元素转译跟随最近一次有效的敌对元素直击。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略</summary>
+                <ol>
+                  <li>推过护盾阈值前，先恢复和站位，确认后续有队友能立刻拆盾。分别看两名首领的行动顺序，预留应对雪怪破寒甲后提前行动的余地。</li>
+                  <li>湿润队员分散站。若要用雷把塞勒斯转成雷属性，先处理湿润或拉开距离，减少连锁伤害。物理攻击会保留他已有的转译属性。</li>
+                  <li>满足誓桥骑兵支援条件时，可在第二阶段直接接应，或留到第三阶段选敌后突袭。入口留空，战场安全后记得调查文书。</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+
+          <article class="mission" id="chapter-9" aria-labelledby="chapter-9-title">
+            <img class="mission-image" src="assets/campaign/chapter-09.webp" width="800" height="450" loading="lazy" decoding="async" alt="巨神终战的外部部位和中心作战区域">
+            <div class="mission-body">
+              <p class="mission-number">第 9 关</p>
+              <h3 id="chapter-9-title">万烛之心</h3>
+              <dl class="mission-facts">
+                <div><dt>目标</dt><dd>完成多阶段终战，击破苏醒化身的核心。</dd></div>
+                <div><dt>机制</dt><dd>四个外部部位保护核心且会复苏。四部位同时破坏时，核心进入三倍承伤窗口。</dd></div>
+              </dl>
+              <details class="mission-guide">
+                <summary>实战攻略（含终战机制剧透）</summary>
+                <ol>
+                  <li>走营救分支时优先拆除三枚龙誓钉，为获救单位留出完整的 3×3 落点。证物调查、正确推理和实际救援分别影响后续。</li>
+                  <li>法术处理高物防左臂，物理和破甲处理高法抗右臂。胸腔旁避免扎堆，给魂炉的控制留净化。</li>
+                  <li>部位经过三次恢复行动会复苏。先压低四处血量，让主力走到能打核心的位置，再连续击破，趁核心下一次行动前打出保留的爆发。</li>
+                </ol>
+              </details>
+              <a class="mission-video" href="#guide-chapters" data-guide-jump="1624">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <details class="prologue-guide">
+          <summary>序章三关 · 教学与试玩</summary>
+          <ol>
+            <li><strong>整军出征</strong> 跟着维尔兰演练部署、移动、攻击和技能。</li>
+            <li><strong>知敌而战</strong> 学会看护甲与法抗，练习湿润接雷。</li>
+            <li><strong>巨神镇压</strong> 练习军令与突袭，抓住部位击破后的输出时机。</li>
+          </ol>
+          <a class="text-link" href="#play">前往序章试玩 <span aria-hidden="true">↓</span></a>
+        </details>
+      </div>
     </section>
 
     <section class="media-band section" id="footage" aria-labelledby="footage-title">
@@ -158,20 +347,6 @@
             <a class="button button-gold" id="windows-save-link" hidden>保存 ZIP</a>
           </div>
         </aside>
-        <div class="encounters" aria-label="实机代表关卡">
-          <a href="#guide-chapters" data-guide-jump="21">
-            <img src="assets/grassfire.jpg" width="1280" height="800" loading="lazy" alt="林道草地燃起火线">
-            <span><strong>暮影猎径</strong><small>第 3 关 · 林道伏击与护车</small></span>
-          </a>
-          <a href="#guide-chapters" data-guide-jump="247.767">
-            <img src="assets/twin-camps.jpg" width="960" height="608" loading="lazy" alt="誓桥战场的营地和技能范围">
-            <span><strong>誓桥·双营会师</strong><small>第 6 关 · 双营防守与接应</small></span>
-          </a>
-          <a href="#guide-chapters" data-guide-jump="1624">
-            <img src="assets/titan-core.jpg" width="1280" height="720" loading="lazy" alt="队伍围住巨神周围的作战区域">
-            <span><strong>万烛之心</strong><small>第 9 关 · 四部位与核心窗口</small></span>
-          </a>
-        </div>
         <div class="guide-layout">
           <div class="guide-main">
             <div class="guide-screen">

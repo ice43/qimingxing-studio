@@ -77,9 +77,6 @@ if (baiduAvailable) {
   }
 }
 
-document.getElementById("campaign-link").addEventListener("click", () => {
-  document.getElementById("campaign").open = true;
-});
 for (const link of document.querySelectorAll("[data-open-quick]")) {
   link.addEventListener("click", () => {
     document.getElementById("quick-clip").open = true;
@@ -206,11 +203,11 @@ if (boundaries?.length > 1) {
       });
     });
   }
-  for (const encounter of document.querySelectorAll("a[data-guide-jump]")) {
-    encounter.addEventListener("click", event => {
+  for (const link of document.querySelectorAll("a[data-guide-jump]")) {
+    link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      playGuideAt(Number(encounter.dataset.guideJump), { scroll: true, focus: event.detail === 0 });
+      playGuideAt(Number(link.dataset.guideJump), { scroll: true, focus: event.detail === 0 });
     });
   }
   guide.addEventListener("loadedmetadata", applyPendingSeek);
