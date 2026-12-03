@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋，仅提供 Windows 电脑版。手机可观看实机，Windows 电脑可下载序章试玩。">
+  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。查看实机攻略、序章试玩下载和各设备的安装说明。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
   <meta property="og:title" content="灰潮远征军 · 启明星">
-  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。仅提供 Windows 电脑版，手机可观看实机。">
+  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。查看实机攻略、试玩下载和手机适配进度。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="settings.js?v=7" defer></script>
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="settings.js?v=8" defer></script>
+  <script src="site.js?v=8" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -30,7 +30,7 @@
         <a href="#footage">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
-      <a class="header-trial" href="#play">电脑试玩 <span aria-hidden="true">↓</span></a>
+      <a class="header-trial" href="#play">下载试玩 <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
@@ -46,10 +46,10 @@
           <h1 id="game-title">灰潮远征军</h1>
           <p class="hero-intro">灰烛村杳无音讯。作为边境军将军雷恩哈特，你要指挥队伍穿过林道、守住誓桥，追查一枚残缺军牌背后的真相。</p>
           <div class="actions">
-            <a class="button button-gold" href="#play">Windows 试玩 <span aria-hidden="true">↓</span></a>
+            <a class="button button-gold" href="#play">下载试玩 <span aria-hidden="true">↓</span></a>
             <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 观看实机</a>
           </div>
-          <p class="hero-platform">仅提供 Windows 电脑版 · 免费试玩序章三关</p>
+          <p class="hero-platform">免费试玩序章三关</p>
         </div>
       </div>
     </section>
@@ -226,42 +226,57 @@
 
     <section class="trial-band" id="play" aria-labelledby="trial-title">
       <div class="shell trial">
-        <div class="trial-intro">
+        <header class="trial-intro">
           <p class="trial-edition">参赛试玩版 · 免费体验</p>
-          <h2 id="trial-title">Windows 电脑版试玩</h2>
-          <p>Windows x64 · 序章三关 · ZIP 约 643 MB</p>
-          <p class="trial-platform">游戏仅提供 Windows 电脑版。手机可观看实机视频，请在 Windows 电脑上下载、解压和游玩。</p>
+          <h2 id="trial-title">下载序章试玩</h2>
           <p class="trial-scope">可体验部署、行动顺序、元素协作和巨神教学。上方实机攻略来自完整战役。</p>
-          <div class="trial-mobile" id="trial-mobile" hidden>
-            <a class="button button-gold" href="#quick-clip" data-open-quick>看 72 秒实机</a>
-            <button class="button button-outline" type="button" id="copy-trial-link">复制电脑版试玩页链接</button>
-            <p id="trial-copy-status" role="status"></p>
-            <a id="trial-page-url" href="https://ice43.github.io/qimingxing-studio/#play" hidden>https://ice43.github.io/qimingxing-studio/#play</a>
-          </div>
-          <p class="trial-scope" id="trial-wechat" hidden>在电脑版微信内打开时，可点右上角菜单，选择在浏览器中打开后再下载。</p>
-          <div class="download-actions" id="download-actions" hidden>
-            <a class="download-direct" id="download-link" hidden>
-              <span><strong>下载 Windows ZIP</strong><small>GitHub 直链 · 约 643 MB</small></span>
-              <span class="download-arrow" aria-hidden="true">↓</span>
-            </a>
-            <div class="baidu-option" id="baidu-option" hidden>
-              <a id="baidu-link" target="_blank" rel="noopener">百度网盘备选 <span class="download-arrow" aria-hidden="true">↗</span></a>
-              <div class="baidu-code" id="baidu-code" hidden>
-                <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
-                <button type="button" id="copy-code">复制</button>
-                <p class="visually-hidden" id="copy-status" role="status"></p>
+          <p class="trial-scope" id="trial-wechat" hidden>微信内可点右上角菜单，选择「在浏览器打开」后再下载。</p>
+        </header>
+        <div class="trial-platforms" id="trial-platforms">
+          <section class="trial-instructions" id="trial-windows" aria-labelledby="trial-windows-title">
+            <h3 id="trial-windows-title">Windows 电脑版</h3>
+            <p class="platform-meta">Windows x64 · ZIP 约 643 MB</p>
+            <div class="download-actions" id="download-actions" hidden>
+              <a class="download-direct" id="download-link" hidden>
+                <span><strong>下载 Windows ZIP</strong><small>GitHub 直链</small></span>
+                <span class="download-arrow" aria-hidden="true">↓</span>
+              </a>
+              <div class="baidu-option" id="baidu-option" hidden>
+                <a id="baidu-link" target="_blank" rel="noopener">百度网盘备选 <span class="download-arrow" aria-hidden="true">↗</span></a>
+                <div class="baidu-code" id="baidu-code" hidden>
+                  <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
+                  <button type="button" id="copy-code">复制</button>
+                  <p class="visually-hidden" id="copy-status" role="status"></p>
+                </div>
               </div>
             </div>
-          </div>
-          <p class="download-status" id="download-status">试玩下载链接待发布。</p>
-        </div>
-        <div class="trial-instructions" id="trial-instructions">
-          <h3>启动游戏</h3>
-          <ol class="launch-steps">
-            <li>下载后完整解压 ZIP。</li>
-            <li>双击游戏目录里的 <code>Greytide-Prologue.exe</code>。</li>
-            <li>在主菜单选择「开始序章试玩」。</li>
-          </ol>
+            <p class="download-status" id="download-status">试玩下载链接待发布。</p>
+            <p id="windows-transfer" hidden><a class="trial-video-link" href="https://ice43.github.io/qimingxing-studio/#trial-windows" id="windows-share">复制电脑版链接</a> <span id="windows-share-status" role="status"></span></p>
+            <p>解压 ZIP，双击 <code>Greytide-Prologue.exe</code>，在主菜单选择「开始序章试玩」。</p>
+          </section>
+          <section class="trial-instructions" id="trial-android" aria-labelledby="trial-android-title">
+            <h3 id="trial-android-title">Android 手机版</h3>
+            <p class="platform-meta">Android 8.0 以上 · ARM64 · 横屏触控</p>
+            <div class="download-actions" id="android-download-actions" hidden>
+              <a class="download-direct" id="android-link" hidden>
+                <span><strong>下载 Android APK</strong><small id="android-size">序章三关测试版</small></span>
+                <span class="download-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="download-status" id="android-status">安装包准备中。</p>
+            <p id="android-instructions" hidden>用手机浏览器下载 APK，再从「下载」打开安装。进入游戏后横屏游玩。</p>
+          </section>
+          <section class="trial-instructions" id="trial-apple" aria-labelledby="trial-apple-title">
+            <h3 id="trial-apple-title">iPhone / iPad</h3>
+            <p id="apple-status">iOS 版适配中，暂未开放下载。</p>
+            <div class="download-actions" id="apple-download-actions" hidden>
+              <a class="download-direct" id="apple-link" hidden>
+                <span><strong>通过 TestFlight 安装</strong><small>iPhone / iPad 测试版</small></span>
+                <span class="download-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a class="trial-video-link" href="#quick-clip" data-open-quick>看 72 秒实机 <span aria-hidden="true">↑</span></a>
+          </section>
         </div>
       </div>
     </section>

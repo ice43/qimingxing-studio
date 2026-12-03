@@ -16,25 +16,40 @@ const settings = window.qimingxingStudio;
 const directAvailable = showLink("download-link", settings?.downloadUrl);
 const baiduAvailable = showLink("baidu-link", settings?.baiduUrl);
 const hasDownload = directAvailable || baiduAvailable;
-const mobile = navigator.userAgentData?.mobile
-  || /Android|iPhone|iPad|iPod|Windows Phone|HarmonyOS|Mobile/i.test(navigator.userAgent)
+const androidAvailable = showLink("android-link", settings?.androidUrl);
+const appleAvailable = showLink("apple-link", settings?.testFlightUrl);
+const userAgent = navigator.userAgent;
+const android = /Android/i.test(userAgent);
+const apple = /iPhone|iPad|iPod/i.test(userAgent)
   || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const wechat = /MicroMessenger/i.test(navigator.userAgent);
+const mobile = android || apple || Boolean(navigator.userAgentData?.mobile) || /HarmonyOS|Mobile/i.test(userAgent);
+const platformCards = document.getElementById("trial-platforms");
+if (apple) platformCards.prepend(document.getElementById("trial-apple"));
+else if (android) platformCards.prepend(document.getElementById("trial-android"));
+
 document.getElementById("download-actions").hidden = mobile || !hasDownload;
 document.getElementById("download-status").hidden = mobile || hasDownload;
-document.getElementById("trial-mobile").hidden = !mobile;
-document.getElementById("trial-instructions").hidden = mobile;
-document.getElementById("trial-wechat").hidden = mobile || !wechat;
+document.getElementById("windows-transfer").hidden = !mobile || !hasDownload;
+document.getElementById("android-download-actions").hidden = !androidAvailable;
+document.getElementById("apple-download-actions").hidden = !appleAvailable;
+document.getElementById("android-status").hidden = androidAvailable;
+document.getElementById("android-instructions").hidden = !androidAvailable;
+document.getElementById("apple-status").hidden = appleAvailable;
+document.getElementById("trial-wechat").hidden = !/MicroMessenger/i.test(userAgent);
+if (androidAvailable && Number.isFinite(settings.androidBytes)) {
+  document.getElementById("android-size").textContent =
+    "序章三关测试版 · 约 " + Math.ceil(settings.androidBytes / 1000000) + " MB";
+}
 
-const trialPage = document.getElementById("trial-page-url");
-const trialCopyStatus = document.getElementById("trial-copy-status");
-document.getElementById("copy-trial-link").addEventListener("click", async () => {
+const windowsShare = document.getElementById("windows-share");
+windowsShare.addEventListener("click", async event => {
+  event.preventDefault();
   try {
-    await navigator.clipboard.writeText(trialPage.href);
-    trialCopyStatus.textContent = "已复制链接，可发送到 Windows 电脑打开。";
+    await navigator.clipboard.writeText(windowsShare.href);
+    document.getElementById("windows-share-status").textContent = "已复制。";
   } catch {
-    trialPage.hidden = false;
-    trialCopyStatus.textContent = "可长按下方链接复制，或发送到 Windows 电脑。";
+    windowsShare.textContent = windowsShare.href;
+    document.getElementById("windows-share-status").textContent = "可长按链接复制。";
   }
 });
 
