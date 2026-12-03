@@ -1,5 +1,5 @@
 window.qimingxingStudio = {
-  downloadUrl: "https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Windows-x64.zip",
+  downloadUrl: "https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-V1.0/Greytide-Prologue-Windows-x64.zip",
   androidUrl: "https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Android-arm64.apk",
   androidBytes: 652142366,
   baiduUrl: "https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89",
