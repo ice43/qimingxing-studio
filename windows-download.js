@@ -215,16 +215,4 @@
     manifestDigest: "813e333388fa2a2e906928bce19f6140430685b917718b5d570ffbc879c7a8c0"
   });
 
-  const formal = window.qimingxingStudio?.formalDownload;
-  if (formal) {
-    bindWindowsDownload("full", {
-      root: new URL(formal.root),
-      raw: new URL(formal.root),
-      name: "Greytide-Full-Windows-x64.zip",
-      total: 664044254,
-      digest: "e5d3d3253fb4054765a4b6a1d53240e6225775c81d71bcac8efd16852c1d62f9",
-      manifestDigest: formal.manifestDigest,
-      diskRequired: true
-    });
-  }
 })();
