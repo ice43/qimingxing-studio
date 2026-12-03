@@ -12,10 +12,10 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="settings.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="settings.js?v=11" defer></script>
   <script src="site.js?v=8" defer></script>
-  <script src="windows-download.js?v=2" defer></script>
+  <script src="windows-download.js?v=3" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -105,9 +105,33 @@
     <section class="media-band section" id="footage" aria-labelledby="footage-title">
       <div class="shell">
         <div class="section-heading">
-          <h2 id="footage-title">实机攻略</h2>
+          <h2 id="footage-title">实机宣传片</h2>
         </div>
-        <details class="lesson-clip quick-clip" id="quick-clip" open>
+        <div class="trailer-panel video-panel">
+          <video id="trailer-video" controls playsinline webkit-playsinline preload="none" poster="assets/greytide-trailer-20261204.webp" width="1280" height="720" aria-label="灰潮远征军 90 秒实机宣传片">
+            <source src="assets/greytide-trailer-20261204.mp4" type="video/mp4">
+            <a href="assets/greytide-trailer-20261204.mp4">打开实机宣传片</a>
+          </video>
+          <a class="trailer-direct" href="assets/greytide-trailer-20261204.mp4">直接打开视频</a>
+        </div>
+        <aside class="footage-download formal-download" id="formal-download" aria-labelledby="formal-download-title">
+          <div>
+            <h3 id="formal-download-title">Windows 正式版下载</h3>
+            <p>完整九关战役 · ZIP 约 664 MB。请完整解压，再运行 <code>启明星-灰潮远征军.exe</code>。</p>
+          </div>
+          <div class="footage-download-actions">
+            <button class="button button-gold" id="full-fast-button" type="button" hidden>分段下载正式版</button>
+            <a class="button button-outline" href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Windows-x64.zip">GitHub 正式版 ZIP</a>
+            <a class="button button-outline" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener">百度网盘（自动填码）</a>
+          </div>
+          <div class="windows-progress" id="full-progress" hidden>
+            <progress id="full-progress-bar" aria-label="正式版下载进度" value="0" max="100"></progress>
+            <p id="full-progress-message" role="status"></p>
+            <button class="button button-outline" id="full-cancel-button" type="button">取消下载</button>
+            <a class="button button-gold" id="full-save-link" hidden>保存正式版 ZIP</a>
+          </div>
+        </aside>
+        <details class="lesson-clip quick-clip" id="quick-clip">
           <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
           <div class="video-panel">
             <video controls playsinline webkit-playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">

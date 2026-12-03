@@ -1,18 +1,13 @@
 (() => {
-  const button = document.getElementById("windows-fast-button");
-  const panel = document.getElementById("windows-progress");
-  const progress = document.getElementById("windows-progress-bar");
-  const message = document.getElementById("windows-progress-message");
-  const cancel = document.getElementById("windows-cancel-button");
-  const save = document.getElementById("windows-save-link");
-  if (!button || !panel || !progress || !message || !cancel || !save || !window.crypto?.subtle) return;
-
-  const root = new URL("assets/windows-v1/", document.baseURI);
-  const raw = new URL("https://raw.githubusercontent.com/ice43/qimingxing-studio/7114a590def0b121630faa6aa08890776fc72b0d/assets/windows-v1/");
-  const name = "Greytide-Prologue-Windows-x64.zip";
-  const total = 642646097;
-  const digest = "10bc8391864046e14df9b707fda079c6dd58393a1d3c3b109f282ca53ab57b69";
-  const manifestDigest = "813e333388fa2a2e906928bce19f6140430685b917718b5d570ffbc879c7a8c0";
+  function bindWindowsDownload(prefix, { root, raw, name, total, digest, manifestDigest, diskRequired = false }) {
+  const button = document.getElementById(prefix + "-fast-button");
+  const panel = document.getElementById(prefix + "-progress");
+  const progress = document.getElementById(prefix + "-progress-bar");
+  const message = document.getElementById(prefix + "-progress-message");
+  const cancel = document.getElementById(prefix + "-cancel-button");
+  const save = document.getElementById(prefix + "-save-link");
+  if (!button || !panel || !progress || !message || !cancel || !save || !window.crypto?.subtle ||
+      !AbortSignal.any || !AbortSignal.timeout || (diskRequired && !navigator.storage?.getDirectory)) return;
   const chunkSize = 16 * 1024 * 1024;
   const chunkCount = Math.ceil(total / chunkSize);
   const formatMB = bytes => (bytes / 1000000).toFixed(1);
@@ -108,12 +103,12 @@
       const storage = await navigator.storage.getDirectory();
       directory = await storage.getDirectoryHandle("greytide-download", { create: true });
       for await (const file of directory.keys()) {
-        const timestamp = Number(/^trial-(\d+)-[a-f0-9-]+\.zip$/.exec(file)?.[1]);
+        const timestamp = Number(/^(?:trial|windows|full)-(\d+)-[a-f0-9-]+\.zip$/.exec(file)?.[1]);
         if (timestamp && Date.now() - timestamp > 24 * 60 * 60 * 1000) {
           await directory.removeEntry(file).catch(() => {});
         }
       }
-      temporaryName = "trial-" + Date.now() + "-" + crypto.randomUUID() + ".zip";
+      temporaryName = prefix + "-" + Date.now() + "-" + crypto.randomUUID() + ".zip";
       const handle = await directory.getFileHandle(temporaryName, { create: true });
       const writer = await handle.createWritable();
       return {
@@ -143,6 +138,7 @@
     let temporary;
     try {
       temporary = await openTemporaryFile();
+      if (diskRequired && !temporary) throw new Error("Browser storage is unavailable.");
       signal.throwIfAborted();
       const manifest = await fetch(new URL("manifest.json", root), {
         signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
@@ -196,7 +192,7 @@
       if (temporary) await temporary.discard();
       message.textContent = signal.aborted
         ? "已取消下载。"
-        : "下载中断。可重试快速下载或使用百度网盘。";
+        : "下载中断。请重试，或切换 GitHub、百度网盘入口。";
       transfer.abort();
     } finally {
       cancel.hidden = true;
@@ -208,4 +204,27 @@
   button.hidden = false;
   button.addEventListener("click", startDownload);
   cancel.addEventListener("click", () => transfer?.abort());
+  }
+
+  bindWindowsDownload("windows", {
+    root: new URL("assets/windows-v1/", document.baseURI),
+    raw: new URL("https://raw.githubusercontent.com/ice43/qimingxing-studio/7114a590def0b121630faa6aa08890776fc72b0d/assets/windows-v1/"),
+    name: "Greytide-Prologue-Windows-x64.zip",
+    total: 642646097,
+    digest: "10bc8391864046e14df9b707fda079c6dd58393a1d3c3b109f282ca53ab57b69",
+    manifestDigest: "813e333388fa2a2e906928bce19f6140430685b917718b5d570ffbc879c7a8c0"
+  });
+
+  const formal = window.qimingxingStudio?.formalDownload;
+  if (formal) {
+    bindWindowsDownload("full", {
+      root: new URL(formal.root),
+      raw: new URL(formal.root),
+      name: "Greytide-Full-Windows-x64.zip",
+      total: 664044254,
+      digest: "e5d3d3253fb4054765a4b6a1d53240e6225775c81d71bcac8efd16852c1d62f9",
+      manifestDigest: formal.manifestDigest,
+      diskRequired: true
+    });
+  }
 })();
