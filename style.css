@@ -192,7 +192,6 @@ nav a:hover, .back-to-top:hover { color: var(--gold); }
   letter-spacing: .055em;
 }
 .hero-platform { margin-top: 13px; color: var(--muted); font-size: .81rem; }
-.hero-platform a { margin-left: .65em; color: var(--gold); text-underline-offset: .23em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .button {
   display: inline-flex;
@@ -388,6 +387,26 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
   white-space: nowrap;
 }
 .guide-actions a:hover { border-color: var(--gold); background: var(--raised); }
+.guide-segments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.guide-segments select, .guide-segments button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+.guide-segments a { color: var(--gold); text-underline-offset: .2em; }
+.guide-segments button { color: var(--gold); }
 .guide-actions .guide-jump { display: none; }
 .guide-chapters { border: 1px solid var(--line); background: var(--surface); }
 .guide-chapters h3 {
@@ -479,7 +498,17 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
 .trial-edition { color: var(--gold); font-size: .85rem; letter-spacing: .07em; }
 .trial-intro h2 { margin-top: 5px; }
 .trial-intro h2 + p, .about-grid h2 + p { margin-top: 12px; color: var(--muted); }
+.trial-platform { margin-top: 12px; max-width: 32em; color: var(--ivory); font-weight: 700; }
 .trial-scope { max-width: 28em; margin-top: .5em; color: var(--muted); font-size: .91rem; }
+.trial-mobile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.trial-mobile .button { min-height: 44px; font-size: .86rem; cursor: pointer; }
+.trial-mobile p, .trial-mobile > a:not(.button) {
+  flex-basis: 100%;
+  font-size: .86rem;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+.trial-mobile p:empty { display: none; }
 .trial-intro .download-status { margin-top: 10px; color: var(--gold); font-size: .9rem; }
 .download-actions {
   display: grid;

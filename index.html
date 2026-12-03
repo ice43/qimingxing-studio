@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。查看六项玩法机制与第 3、6、9 关实机，下载 Windows 免费序章试玩。">
+  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋，仅提供 Windows 电脑版。手机可观看实机，Windows 电脑可下载序章试玩。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
   <meta property="og:title" content="灰潮远征军 · 启明星">
-  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》，开放 Windows 序章试玩。">
+  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。仅提供 Windows 电脑版，手机可观看实机。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="settings.js?v=6" defer></script>
-  <script src="site.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="settings.js?v=7" defer></script>
+  <script src="site.js?v=7" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -30,7 +30,7 @@
         <a href="#footage">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
-      <a class="header-trial" href="#play">免费试玩 <span aria-hidden="true">↗</span></a>
+      <a class="header-trial" href="#play">电脑试玩 <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
@@ -46,10 +46,10 @@
           <h1 id="game-title">灰潮远征军</h1>
           <p class="hero-intro">灰烛村杳无音讯。作为边境军将军雷恩哈特，你要指挥队伍穿过林道、守住誓桥，追查一枚残缺军牌背后的真相。</p>
           <div class="actions">
-            <a class="button button-gold" id="hero-download" href="#play">下载 Windows 试玩 <span aria-hidden="true">↓</span></a>
+            <a class="button button-gold" href="#play">Windows 试玩 <span aria-hidden="true">↓</span></a>
             <a class="button button-outline" href="#footage"><span class="play-icon" aria-hidden="true"></span> 观看实机</a>
           </div>
-          <p class="hero-platform">Windows x64 · 免费试玩序章三关 <a href="#play">安装说明</a></p>
+          <p class="hero-platform">仅提供 Windows 电脑版 · 免费试玩序章三关</p>
         </div>
       </div>
     </section>
@@ -123,7 +123,7 @@
         <details class="lesson-clip quick-clip" id="quick-clip">
           <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
           <div class="video-panel">
-            <video controls playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">
+            <video controls playsinline webkit-playsinline preload="none" poster="assets/grassfire.jpg" width="1280" height="720" aria-label="灰潮远征军 72 秒实机速览">
               <source src="assets/gameplay.mp4" type="video/mp4">
               <a href="assets/gameplay.mp4">打开 72 秒实机速览</a>
             </video>
@@ -133,19 +133,25 @@
           <div class="guide-main">
             <div class="guide-screen">
               <img id="guide-preview" src="assets/guide-poster.webp" width="1280" height="720" loading="lazy" alt="《灰潮远征军》第 9 关战场实机画面">
-              <video class="guide-video" id="guide-video" controls playsinline preload="none" poster="assets/guide-poster.webp" width="1280" height="720" aria-label="灰潮远征军第 3、6、9 关完整实机攻略" hidden></video>
+              <video class="guide-video" id="guide-video" controls playsinline webkit-playsinline preload="none" poster="assets/guide-poster.webp" width="1280" height="720" aria-label="灰潮远征军第 3、6、9 关完整实机攻略" hidden></video>
             </div>
             <div class="guide-caption">
               <div>
                 <h3>第 3、6、9 关完整实机</h3>
-                <p>42 分 47 秒 · 攻略字幕 · 实机 1.25 倍速</p>
-                <p id="guide-status" role="status">完整版视频正在发布。</p>
+                <p>42 分 47 秒 · 攻略字幕 · 实机 1.25 倍速 · 分段连续播放</p>
+                <p id="guide-status" role="status" hidden></p>
               </div>
               <div class="guide-actions">
                 <a class="guide-jump" href="#guide-chapters">选章节 <span aria-hidden="true">↓</span></a>
-                <a href="#quick-clip">72 秒速览 <span aria-hidden="true">↑</span></a>
-                <a id="guide-file" class="guide-file" target="_blank" rel="noopener" hidden>打开 MP4 <span aria-hidden="true">↗</span></a>
+                <a href="#quick-clip" data-open-quick>72 秒速览 <span aria-hidden="true">↑</span></a>
+                <a id="guide-file" class="guide-file" target="_blank" rel="noopener" hidden>下载完整 MP4 <span aria-hidden="true">↗</span></a>
               </div>
+            </div>
+            <div class="guide-segments" id="guide-segments" hidden>
+              <label for="guide-segment">播放分段</label>
+              <select id="guide-segment" aria-controls="guide-video"></select>
+              <a id="guide-segment-file" target="_blank" rel="noopener">打开本段 MP4</a>
+              <button type="button" id="guide-retry" hidden>重试本段</button>
             </div>
             <p class="video-credits">配乐含 HorrorPen 的《Winds Of Stories》。<a href="https://opengameart.org/content/winds-of-stories">曲目来源</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
           </div>
@@ -192,12 +198,13 @@
           <summary>序章技能演示 <span>22 秒</span></summary>
           <div class="media-grid">
           <div class="video-panel">
-            <video controls playsinline preload="none" poster="assets/prologue-camp.webp" width="1280" height="720" aria-label="灰潮远征军序章 1 技能演示">
-              <source src="assets/prologue-skills.mp4" type="video/mp4">
-              <a href="assets/prologue-skills.mp4">打开序章演示</a>
+            <video controls playsinline webkit-playsinline preload="none" poster="assets/prologue-camp.webp" width="1280" height="720" aria-label="灰潮远征军序章 1 技能演示">
+              <source src="assets/prologue-skills-audio.mp4" type="video/mp4">
+              <a href="assets/prologue-skills-audio.mp4">打开序章演示</a>
             </video>
             <div class="video-copy">
               <p>序章 1 的技能演示，由龙骑士维尔兰示范龙翼俯冲与破誓龙焰。</p>
+              <p class="video-credits">原演示没有游戏音轨。此版配乐节选自 HorrorPen 的《Winds Of Stories》，旋律源自 pauliuw 的《The Field Of Dreams》。<a href="https://opengameart.org/content/winds-of-stories">曲目来源</a> · <a href="https://opengameart.org/content/the-field-of-dreams">旋律来源</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
             </div>
           </div>
 
@@ -221,12 +228,20 @@
       <div class="shell trial">
         <div class="trial-intro">
           <p class="trial-edition">参赛试玩版 · 免费体验</p>
-          <h2 id="trial-title">Windows 试玩</h2>
+          <h2 id="trial-title">Windows 电脑版试玩</h2>
           <p>Windows x64 · 序章三关 · ZIP 约 643 MB</p>
+          <p class="trial-platform">游戏仅提供 Windows 电脑版。手机可观看实机视频，请在 Windows 电脑上下载、解压和游玩。</p>
           <p class="trial-scope">可体验部署、行动顺序、元素协作和巨神教学。上方实机攻略来自完整战役。</p>
+          <div class="trial-mobile" id="trial-mobile" hidden>
+            <a class="button button-gold" href="#quick-clip" data-open-quick>看 72 秒实机</a>
+            <button class="button button-outline" type="button" id="copy-trial-link">复制电脑版试玩页链接</button>
+            <p id="trial-copy-status" role="status"></p>
+            <a id="trial-page-url" href="https://ice43.github.io/qimingxing-studio/#play" hidden>https://ice43.github.io/qimingxing-studio/#play</a>
+          </div>
+          <p class="trial-scope" id="trial-wechat" hidden>在电脑版微信内打开时，可点右上角菜单，选择在浏览器中打开后再下载。</p>
           <div class="download-actions" id="download-actions" hidden>
             <a class="download-direct" id="download-link" hidden>
-              <span><strong>直链下载 ZIP</strong><small>GitHub Releases</small></span>
+              <span><strong>下载 Windows ZIP</strong><small>GitHub 直链 · 约 643 MB</small></span>
               <span class="download-arrow" aria-hidden="true">↓</span>
             </a>
             <div class="baidu-option" id="baidu-option" hidden>
@@ -240,7 +255,7 @@
           </div>
           <p class="download-status" id="download-status">试玩下载链接待发布。</p>
         </div>
-        <div class="trial-instructions">
+        <div class="trial-instructions" id="trial-instructions">
           <h3>启动游戏</h3>
           <ol class="launch-steps">
             <li>下载后完整解压 ZIP。</li>

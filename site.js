@@ -14,11 +14,29 @@ function showLink(id, address) {
 
 const settings = window.qimingxingStudio;
 const directAvailable = showLink("download-link", settings?.downloadUrl);
-if (directAvailable) showLink("hero-download", settings.downloadUrl);
 const baiduAvailable = showLink("baidu-link", settings?.baiduUrl);
 const hasDownload = directAvailable || baiduAvailable;
-document.getElementById("download-actions").hidden = !hasDownload;
-document.getElementById("download-status").hidden = hasDownload;
+const mobile = navigator.userAgentData?.mobile
+  || /Android|iPhone|iPad|iPod|Windows Phone|HarmonyOS|Mobile/i.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const wechat = /MicroMessenger/i.test(navigator.userAgent);
+document.getElementById("download-actions").hidden = mobile || !hasDownload;
+document.getElementById("download-status").hidden = mobile || hasDownload;
+document.getElementById("trial-mobile").hidden = !mobile;
+document.getElementById("trial-instructions").hidden = mobile;
+document.getElementById("trial-wechat").hidden = mobile || !wechat;
+
+const trialPage = document.getElementById("trial-page-url");
+const trialCopyStatus = document.getElementById("trial-copy-status");
+document.getElementById("copy-trial-link").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(trialPage.href);
+    trialCopyStatus.textContent = "已复制链接，可发送到 Windows 电脑打开。";
+  } catch {
+    trialPage.hidden = false;
+    trialCopyStatus.textContent = "可长按下方链接复制，或发送到 Windows 电脑。";
+  }
+});
 
 if (baiduAvailable) {
   document.getElementById("baidu-option").hidden = false;
@@ -47,36 +65,123 @@ if (baiduAvailable) {
 document.getElementById("campaign-link").addEventListener("click", () => {
   document.getElementById("campaign").open = true;
 });
-document.querySelector('a[href="#quick-clip"]').addEventListener("click", () => {
-  document.getElementById("quick-clip").open = true;
-});
+for (const link of document.querySelectorAll("[data-open-quick]")) {
+  link.addEventListener("click", () => {
+    document.getElementById("quick-clip").open = true;
+  });
+}
+
+showLink("guide-file", settings?.guideVideoUrl);
 
 const guide = document.getElementById("guide-video");
 const guideStatus = document.getElementById("guide-status");
 const timestamps = Array.from(document.querySelectorAll("button[data-seek]"));
-if (showLink("guide-file", settings?.guideVideoUrl)) {
-  guide.src = document.getElementById("guide-file").href;
-  guide.hidden = false;
-  guideStatus.hidden = true;
-  document.getElementById("guide-preview").hidden = true;
-
+const boundaries = settings?.guideSegmentBoundaries;
+if (boundaries?.length > 1) {
+  const segmentPicker = document.getElementById("guide-segment");
+  const segmentFile = document.getElementById("guide-segment-file");
+  const retryButton = document.getElementById("guide-retry");
   const stackedGuide = window.matchMedia("(max-width: 880px)");
-  function updateGuideChapter() {
-    const active = timestamps.findLast(button => Number(button.dataset.seek) <= guide.currentTime + 0.001);
+  const segmentStarts = boundaries.slice(0, -1);
+  let currentSegment = -1;
+  let pendingSeek = null;
+  let bufferingTimer = 0;
+  let playRequest = 0;
+
+  guide.hidden = false;
+  document.getElementById("guide-preview").hidden = true;
+  document.getElementById("guide-segments").hidden = false;
+
+  function timecode(seconds) {
+    const rounded = Math.round(seconds);
+    return [Math.floor(rounded / 60), rounded % 60].map(value => String(value).padStart(2, "0")).join(":");
+  }
+
+  for (const [index, start] of segmentStarts.entries()) {
+    const label = `${index + 1} · ${timecode(start)}–${timecode(boundaries[index + 1])}`;
+    segmentPicker.add(new Option(label, index));
+  }
+
+  function updateGuideChapter(seconds) {
+    let active = timestamps[0];
+    for (const button of timestamps) {
+      if (Number(button.dataset.seek) <= seconds + 0.04) active = button;
+    }
     for (const button of timestamps) {
       button.setAttribute("aria-current", String(button === active));
     }
   }
 
+  function showGuideStatus(message = "", canRetry = false) {
+    guideStatus.textContent = message;
+    guideStatus.hidden = !message;
+    retryButton.hidden = !canRetry;
+  }
+
+  function stopBufferingTimer() {
+    window.clearTimeout(bufferingTimer);
+    bufferingTimer = 0;
+  }
+
+  function beginBuffering() {
+    if (bufferingTimer || !retryButton.hidden) return;
+    showGuideStatus("正在加载本段…");
+    bufferingTimer = window.setTimeout(() => {
+      bufferingTimer = 0;
+      showGuideStatus("本段加载较慢，可重试或打开本段 MP4。", true);
+    }, 8000);
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeek === null || guide.readyState < 1 || guide.currentSrc !== segmentFile.href) return;
+    const target = Math.min(pendingSeek, Math.max(0, guide.duration - 0.05));
+    pendingSeek = null;
+    if (Math.abs(guide.currentTime - target) > 0.02) guide.currentTime = target;
+  }
+
+  function openSegment(index, offset = 0, { play = true, reload = false } = {}) {
+    const request = ++playRequest;
+    stopBufferingTimer();
+    showGuideStatus();
+    const nextFile = `assets/guide/part-${String(index).padStart(2, "0")}.mp4`;
+    pendingSeek = offset;
+    if (currentSegment !== index) {
+      currentSegment = index;
+      guide.src = nextFile;
+      segmentFile.href = nextFile;
+      segmentPicker.value = String(index);
+    } else if (reload) {
+      guide.load();
+    }
+    updateGuideChapter(segmentStarts[index] + offset);
+    applyPendingSeek();
+    if (!play) return;
+
+    beginBuffering();
+    guide.play()?.catch(error => {
+      if (request !== playRequest || error.name === "AbortError") return;
+      stopBufferingTimer();
+      const message = error.name === "NotAllowedError"
+        ? "请点播放器上的播放按钮继续。"
+        : "本段暂时无法播放，可重试或打开本段 MP4。";
+      showGuideStatus(message, true);
+    });
+  }
+
   function playGuideAt(seconds, { scroll, focus }) {
-    guide.currentTime = seconds;
-    updateGuideChapter();
-    guide.play().catch(() => {});
+    let index = 0;
+    while (index + 1 < segmentStarts.length && segmentStarts[index + 1] <= seconds) index += 1;
+    openSegment(index, seconds - segmentStarts[index]);
     if (focus) guide.focus({ preventScroll: true });
     if (scroll) guide.scrollIntoView({ block: "start" });
   }
 
-  updateGuideChapter();
+  openSegment(0, 0, { play: false });
+  segmentPicker.addEventListener("change", () => openSegment(Number(segmentPicker.value)));
+  retryButton.addEventListener("click", () => {
+    openSegment(currentSegment, pendingSeek ?? guide.currentTime, { reload: true });
+  });
+
   for (const button of timestamps) {
     button.disabled = false;
     button.addEventListener("click", event => {
@@ -93,9 +198,31 @@ if (showLink("guide-file", settings?.guideVideoUrl)) {
       playGuideAt(Number(encounter.dataset.guideJump), { scroll: true, focus: event.detail === 0 });
     });
   }
-  guide.addEventListener("timeupdate", updateGuideChapter);
+  guide.addEventListener("loadedmetadata", applyPendingSeek);
+  guide.addEventListener("timeupdate", () => {
+    updateGuideChapter(segmentStarts[currentSegment] + (pendingSeek ?? guide.currentTime));
+  });
+  guide.addEventListener("play", () => {
+    if (guide.readyState < 3) beginBuffering();
+  });
+  guide.addEventListener("waiting", () => {
+    if (!guide.paused) beginBuffering();
+  });
+  guide.addEventListener("playing", () => {
+    stopBufferingTimer();
+    showGuideStatus();
+  });
+  guide.addEventListener("pause", () => {
+    if (guide.paused) {
+      stopBufferingTimer();
+      if (retryButton.hidden) showGuideStatus();
+    }
+  });
+  guide.addEventListener("ended", () => {
+    if (currentSegment + 1 < segmentStarts.length) openSegment(currentSegment + 1);
+  });
   guide.addEventListener("error", () => {
-    guideStatus.textContent = "播放器暂时无法加载，可打开 MP4。";
-    guideStatus.hidden = false;
+    stopBufferingTimer();
+    showGuideStatus("本段加载失败，可重试或打开本段 MP4。", true);
   });
 }
