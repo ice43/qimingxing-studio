@@ -244,6 +244,21 @@ nav a:hover, .back-to-top:hover { color: var(--gold); }
   background: linear-gradient(90deg, #c0986d75, #8d6a4926);
   content: "";
 }
+.footage-download {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.footage-download h3 { font-size: 1.16rem; }
+.footage-download p { margin-top: 4px; color: var(--muted); font-size: .9rem; }
+.footage-download code { color: var(--ivory); overflow-wrap: anywhere; }
+.footage-download .button { min-height: 44px; white-space: nowrap; }
 h2 { font-size: clamp(2.05rem, 4.45vw, 3.95rem); letter-spacing: .01em; }
 .featured {
   display: grid;
@@ -539,6 +554,11 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
 .baidu-option > a { min-height: 48px; font-weight: 700; }
 .baidu-option > a:hover { background: var(--raised); }
 .baidu-option .download-arrow { color: var(--gold); }
+#trial-windows .baidu-option > a { background: var(--gold); color: #221913; }
+#trial-windows .baidu-option > a:hover { background: #ffdfaa; }
+#trial-windows .baidu-option .download-arrow { color: inherit; }
+#trial-windows .download-direct { background: transparent; color: var(--ivory); border-color: var(--line); }
+#trial-windows .download-direct:hover { background: var(--raised); border-color: var(--gold); }
 .baidu-code {
   display: flex;
   flex-wrap: wrap;
