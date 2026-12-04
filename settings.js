@@ -4,6 +4,8 @@ window.qimingxingStudio = {
   androidBytes: 652142366,
   baiduUrl: "https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89",
   formalDownload: {
+    archiveUrl: "/greytide-downloads/Greytide-Full-Windows-x64.zip",
+    manifestUrl: "assets/greytide-full-manifest.json",
     sources: [
       "https://raw.githubusercontent.com/ice43/qimingxing-studio/8213ee6aac976de145e69b1a339e95217b405091/",
       "https://api.github.com/repos/ice43/qimingxing-studio/contents/"

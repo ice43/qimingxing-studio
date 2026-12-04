@@ -14,15 +14,20 @@
   const bytes = 664044254;
   const zipDigest = 'e5d3d3253fb4054765a4b6a1d53240e6225775c81d71bcac8efd16852c1d62f9';
   const partSize = 16 * 1024 * 1024;
+  const archiveRangeSize = 4 * 1024 * 1024;
   const sources = config.sources.map(source => new URL(source));
+  const archiveSource = config.archiveUrl ? new URL(config.archiveUrl, document.baseURI) : null;
+  const partSources = archiveSource ? [archiveSource, ...sources] : sources;
+  const manifestSources = sources.map(source => new URL('manifest.json', source));
+  if (config.manifestUrl) manifestSources.unshift(new URL(config.manifestUrl, document.baseURI));
   const cacheKey = 'greytide-full-' + config.manifestDigest.slice(0, 20);
   const mb = count => (count / 1e6).toFixed(1);
   let active;
 
-  function requestFor(file, base, options) {
-    const url = new URL(file, base);
+  function requestFor(source, options) {
+    const url = new URL(source);
     const headers = new Headers(options.headers);
-    if (base.hostname === 'api.github.com') {
+    if (url.hostname === 'api.github.com') {
       url.searchParams.set('ref', config.commit);
       headers.set('Accept', 'application/vnd.github.raw+json');
     }
@@ -53,9 +58,9 @@
 
   async function loadManifest(signal) {
     let lastError;
-    for (const source of sources) {
+    for (const source of manifestSources) {
       try {
-        const response = await requestFor('manifest.json', source, {
+        const response = await requestFor(source, {
           signal: AbortSignal.any([signal, AbortSignal.timeout(9000)]),
         });
         if (!response.ok) throw new Error('Manifest HTTP ' + response.status);
@@ -83,10 +88,11 @@
   async function fetchPart(part, signal, report) {
     const data = new Uint8Array(part.bytes);
     let written = 0;
-    for (let attempt = 0; attempt < 8; attempt++) {
+    let failures = 0;
+    while (written < part.bytes) {
       signal.throwIfAborted();
       const connection = new AbortController();
-      const idle = 12000;
+      const idle = 18000;
       let timer;
       const renew = () => {
         clearTimeout(timer);
@@ -95,28 +101,39 @@
       let reader;
       try {
         renew();
-        const response = await requestFor(part.file, sources[attempt % sources.length], {
-          signal: AbortSignal.any([signal, connection.signal, AbortSignal.timeout(42000)]),
-          headers: written ? { Range: `bytes=${written}-${part.bytes - 1}` } : undefined,
+        const source = partSources[failures % partSources.length];
+        const fromArchive = source === archiveSource;
+        const offset = fromArchive ? part.offset : 0;
+        const limit = fromArchive ? Math.min(written + archiveRangeSize, part.bytes) : part.bytes;
+        const start = offset + written;
+        const end = offset + limit - 1;
+        const useRange = fromArchive || written > 0;
+        const url = fromArchive ? source : new URL(part.file, source);
+        const response = await requestFor(url, {
+          signal: AbortSignal.any([signal, connection.signal]),
+          headers: useRange ? { Range: `bytes=${start}-${end}` } : undefined,
         });
-        if (response.status !== 200 && (response.status !== 206 || !written)) {
+        const validStatus = response.status === 206 ? useRange : !fromArchive && response.status === 200;
+        if (!validStatus) {
+          await response.body?.cancel();
           throw new Error('Download HTTP ' + response.status);
         }
-        const expectedRange = `bytes ${written}-${part.bytes - 1}/${part.bytes}`;
+        const expectedRange = `bytes ${start}-${end}/${fromArchive ? bytes : part.bytes}`;
         const contentRange = response.headers.get('content-range');
-        if (response.status === 206 && contentRange && contentRange !== expectedRange) {
+        if (response.status === 206 && (fromArchive || contentRange) && contentRange !== expectedRange) {
+          await response.body?.cancel();
           throw new Error('Invalid download range.');
         }
         let skip = response.status === 200 ? written : 0;
         reader = response.body.getReader();
-        while (written < data.length) {
+        while (written < limit) {
           renew();
           const { done, value } = await reader.read();
           if (done) throw new Error('Download ended before the part was complete.');
           const alreadyReceived = Math.min(value.length, skip);
           skip -= alreadyReceived;
           const chunk = value.subarray(alreadyReceived);
-          if (written + chunk.length > data.length) {
+          if (written + chunk.length > limit) {
             written = 0;
             report(0);
             throw new Error('Unexpected part length.');
@@ -126,22 +143,23 @@
           report(written);
         }
         clearTimeout(timer);
-        if (await digest(data) !== part.sha256) {
-          written = 0;
-          report(0);
-          throw new Error('Part SHA-256 mismatch.');
+        if (written === part.bytes) {
+          if (await digest(data) !== part.sha256) {
+            written = 0;
+            report(0);
+            throw new Error('Part SHA-256 mismatch.');
+          }
+          return data;
         }
-        return data;
       } catch (error) {
         signal.throwIfAborted();
-        if (attempt === 7) throw new Error(`${part.file}: ${error.message}`, { cause: error });
-        console.debug(`Greytide download retry ${part.file}, next line ${1 + ((attempt + 1) % sources.length)}`);
+        failures += 1;
+        if (failures >= 9) throw new Error(`${part.file}: ${error.message}`, { cause: error });
+        console.debug(`Greytide download retry ${part.file}, next line ${1 + (failures % partSources.length)}`);
       } finally {
         clearTimeout(timer);
-        if (written < data.length) {
-          connection.abort();
-          reader?.cancel().catch(() => {});
-        }
+        reader?.cancel().catch(() => {});
+        connection.abort();
       }
     }
   }
@@ -292,7 +310,7 @@
       if (!paused) console.warn('Greytide formal download:', error.message);
       status.textContent = paused
         ? '已暂停。继续时会复用已校验的分段。'
-        : '下载中断。可继续已下载的分段，也可使用 GitHub 或百度网盘。';
+        : '下载中断。可点击「继续分段下载」，或使用上方的 ZIP 直链。';
       button.textContent = '继续分段下载';
     } finally {
       active = undefined;
