@@ -43,6 +43,7 @@
     bufferingTimer = window.setTimeout(() => showResult(true), 6500);
   }
 
+  document.getElementById("tactics-direct").hidden = true;
   inspect.hidden = false;
   inspect.addEventListener("click", () => {
     state = "inspect";

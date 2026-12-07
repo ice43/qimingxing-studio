@@ -17,7 +17,6 @@
   <script src="site.js?v=9" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=2" defer></script>
-  <script src="tactics.js?v=1" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -71,10 +70,7 @@
             <a class="button button-gold" id="tactics-download" href="#formal-download" hidden>下载正式版</a>
           </div>
           <p class="tactics-status" id="tactics-status" role="status" aria-atomic="true"></p>
-          <noscript>
-            <p>草火沿相连的草地蔓延，水可以扑灭草火。</p>
-            <a class="trial-video-link" href="assets/tactics-ambush.mp4">观看点火实机片段</a>
-          </noscript>
+          <p id="tactics-direct"><a class="trial-video-link" href="assets/tactics-ambush.mp4">观看点火实机片段</a></p>
         </div>
         <figure class="tactics-evidence">
           <div class="tactics-scene" id="tactics-scene">
@@ -96,6 +92,7 @@
         </figure>
       </div>
     </section>
+    <script src="tactics.js?v=2" async></script>
 
     <section class="trial-band" id="play" aria-labelledby="trial-title">
       <div class="shell trial">
