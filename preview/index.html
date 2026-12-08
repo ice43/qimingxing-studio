@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14131b">
+  <title>网页试玩暂未开放 · 灰潮远征军</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #14131b;
+      color: #f6ede0;
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(58rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    a { color: #f4cf8d; }
+    a:focus-visible { outline: 2px solid #f4cf8d; outline-offset: 4px; }
+    header { margin-bottom: 1.25rem; }
+    section {
+      min-height: 26rem;
+      display: grid;
+      align-content: end;
+      padding: clamp(1.25rem, 5vw, 3rem);
+      background: linear-gradient(180deg, #13121a35, #13121a 84%),
+        #24202b url("../assets/studio-hero.webp") center top / cover no-repeat;
+      border: 1px solid #655247;
+      border-radius: .8rem;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); }
+    p { max-width: 36rem; line-height: 1.65; color: #ded2c5; }
+    .choices { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .5rem; }
+    .choices a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: .55rem 1rem;
+      border: 1px solid #f4cf8d;
+      border-radius: .4rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .choices a:first-child { background: #f4cf8d; color: #171319; }
+    @media (max-width: 30rem) { main { margin-top: 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="../#play">← 返回下载与试玩</a></header>
+    <section aria-labelledby="preview-title">
+      <h1 id="preview-title">网页试玩暂未开放</h1>
+      <p>《灰潮远征军》的浏览器版本正在准备。现在可以下载 Windows 正式版游玩九关战役，或先观看实机演示。</p>
+      <nav class="choices" aria-label="现有体验入口">
+        <a href="../#formal-download">下载 Windows 正式版</a>
+        <a href="../#footage">观看实机演示</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
