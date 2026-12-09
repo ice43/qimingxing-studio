@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script src="settings.js?v=14" defer></script>
   <script src="site.js?v=10" defer></script>
   <script src="windows-download.js?v=4" defer></script>
@@ -90,157 +90,156 @@
       </a>
     </nav>
 
-    <section class="tactics section" id="tactics" aria-labelledby="tactics-title" data-tactics>
-      <div class="shell tactics-grid">
-        <div class="tactics-copy">
-          <p class="trial-edition">第 3 关 · 暮影猎径</p>
-          <h2 id="tactics-title">点火</h2>
-          <p>伏击运输队，至少保住一辆货车。出手前，沿着相连的草地看看火会从哪边蔓延。</p>
-          <div class="tactics-controls" role="group" aria-label="战术演示操作">
-            <button class="button button-gold" id="tactics-inspect" type="button" aria-controls="tactics-markers" hidden>火焰场景交互</button>
-            <button class="button button-gold" id="tactics-ignite" type="button" aria-controls="tactics-scene" hidden>点燃草地</button>
-            <button class="button button-outline" id="tactics-reset" type="button" hidden>重看</button>
-            <a class="button button-gold" id="tactics-download" href="#formal-download" hidden>下载正式版</a>
-          </div>
-          <p class="tactics-status" id="tactics-status" role="status" aria-atomic="true"></p>
-          <p id="tactics-direct"><a class="trial-video-link" href="assets/tactics-ambush.mp4">观看点火实机片段</a></p>
-        </div>
-        <figure class="tactics-evidence">
-          <div class="tactics-scene" id="tactics-scene">
-            <img id="tactics-before" src="assets/tactics-ambush-before.webp" width="960" height="540" loading="lazy" decoding="async" alt="暮影猎径点火前的实机战场">
-            <img id="tactics-after" data-src="assets/tactics-ambush-fire.webp" width="960" height="540" decoding="async" alt="同一场战斗稍后，货车附近多格草地正在燃烧" hidden>
-            <video id="tactics-video" data-src="assets/tactics-ambush.mp4" playsinline muted controls preload="none" width="960" height="540" aria-label="暮影猎径点火及同一战斗稍后的实机片段" hidden></video>
-            <div id="tactics-markers" class="tactics-markers" hidden>
-              <span class="tactics-marker marker-cargo" aria-hidden="true">1</span>
-              <span class="tactics-marker marker-grass" aria-hidden="true">2</span>
-              <span class="tactics-marker marker-allies" aria-hidden="true">3</span>
-            </div>
-          </div>
-          <figcaption>实机录像互动演示</figcaption>
-          <ol class="tactics-legend" id="tactics-legend" hidden>
-            <li>货车</li>
-            <li>相连草地</li>
-            <li>友军站位</li>
-          </ol>
-        </figure>
-      </div>
-    </section>
-    <script>
-      (() => {
-        const section = document.querySelector("[data-tactics]");
-        if (!section) return;
-      
-        const before = document.getElementById("tactics-before");
-        const after = document.getElementById("tactics-after");
-        const video = document.getElementById("tactics-video");
-        const markers = document.getElementById("tactics-markers");
-        const legend = document.getElementById("tactics-legend");
-        const inspect = document.getElementById("tactics-inspect");
-        const ignite = document.getElementById("tactics-ignite");
-        const reset = document.getElementById("tactics-reset");
-        const download = document.getElementById("tactics-download");
-        const status = document.getElementById("tactics-status");
-        const lesson = "草火会沿相连的草地蔓延，需要控火时，可以用水扑灭草火。";
-        let state = "ready";
-        let playback = 0;
-        let bufferingTimer;
-      
-        function clearBufferingTimer() {
-          window.clearTimeout(bufferingTimer);
-        }
-      
-        function showResult(fallback = false) {
-          if (state !== "loading" && state !== "playing") return;
-          const returnFocus = document.activeElement === video || document.activeElement === document.body;
-          state = "result";
-          clearBufferingTimer();
-          video.pause();
-          video.hidden = true;
-          if (!after.hasAttribute("src")) after.src = after.dataset.src;
-          after.hidden = false;
-          before.hidden = true;
-          reset.hidden = false;
-          download.hidden = false;
-          status.textContent = fallback ? "短片暂未加载，画面显示同一战斗稍后的草火。" + lesson : lesson;
-          if (returnFocus) reset.focus({ preventScroll: true });
-        }
-      
-        function startBufferingTimer() {
-          if (state !== "loading" && state !== "playing") return;
-          clearBufferingTimer();
-          bufferingTimer = window.setTimeout(() => showResult(true), 6500);
-        }
-      
-        document.getElementById("tactics-direct").hidden = true;
-        inspect.hidden = false;
-        inspect.addEventListener("click", () => {
-          state = "inspect";
-          markers.hidden = false;
-          legend.hidden = false;
-          inspect.hidden = true;
-          ignite.hidden = false;
-          status.textContent = "右侧是货车。看看待点燃的草格与友军的位置，留意相连的草地。";
-          ignite.focus({ preventScroll: true });
-        });
-      
-        ignite.addEventListener("click", () => {
-          if (state !== "inspect") return;
-          state = "loading";
-          const request = ++playback;
-          markers.hidden = true;
-          legend.hidden = true;
-          ignite.hidden = true;
-          reset.hidden = false;
-          video.hidden = false;
-          status.textContent = "正在加载点火实机片段。";
-          if (!video.hasAttribute("src")) video.src = video.dataset.src;
-          startBufferingTimer();
-          video.focus({ preventScroll: true });
-          video.play().catch(() => {
-            if (request === playback) showResult(true);
-          });
-        });
-      
-        video.addEventListener("playing", () => {
-          if (state !== "loading" && state !== "playing") return;
-          clearBufferingTimer();
-          before.hidden = true;
-          if (state === "loading") status.textContent = "短片先展示点火，再切到同一战斗稍后的火势。";
-          state = "playing";
-        });
-        video.addEventListener("waiting", startBufferingTimer);
-        video.addEventListener("error", () => showResult(true));
-        video.addEventListener("ended", () => showResult());
-      
-        reset.addEventListener("click", () => {
-          state = "ready";
-          playback++;
-          clearBufferingTimer();
-          video.pause();
-          if (video.hasAttribute("src")) {
-            video.removeAttribute("src");
-            video.load();
-          }
-          video.hidden = true;
-          after.hidden = true;
-          before.hidden = false;
-          markers.hidden = true;
-          legend.hidden = true;
-          ignite.hidden = true;
-          reset.hidden = true;
-          download.hidden = true;
-          inspect.hidden = false;
-          status.textContent = "";
-          inspect.focus({ preventScroll: true });
-        });
-      })();
-    </script>
-
     <section class="media-band section" id="recordings" aria-labelledby="recordings-title">
       <div class="shell">
         <div class="section-heading">
           <h2 id="recordings-title">战役实机</h2>
         </div>
+        <section class="tactics" id="tactics" aria-labelledby="tactics-title" data-tactics>
+          <div class="tactics-grid">
+            <div class="tactics-copy">
+              <p class="trial-edition">第 3 关 · 暮影猎径</p>
+              <h3 id="tactics-title">点火</h3>
+              <p>伏击运输队，至少保住一辆货车。出手前，沿着相连的草地看看火会从哪边蔓延。</p>
+              <div class="tactics-controls" role="group" aria-label="战术演示操作">
+                <button class="button button-gold" id="tactics-inspect" type="button" aria-controls="tactics-markers" hidden>火焰场景交互</button>
+                <button class="button button-gold" id="tactics-ignite" type="button" aria-controls="tactics-scene" hidden>点燃草地</button>
+                <button class="button button-outline" id="tactics-reset" type="button" hidden>重看</button>
+                <a class="button button-gold" id="tactics-download" href="#formal-download" hidden>下载正式版</a>
+              </div>
+              <p class="tactics-status" id="tactics-status" role="status" aria-atomic="true"></p>
+              <p id="tactics-direct"><a class="trial-video-link" href="assets/tactics-ambush.mp4">观看点火实机片段</a></p>
+            </div>
+            <figure class="tactics-evidence">
+              <div class="tactics-scene" id="tactics-scene">
+                <img id="tactics-before" src="assets/tactics-ambush-before.webp" width="960" height="540" loading="lazy" decoding="async" alt="暮影猎径点火前的实机战场">
+                <img id="tactics-after" data-src="assets/tactics-ambush-fire.webp" width="960" height="540" decoding="async" alt="同一场战斗稍后，货车附近多格草地正在燃烧" hidden>
+                <video id="tactics-video" data-src="assets/tactics-ambush.mp4" playsinline muted controls preload="none" width="960" height="540" aria-label="暮影猎径点火及同一战斗稍后的实机片段" hidden></video>
+                <div id="tactics-markers" class="tactics-markers" hidden>
+                  <span class="tactics-marker marker-cargo" aria-hidden="true">1</span>
+                  <span class="tactics-marker marker-grass" aria-hidden="true">2</span>
+                  <span class="tactics-marker marker-allies" aria-hidden="true">3</span>
+                </div>
+              </div>
+              <figcaption>实机录像互动演示</figcaption>
+              <ol class="tactics-legend" id="tactics-legend" hidden>
+                <li>货车</li>
+                <li>相连草地</li>
+                <li>友军站位</li>
+              </ol>
+            </figure>
+          </div>
+        </section>
+        <script>
+          (() => {
+            const section = document.querySelector("[data-tactics]");
+            if (!section) return;
+
+            const before = document.getElementById("tactics-before");
+            const after = document.getElementById("tactics-after");
+            const video = document.getElementById("tactics-video");
+            const markers = document.getElementById("tactics-markers");
+            const legend = document.getElementById("tactics-legend");
+            const inspect = document.getElementById("tactics-inspect");
+            const ignite = document.getElementById("tactics-ignite");
+            const reset = document.getElementById("tactics-reset");
+            const download = document.getElementById("tactics-download");
+            const status = document.getElementById("tactics-status");
+            const lesson = "草火会沿相连的草地蔓延，需要控火时，可以用水扑灭草火。";
+            let state = "ready";
+            let playback = 0;
+            let bufferingTimer;
+
+            function clearBufferingTimer() {
+              window.clearTimeout(bufferingTimer);
+            }
+
+            function showResult(fallback = false) {
+              if (state !== "loading" && state !== "playing") return;
+              const returnFocus = document.activeElement === video || document.activeElement === document.body;
+              state = "result";
+              clearBufferingTimer();
+              video.pause();
+              video.hidden = true;
+              if (!after.hasAttribute("src")) after.src = after.dataset.src;
+              after.hidden = false;
+              before.hidden = true;
+              reset.hidden = false;
+              download.hidden = false;
+              status.textContent = fallback ? "短片暂未加载，画面显示同一战斗稍后的草火。" + lesson : lesson;
+              if (returnFocus) reset.focus({ preventScroll: true });
+            }
+
+            function startBufferingTimer() {
+              if (state !== "loading" && state !== "playing") return;
+              clearBufferingTimer();
+              bufferingTimer = window.setTimeout(() => showResult(true), 6500);
+            }
+
+            document.getElementById("tactics-direct").hidden = true;
+            inspect.hidden = false;
+            inspect.addEventListener("click", () => {
+              state = "inspect";
+              markers.hidden = false;
+              legend.hidden = false;
+              inspect.hidden = true;
+              ignite.hidden = false;
+              status.textContent = "右侧是货车。看看待点燃的草格与友军的位置，留意相连的草地。";
+              ignite.focus({ preventScroll: true });
+            });
+
+            ignite.addEventListener("click", () => {
+              if (state !== "inspect") return;
+              state = "loading";
+              const request = ++playback;
+              markers.hidden = true;
+              legend.hidden = true;
+              ignite.hidden = true;
+              reset.hidden = false;
+              video.hidden = false;
+              status.textContent = "正在加载点火实机片段。";
+              if (!video.hasAttribute("src")) video.src = video.dataset.src;
+              startBufferingTimer();
+              video.focus({ preventScroll: true });
+              video.play().catch(() => {
+                if (request === playback) showResult(true);
+              });
+            });
+
+            video.addEventListener("playing", () => {
+              if (state !== "loading" && state !== "playing") return;
+              clearBufferingTimer();
+              before.hidden = true;
+              if (state === "loading") status.textContent = "短片先展示点火，再切到同一战斗稍后的火势。";
+              state = "playing";
+            });
+            video.addEventListener("waiting", startBufferingTimer);
+            video.addEventListener("error", () => showResult(true));
+            video.addEventListener("ended", () => showResult());
+
+            reset.addEventListener("click", () => {
+              state = "ready";
+              playback++;
+              clearBufferingTimer();
+              video.pause();
+              if (video.hasAttribute("src")) {
+                video.removeAttribute("src");
+                video.load();
+              }
+              video.hidden = true;
+              after.hidden = true;
+              before.hidden = false;
+              markers.hidden = true;
+              legend.hidden = true;
+              ignite.hidden = true;
+              reset.hidden = true;
+              download.hidden = true;
+              inspect.hidden = false;
+              status.textContent = "";
+              inspect.focus({ preventScroll: true });
+            });
+          })();
+        </script>
         <details class="lesson-clip quick-clip" id="quick-clip">
           <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
           <div class="video-panel">
