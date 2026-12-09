@@ -12,9 +12,9 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script src="settings.js?v=14" defer></script>
-  <script src="site.js?v=10" defer></script>
+  <script src="site.js?v=11" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=2" defer></script>
   <title>灰潮远征军 · 启明星</title>
@@ -80,9 +80,9 @@
         <img src="assets/tactics-ambush-before.webp" width="128" height="78" alt="">
         <span><small>30 秒战术演示</small><strong>暮影猎径</strong></span>
       </a>
-      <a href="#quick-clip" data-open-quick>
+      <a href="#recordings">
         <img src="assets/twin-camps.jpg" width="128" height="78" alt="">
-        <span><small>72 秒实机速览</small><strong>三场关键战役</strong></span>
+        <span><small>完整实机与最高难度打法</small><strong>第 3、6、9 关</strong></span>
       </a>
       <a href="#campaign">
         <img src="assets/titan-core.jpg" width="128" height="78" alt="">
@@ -95,6 +95,123 @@
         <div class="section-heading">
           <h2 id="recordings-title">战役实机</h2>
         </div>
+        <nav class="recording-nav" aria-label="实机关卡">
+          <a href="#recording-3">第 3 关 · 暮影猎径</a>
+          <a href="#recording-6">第 6 关 · 双营会师</a>
+          <a href="#recording-9">第 9 关 · 万烛之心</a>
+          <a href="#guide-full" data-open-guide>42 分钟完整录像</a>
+        </nav>
+
+        <article class="tactics campaign-recording" id="recording-3" aria-labelledby="recording-3-title" data-recording>
+          <div class="tactics-grid">
+            <div class="tactics-copy">
+              <p class="trial-edition">第 3 关</p>
+              <h3 id="recording-3-title">暮影猎径</h3>
+              <p>伏击运输队。等货车实际进场后发动突袭，抢出一轮护车的时间。点火前先给友军留撤离路线。</p>
+              <div class="tactics-controls">
+                <button class="button button-gold" type="button" data-recording-play aria-controls="recording-3-video" aria-label="播放本关 · 第 3 关暮影猎径 · 3 分 47 秒" hidden>播放本关 <span class="recording-duration" aria-hidden="true">03:47</span></button>
+                <a class="button button-outline" href="#tactics">火焰场景交互</a>
+              </div>
+            </div>
+            <div class="tactics-evidence">
+              <div class="tactics-scene">
+                <video id="recording-3-video" controls playsinline webkit-playsinline preload="none" poster="assets/tactics-ambush-before.webp" src="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-03.mp4" width="1280" height="720" aria-label="第 3 关暮影猎径完整实机"></video>
+              </div>
+              <ul class="recording-cues" aria-label="第 3 关视频看点" hidden>
+                <li><button type="button" data-recording-time="30.4" aria-controls="recording-3-video"><span>00:30</span> 战前配装</button></li>
+                <li><button type="button" data-recording-time="52" aria-controls="recording-3-video"><span>00:52</span> 发动突袭</button></li>
+                <li><button type="button" data-recording-time="104.8" aria-controls="recording-3-video"><span>01:45</span> 火线与退路</button></li>
+                <li><button type="button" data-recording-time="211.2" aria-controls="recording-3-video"><span>03:31</span> 战后结算</button></li>
+              </ul>
+              <p class="recording-status" role="status"></p>
+              <a class="trial-video-link recording-file" href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-03.mp4">下载本关 MP4</a>
+            </div>
+          </div>
+          <details class="recording-walkthrough">
+            <summary>「启明星的荣耀」分阶段打法与配装</summary>
+            <ol>
+              <li><strong>战前 · 一路拦截，一路回援</strong><p>让雷恩哈特卡车路，游侠处理薄甲快敌，烛典打重甲并控火。烛典带水、火，辅助带回页。伊蕾西娅带晨星与晨露，特殊位按需要选白垣保人，或选雷律接烛典的水。选伏击点时打开站位预览，确认拦截组能挡住两辆车之间的近路，侧翼有人能及时赶回。</p></li>
+              <li><strong>前期 · 等车落位再突袭</strong><p>两辆车各有 45 点生命。等车出现，先看行动条上谁下一手能伤车，再发动突袭，让当时已在场的敌军空过一次自然行动。把这个窗口用来清掉拆车者或卡住其落点。晨星给能赶在下一次车损前行动的队友。</p></li>
+              <li><strong>中期 · 盯住双车，必要时控火</strong><p>荣耀有三名夜裔猎杀者和三座蓝焰禁制图腾。每次转火先查两辆车下一手会挨谁打。准备点火时，先把护车者撤到火线外，从不连己方退路的一端下手，手里留水法扑火。水法过后留意湿润连锁，尽快把友军移出图腾射程。</p></li>
+              <li><strong>后期 · 先稳住存活的车</strong><p>一侧救不回来时，立刻把机动队撤回另一车。保至少一车并全歼即可过关。想为第 6 关取得三游侠支援，结算时要保住双车和全部实派游侠 NPC，且至少派过一名游侠。</p></li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="tactics campaign-recording" id="recording-6" aria-labelledby="recording-6-title" data-recording>
+          <div class="tactics-grid">
+            <div class="tactics-copy">
+              <p class="trial-edition">第 6 关</p>
+              <h3 id="recording-6-title">誓桥·双营会师</h3>
+              <p>守营与护车同时进行。补给车入营既能回血，也能抬高营地的生命上限。荣耀档要守过 14／27／49 名敌人的三波进攻。</p>
+              <div class="tactics-controls">
+                <button class="button button-gold" type="button" data-recording-play aria-controls="recording-6-video" aria-label="播放本关 · 第 6 关誓桥·双营会师 · 22 分 56 秒" hidden>播放本关 <span class="recording-duration" aria-hidden="true">22:56</span></button>
+              </div>
+            </div>
+            <div class="tactics-evidence">
+              <div class="tactics-scene">
+                <video id="recording-6-video" controls playsinline webkit-playsinline preload="none" poster="assets/recordings/chapter-06.webp" src="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-06.mp4" width="1280" height="720" aria-label="第 6 关双营会师完整实机"></video>
+              </div>
+              <ul class="recording-cues" aria-label="第 6 关视频看点" hidden>
+                <li><button type="button" data-recording-time="62.4" aria-controls="recording-6-video"><span>01:02</span> 守营与车路</button></li>
+                <li><button type="button" data-recording-time="135.2" aria-controls="recording-6-video"><span>02:15</span> 西侧接援</button></li>
+                <li><button type="button" data-recording-time="856.8" aria-controls="recording-6-video"><span>14:17</span> 水雷配合</button></li>
+                <li><button type="button" data-recording-time="1352" aria-controls="recording-6-video"><span>22:32</span> 双营收尾</button></li>
+              </ul>
+              <p class="recording-status" role="status"></p>
+              <a class="trial-video-link recording-file" href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-06.mp4">下载本关 MP4</a>
+            </div>
+          </div>
+          <details class="recording-walkthrough">
+            <summary>「启明星的荣耀」分阶段打法与配装</summary>
+            <ol>
+              <li><strong>战前 · 高台输出，地面留回援</strong><p>弩手和术士上高台看车线，步兵守营门、绞盘，骑兵护车，中线留一名能转场的机动手。自选支援可让烛典带水、电弧、激发和回页，搭配伊蕾西娅的白垣、晨露、晨星。营线撑得住时，伊蕾西娅的特殊位可换雷律追打湿润敌军。</p></li>
+              <li><strong>第一波 · 保第一辆能进门的车</strong><p>两营各从 90 生命起步，一辆车成功入营可让该营当前生命和上限各增加 45。先挡下一手能打车或打营的人，门洞和车的下一格都要让开。开绞盘后敌我都能走，最后一辆车进门、门洞空出来再关。</p></li>
+              <li><strong>第二波 · 分开数两条计时</strong><p>第二波敌军实际入场后，全场累计 4 次自然行动，雷恩哈特和最多两名自选支援从西侧接应。第三批补给车则等两个完整自然行动轮才发车。提前腾出西侧入口和车路。拿到三游侠资格时，营地撑不住就立即接三人进场。两营都稳，可以留到第三波，选三个合法敌后空格突袭来敌。</p></li>
+              <li><strong>第三波 · 拆掉威胁营门的组合</strong><p>先拦马上要打到车或营的敌军，再切能开裂隙、持续召唤或在门口制造元素连锁的精英。对执旗官续盾的目标安排连续攻击。波末安全时装填、治疗、换防，再清远处尾兵。两营同时告急时，集中救还有补给机会的一营。</p></li>
+              <li><strong>结算 · 为后续关卡保援军</strong><p>至少保一营即可通关。双营都保住会为第 9 关争取阿德里安，护车骑兵生还可为第 8 关提供骑兵。妮娅和已经入场的战地医生另有存活记录。</p></li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="tactics campaign-recording" id="recording-9" aria-labelledby="recording-9-title" data-recording>
+          <div class="tactics-grid">
+            <div class="tactics-copy">
+              <p class="trial-edition">第 9 关</p>
+              <h3 id="recording-9-title">万烛之心</h3>
+              <p>从营救龙骑、重整队伍打到化身核心。先压低四个部位的血线，连续击破后，趁三倍承伤窗口集火核心。</p>
+              <div class="tactics-controls">
+                <button class="button button-gold" type="button" data-recording-play aria-controls="recording-9-video" aria-label="播放本关 · 第 9 关万烛之心 · 15 分 43 秒" hidden>播放本关 <span class="recording-duration" aria-hidden="true">15:43</span></button>
+              </div>
+            </div>
+            <div class="tactics-evidence">
+              <div class="tactics-scene">
+                <video id="recording-9-video" controls playsinline webkit-playsinline preload="none" poster="assets/recordings/chapter-09.webp" src="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-09.mp4" width="1280" height="720" aria-label="第 9 关万烛之心完整实机"></video>
+              </div>
+              <ul class="recording-cues" aria-label="第 9 关视频看点" hidden>
+                <li><button type="button" data-recording-time="38.4" aria-controls="recording-9-video"><span>00:38</span> 营救维尔兰</button></li>
+                <li><button type="button" data-recording-time="198.4" aria-controls="recording-9-video"><span>03:18</span> 虚弱塞勒斯</button></li>
+                <li><button type="button" data-recording-time="312" aria-controls="recording-9-video"><span>05:12</span> 化身四部位</button></li>
+                <li><button type="button" data-recording-time="652.8" aria-controls="recording-9-video"><span>10:53</span> 三倍承伤窗口</button></li>
+              </ul>
+              <p class="recording-status" role="status"></p>
+              <a class="trial-video-link recording-file" href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-gameplay-guide/Greytide-Chapter-09.mp4">下载本关 MP4</a>
+            </div>
+          </div>
+          <details class="recording-walkthrough">
+            <summary>「启明星的荣耀」分阶段打法与配装（含剧透）</summary>
+            <ol>
+              <li><strong>战前 · 物理、法术、净化各有人</strong><p>雷恩哈特配游侠或弩手负责物理，烛典带水、电弧、激发，辅助按需要在回页和共鸣之间选。伊蕾西娅带晨星和晨露，特殊位可带白垣顶压力。阿德里安已解锁时可用整线分担净化，战地医生可补恢复并以真伤协攻胸腔。走营救或劝说路线前，核对文书与支援资格。</p></li>
+              <li><strong>第一阶段 · 救出受控维尔兰</strong><p>分派行动者拆三枚龙誓钉，留一个完整的 3×3 回场空地。看到俯冲预警就撤开残血和治疗者，已经附着的火焰用水或净化处理。主角带龙誓诅咒时，每次自身自然行动会掉 2 点本场生命上限，优先完成拆钉。</p></li>
+              <li><strong>第二阶段 · 收队接援，再打虚弱塞勒斯</strong><p>拆完钉先让两翼回到可互援的站位，并腾出援军入口。荣耀另有雪怪。破寒甲会提前它的行动，动手前先撤走能被它接着打到的残血。若眼下能迅速结束塞勒斯阶段，集中可用输出打塞勒斯。救出维尔兰并完成八份文书的正确推理后，才有机会在击败虚弱塞勒斯后选择劝说。</p></li>
+              <li><strong>终阶段 · 四处压血，按行动条连破</strong><p>法术打高物防左臂，物理打高法抗右臂。胸腔会沿相邻队友跳真伤，分开站位。魂炉的混乱会耽误关键手，留一次可用净化。先把四处压到下一手就能收掉，再按行动条连续击破，赶在最早击毁的部位完成 3 次自身恢复行动前达成四破。</p></li>
+              <li><strong>破局 · 三倍窗口马上打核心</strong><p>荣耀核心 777 生命，每完成 2 次自身行动就成长一层。四破打断全图湮灭蓄能、削一层成长，并让核心空过一次行动，进入三倍承伤窗口。晨星留给能完成最后一破或马上打到核心的人。把激发、终局或游侠爆发留到窗口内。若部位提前复苏，先解除混乱并重新对齐四处血线，再做下一次四破。</p></li>
+            </ol>
+          </details>
+        </article>
+
+        <p class="video-credits recordings-credits">实机配乐含 HorrorPen 的《Winds Of Stories》。<a href="https://opengameart.org/content/winds-of-stories">曲目来源</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+
         <section class="tactics" id="tactics" aria-labelledby="tactics-title" data-tactics>
           <div class="tactics-grid">
             <div class="tactics-copy">
@@ -249,7 +366,9 @@
             </video>
           </div>
         </details>
-        <div class="guide-layout">
+        <details class="lesson-clip guide-archive" id="guide-full">
+          <summary>完整原录像 <span>42 分 47 秒</span></summary>
+          <div class="guide-layout">
           <div class="guide-main">
             <div class="guide-screen">
               <img id="guide-preview" src="assets/guide-poster.webp" width="1280" height="720" loading="lazy" alt="《灰潮远征军》第 9 关战场实机画面">
@@ -273,7 +392,6 @@
               <a id="guide-segment-file" target="_blank" rel="noopener">打开本段 MP4</a>
               <button type="button" id="guide-retry" hidden>重试本段</button>
             </div>
-            <p class="video-credits">配乐含 HorrorPen 的《Winds Of Stories》。<a href="https://opengameart.org/content/winds-of-stories">曲目来源</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
           </div>
           <section class="guide-chapters" id="guide-chapters" aria-labelledby="guide-chapters-title">
             <h3 id="guide-chapters-title">视频章节</h3>
@@ -313,7 +431,8 @@
               </li>
             </ol>
           </section>
-        </div>
+          </div>
+        </details>
         <details class="lesson-clip" id="lesson-clip">
           <summary>序章技能演示 <span>22 秒</span></summary>
           <div class="media-grid">
@@ -578,7 +697,7 @@
                   <li><strong>一侧崩了就集中另一侧</strong><p>把两车同时救回的尝试留给仍有行动窗口的时候。已经失车就优先保另一辆，清掉能碰车的敌人后再收尾。想拿双车支援仍需真实保全两车和出场游侠，通关后查结算。</p></li>
                 </ol>
               </details>
-              <a class="mission-video" href="#guide-chapters" data-guide-jump="21">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+              <a class="mission-video" href="#recording-3">看本关实机攻略 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -675,7 +794,7 @@
                   <li><strong>第三波先保通关，再保两营</strong><p>两营都危险时，把恢复和机动输出优先给仍能靠下一辆车回稳的一营。队伍技能或弹药见底就收回门内，先恢复防线。想给终战留将军、给灯塔留骑兵时，收尾前检查两座营、护车骑兵和妮娅。若战地医生已经入场，也尽量让其存活，可在后续返回支援。</p></li>
                 </ol>
               </details>
-              <a class="mission-video" href="#guide-chapters" data-guide-jump="247.767">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+              <a class="mission-video" href="#recording-6">看本关实机攻略 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -783,7 +902,7 @@
                   <li><strong>两条选择各算各的</strong><p>营救是救下维尔兰，共契是救援完成后的支援选择，劝说是塞勒斯加入的独立判断。三者各有条件。用水晶球自选支援时沿用所选队伍，不叠加常规两批援军。</p></li>
                 </ol>
               </details>
-              <a class="mission-video" href="#guide-chapters" data-guide-jump="1624">看本关实机攻略 <span aria-hidden="true">↗</span></a>
+              <a class="mission-video" href="#recording-9">看本关实机攻略 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>

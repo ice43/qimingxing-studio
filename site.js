@@ -122,12 +122,73 @@ for (const link of document.querySelectorAll("[data-open-quick]")) {
   });
 }
 
+const guideArchive = document.getElementById("guide-full");
+for (const link of document.querySelectorAll("[data-open-guide]")) {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    guideArchive.open = true;
+  });
+}
+function revealGuideChapter() {
+  if (location.hash === "#guide-chapters") guideArchive.open = true;
+}
+revealGuideChapter();
+window.addEventListener("hashchange", revealGuideChapter);
+
+const pageVideos = document.querySelectorAll("main video");
+for (const video of pageVideos) {
+  video.addEventListener("play", () => {
+    for (const other of pageVideos) {
+      if (other !== video && !other.paused) other.pause();
+    }
+  });
+}
+
+for (const recording of document.querySelectorAll("[data-recording]")) {
+  const video = recording.querySelector("video");
+  const playButton = recording.querySelector("[data-recording-play]");
+  const cues = recording.querySelector(".recording-cues");
+  const status = recording.querySelector(".recording-status");
+  const loadError = "本关录像暂时无法播放，可重试或下载本关 MP4。";
+
+  async function playRecording(time) {
+    if (video.error) video.load();
+    if (time !== undefined || video.ended) video.currentTime = time ?? 0;
+    video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "nearest" });
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      status.textContent = error.name === "NotAllowedError" ? "请点播放器上的播放按钮继续。" : loadError;
+    }
+  }
+
+  playButton.hidden = false;
+  cues.hidden = false;
+  playButton.addEventListener("click", () => playRecording());
+  for (const cue of cues.querySelectorAll("button")) {
+    cue.addEventListener("click", () => playRecording(Number(cue.dataset.recordingTime)));
+  }
+  video.addEventListener("waiting", () => {
+    if (!video.paused) status.textContent = "正在加载本关录像…";
+  });
+  video.addEventListener("playing", () => { status.textContent = ""; });
+  video.addEventListener("pause", () => {
+    if (!video.error) status.textContent = "";
+  });
+  video.addEventListener("error", () => { status.textContent = loadError; });
+}
+
 showLink("guide-file", settings?.guideVideoUrl);
 
 const guide = document.getElementById("guide-video");
 const guideStatus = document.getElementById("guide-status");
 const timestamps = Array.from(document.querySelectorAll("button[data-seek]"));
 const boundaries = settings?.guideSegmentBoundaries;
+guideArchive.addEventListener("toggle", () => {
+  if (!guideArchive.open) guide.pause();
+});
 if (boundaries?.length > 1) {
   const segmentPicker = document.getElementById("guide-segment");
   const segmentFile = document.getElementById("guide-segment-file");
@@ -240,13 +301,6 @@ if (boundaries?.length > 1) {
         scroll: stackedGuide.matches,
         focus: stackedGuide.matches && event.detail === 0
       });
-    });
-  }
-  for (const link of document.querySelectorAll("a[data-guide-jump]")) {
-    link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      playGuideAt(Number(link.dataset.guideJump), { scroll: true, focus: event.detail === 0 });
     });
   }
   guide.addEventListener("loadedmetadata", applyPendingSeek);

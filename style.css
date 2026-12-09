@@ -554,6 +554,67 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
   border-top: 1px solid #523e4d66;
   background: linear-gradient(180deg, #16141d, var(--page) 55%);
 }
+.recording-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.recording-nav a, .recording-cues button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #c4a88255;
+  background: #101823;
+  color: var(--ivory);
+  text-decoration: none;
+}
+.recording-nav a { font-size: .87rem; }
+.recording-nav a:hover, .recording-cues button:hover {
+  border-color: var(--gold);
+  background: #252c38;
+}
+.campaign-recording .tactics-grid { gap: clamp(20px, 4vw, 54px); }
+.campaign-recording h3 { font-size: clamp(1.75rem, 3.3vw, 3.1rem); }
+.recording-duration, .recording-cues button span { font-variant-numeric: tabular-nums; }
+.recording-duration { font-size: .78rem; }
+.recording-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.recording-cues button { padding-inline: 8px; font-size: .78rem; cursor: pointer; }
+.recording-cues button span, .recording-status { color: var(--gold); }
+.recording-status:not(:empty) { margin-top: 8px; font-size: .84rem; }
+.recording-file { font-size: .82rem; }
+.recording-walkthrough { margin-top: 16px; border-top: 1px solid #c4a88255; }
+.recording-walkthrough summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 700;
+}
+.recording-walkthrough ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 5vw, 60px);
+  row-gap: 16px;
+  margin: 4px 0 0;
+  padding-inline-start: 1.45em;
+  color: #e4dcca;
+  font-size: .92rem;
+}
+.recording-walkthrough li::marker { color: var(--gold); font-weight: 700; }
+.recording-walkthrough li strong { color: var(--ivory); }
+.recording-walkthrough li p { margin-top: 4px; }
+.recordings-credits { margin: 0 0 24px; }
+.guide-archive .guide-layout { padding: 4px clamp(12px, 3vw, 24px) 22px; }
 .quick-clip.lesson-clip { margin: 0 0 20px; }
 .quick-clip .video-panel { padding: 0 16px 16px; }
 .quick-clip video { max-width: 960px; margin-inline: auto; }
@@ -852,6 +913,7 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
   .campaign-grid { grid-template-columns: minmax(0, 1fr); }
   .trial-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .media-grid, .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .campaign-recording .tactics-grid { grid-template-columns: minmax(0, 1fr); }
   .guide-actions .guide-jump { display: inline-flex; }
   .stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .stills h3 { grid-column: 1 / -1; margin: 0; }
@@ -898,6 +960,7 @@ summary:focus-visible { outline: 2px solid #ffdc9e; outline-offset: -4px; }
   .reel-links span { grid-template-columns: auto; gap: 0; }
   .reel-links a::after { margin-left: auto; color: var(--gold); content: "›"; }
   .tactics-grid, .trial .formal-download { grid-template-columns: minmax(0, 1fr); }
+  .recording-walkthrough ol { grid-template-columns: minmax(0, 1fr); }
   .tactics-status { min-height: 0; }
   .tactics-status:empty { margin-top: 0; }
   .tactics-copy h3 { margin-bottom: 10px; }
