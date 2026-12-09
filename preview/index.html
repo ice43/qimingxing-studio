@@ -3,60 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14131b">
-  <title>网页试玩暂未开放 · 灰潮远征军</title>
+  <meta name="theme-color" content="#101016">
+  <meta name="description" content="在浏览器中任选《灰潮远征军》的序章三关、誓桥双营会师或黑暗灯塔。">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <style>
-    :root {
-      color-scheme: dark;
-      background: #14131b;
-      color: #f6ede0;
-      font-family: system-ui, "Microsoft YaHei", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { width: min(58rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
-    a { color: #f4cf8d; }
-    a:focus-visible { outline: 2px solid #f4cf8d; outline-offset: 4px; }
-    header { margin-bottom: 1.25rem; }
-    section {
-      min-height: 26rem;
-      display: grid;
-      align-content: end;
-      padding: clamp(1.25rem, 5vw, 3rem);
-      background: linear-gradient(180deg, #13121a35, #13121a 84%),
-        #24202b url("../assets/studio-hero.webp") center top / cover no-repeat;
-      border: 1px solid #655247;
-      border-radius: .8rem;
-    }
-    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); }
-    p { max-width: 36rem; line-height: 1.65; color: #ded2c5; }
-    .choices { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .5rem; }
-    .choices a {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      padding: .55rem 1rem;
-      border: 1px solid #f4cf8d;
-      border-radius: .4rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    .choices a:first-child { background: #f4cf8d; color: #171319; }
-    @media (max-width: 30rem) { main { margin-top: 1rem; } }
-  </style>
+  <link rel="stylesheet" href="preview.css?v=3">
+  <script src="preview.js?v=3" defer></script>
+  <title>网页试玩 · 灰潮远征军</title>
 </head>
 <body>
+  <header class="topbar">
+    <div class="wrap topbar-content">
+      <a class="back-link" href="../#play"><span aria-hidden="true">←</span> 返回官网</a>
+      <a href="../#formal-download">下载正式版 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
   <main>
-    <header><a href="../#play">← 返回下载与试玩</a></header>
-    <section aria-labelledby="preview-title">
-      <h1 id="preview-title">网页试玩暂未开放</h1>
-      <p>《灰潮远征军》的浏览器版本正在准备。现在可以下载 Windows 正式版游玩九关战役，或先观看实机演示。</p>
-      <nav class="choices" aria-label="现有体验入口">
-        <a href="../#formal-download">下载 Windows 正式版</a>
-        <a href="../#footage">观看实机演示</a>
-      </nav>
+    <div id="selection">
+      <section class="hero" aria-labelledby="title">
+        <img class="hero-art" src="../assets/studio-hero.webp" alt="" fetchpriority="high">
+        <div class="wrap hero-copy">
+          <p class="eyebrow">灰潮远征军</p>
+          <h1 id="title">网页试玩</h1>
+          <p>看准先攻顺序，用元素联动与破盾打开战局。</p>
+          <button class="primary" type="button" data-chapter="1">快速开战 <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="wrap chapters" aria-labelledby="chapter-picker">
+        <div class="chapter-heading">
+          <h2 id="chapter-picker">选择关卡</h2>
+          <p>一般难度</p>
+        </div>
+        <div class="chapter-grid">
+          <button class="chapter" type="button" data-chapter="1">
+            <img src="../assets/prologue-camp.webp" width="1280" height="720" alt="">
+            <span class="chapter-copy">
+              <span class="chapter-number">序章一</span>
+              <strong>整军出征</strong>
+              <span>布阵出征，练习先攻与技能</span>
+            </span>
+          </button>
+          <button class="chapter" type="button" data-chapter="2">
+            <img src="art/prologue-2.webp" width="800" height="450" alt="">
+            <span class="chapter-copy">
+              <span class="chapter-number">序章二</span>
+              <strong>知敌而战</strong>
+              <span>分辨护甲与法抗，试出湿润接雷</span>
+            </span>
+          </button>
+          <button class="chapter" type="button" data-chapter="3">
+            <img src="art/prologue-3.webp" width="800" height="450" alt="">
+            <span class="chapter-copy">
+              <span class="chapter-number">序章三</span>
+              <strong>巨神镇压</strong>
+              <span>调动援军，打开巨神核心</span>
+            </span>
+          </button>
+          <button class="chapter campaign-chapter" type="button" data-chapter="6">
+            <img src="../assets/campaign/chapter-06.webp" width="800" height="450" alt="">
+            <span class="chapter-copy">
+              <span class="chapter-number">战役第 6 关</span>
+              <strong>誓桥·双营会师</strong>
+              <span>守住双营，护送补给，调遣援军</span>
+            </span>
+          </button>
+          <button class="chapter campaign-chapter" type="button" data-chapter="8">
+            <img src="../assets/campaign/chapter-08.webp" width="800" height="450" alt="">
+            <span class="chapter-copy">
+              <span class="chapter-number">战役第 8 关</span>
+              <strong>黑暗灯塔</strong>
+              <span>我军满状态 · 灯塔破盾战</span>
+            </span>
+          </button>
+        </div>
+        <p class="availability">任意选关。第 6、8 关可选择手动指挥或 AI 辅助。</p>
+      </section>
+      <dialog id="mode-selection" aria-labelledby="mode-selection-title">
+        <form method="dialog">
+          <h3 id="mode-selection-title">选择指挥方式</h3>
+          <p>手动指挥由你操作部队。AI 辅助启用代理指挥，战斗中可以随时接回。第 6 关的援军决策由你完成。</p>
+          <div class="confirmation-actions">
+            <button type="submit" value="manual" autofocus>手动指挥</button>
+            <button type="submit" value="assist" class="primary">AI 辅助</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+    <section class="wrap player" id="player" hidden aria-labelledby="mission-title">
+      <div class="player-toolbar">
+        <button type="button" id="choose">← 返回选关</button>
+        <h2 id="mission-title" tabindex="-1"></h2>
+        <button type="button" id="fullscreen" disabled>全屏</button>
+      </div>
+      <div class="player-content">
+        <div class="game-column">
+          <div class="viewport">
+            <canvas id="game" width="1280" height="720" tabindex="0" aria-label="灰潮远征军游戏画面" aria-hidden="true" inert></canvas>
+            <div class="loading" id="loading" role="status" aria-live="polite">
+              <p id="loading-text">正在启动游戏</p>
+              <progress id="loading-progress" value="0" max="100" aria-label="下载进度"></progress>
+              <button type="button" class="primary" id="retry" hidden>重新载入</button>
+            </div>
+          </div>
+          <div class="subtitle-bar" id="subtitle-bar" hidden>
+            <button type="button" id="subtitle-toggle" aria-controls="subtitle" aria-pressed="true">解说字幕</button>
+            <p id="subtitle" aria-live="polite"></p>
+          </div>
+        </div>
+        <aside class="guide" id="guide" hidden aria-labelledby="guide-title">
+          <h3 id="guide-title">AI 攻略助手</h3>
+          <p class="guide-context" id="guide-context">可随时交还手动操作。</p>
+          <div class="guide-actions">
+            <button class="primary" type="button" id="agent" aria-pressed="false" disabled>开启 AI 代理指挥</button>
+            <button type="button" id="hint" disabled>查看战术提示</button>
+          </div>
+          <p id="guide-status" class="guide-status" role="status">手动操作</p>
+          <h4>战术说明</h4>
+          <p id="explanation" aria-live="polite">开战后可查看当前行动的建议及依据。</p>
+        </aside>
+      </div>
+      <p class="player-message" id="player-message" role="status" hidden></p>
+      <dialog id="agent-confirmation" aria-labelledby="agent-confirmation-title" aria-describedby="agent-confirmation-text">
+        <form method="dialog">
+          <h3 id="agent-confirmation-title">开启 AI 代理指挥？</h3>
+          <p id="agent-confirmation-text">AI 将操作我方角色。你可以随时交还手动操作。</p>
+          <div class="confirmation-actions">
+            <button type="submit" value="cancel" autofocus>保持手动</button>
+            <button type="submit" value="enable" class="primary">确认开启</button>
+          </div>
+        </form>
+      </dialog>
     </section>
+    <noscript><p class="wrap">请启用 JavaScript 以载入游戏。</p></noscript>
   </main>
 </body>
 </html>

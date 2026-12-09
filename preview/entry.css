@@ -1,0 +1,27 @@
+.footage-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .34fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.footage-feature .trailer-panel { margin: 0; }
+
+.footage-web {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #8d6946;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #342534, var(--surface) 70%);
+}
+
+.footage-web p { margin-block: 8px 17px; color: var(--muted); font-size: .94rem; }
+.footage-web .button { min-height: 44px; }
+.footage-web .button span { margin-left: .25em; }
+
+@media (max-width: 760px) {
+  .footage-feature { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
