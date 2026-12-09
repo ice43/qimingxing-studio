@@ -1,3 +1,42 @@
+const trailer = document.getElementById("trailer-video");
+const trailerCover = document.getElementById("trailer-cover");
+const trailerStart = document.getElementById("trailer-start");
+const trailerBack = document.getElementById("trailer-back");
+const trailerMessage = document.getElementById("trailer-message");
+
+function showTrailerCover() {
+  trailer.pause();
+  trailer.hidden = true;
+  trailerBack.hidden = true;
+  trailerCover.hidden = false;
+  trailerStart.focus({ preventScroll: true });
+}
+
+function showTrailerError() {
+  if (trailer.hidden) return;
+  showTrailerCover();
+  trailerMessage.textContent = "暂时无法播放。可以重试，或选择「直接打开视频」。";
+}
+
+trailerStart.addEventListener("click", async event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  trailerCover.hidden = true;
+  trailer.hidden = false;
+  trailerBack.hidden = false;
+  trailerMessage.textContent = "";
+  if (trailer.error) trailer.load();
+  if (trailer.ended) trailer.currentTime = 0;
+  trailer.focus({ preventScroll: true });
+  try {
+    await trailer.play();
+  } catch (error) {
+    if (error.name !== "AbortError") showTrailerError();
+  }
+});
+trailer.addEventListener("error", showTrailerError);
+trailerBack.addEventListener("click", showTrailerCover);
+
 function showLink(id, address) {
   if (!address) return false;
   try {

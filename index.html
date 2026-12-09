@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。体验暮影猎径战术演示，下载 Windows 正式版或序章试玩，查看九关实机攻略。">
+  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。观看《向神而行》实机宣传片，下载 Windows 正式版或序章试玩，查看九关实机攻略。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
   <meta property="og:title" content="灰潮远征军 · 启明星">
-  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。体验第三关点火伏击，下载完整战役或序章试玩。">
+  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。观看实机宣传片《向神而行》，下载完整战役或序章试玩。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="settings.js?v=14" defer></script>
-  <script src="site.js?v=9" defer></script>
+  <script src="site.js?v=10" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=2" defer></script>
   <title>灰潮远征军 · 启明星</title>
@@ -28,9 +28,10 @@
         <span>启明星</span>
       </a>
       <nav aria-label="主导航">
+        <a class="nav-film" href="#footage">宣传片</a>
         <a href="#games">玩法</a>
         <a class="nav-campaign" href="#campaign">攻略</a>
-        <a href="#footage">实机</a>
+        <a class="nav-recordings" href="#recordings">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
       <a class="header-trial" href="#play">下载游戏 <span aria-hidden="true">↓</span></a>
@@ -38,24 +39,56 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="game-title">
-      <picture class="hero-art">
-        <source media="(max-width: 620px)" srcset="assets/studio-hero-mobile.webp">
-        <img src="assets/studio-hero.webp" width="2200" height="1238" alt="" fetchpriority="high">
-      </picture>
-      <div class="shell hero-inner">
-        <div class="hero-copy">
-          <p class="hero-genre">单人奇幻战棋</p>
-          <h1 id="game-title">灰潮远征军</h1>
-          <p class="hero-intro">车队已入伏。点火能逼出草里的敌人，也可能烧向我方防线。你会先看哪里？</p>
-          <div class="actions">
-            <a class="button button-gold" href="#tactics">30 秒战术演示 <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="#formal-download">下载 Windows 正式版</a>
+    <section class="cinema" id="footage" aria-labelledby="game-title">
+      <div class="cinema-stage">
+        <div class="cinema-cover" id="trailer-cover">
+          <picture class="cinema-art">
+            <source media="(max-width: 620px)" srcset="assets/studio-hero-mobile.webp">
+            <img src="assets/studio-hero.webp" width="2200" height="1238" fetchpriority="high" alt="">
+          </picture>
+          <div class="shell cinema-inner">
+            <div class="cinema-copy">
+              <p class="cinema-genre">单人奇幻战棋</p>
+              <h1 id="game-title">灰潮远征军</h1>
+              <p class="cinema-synopsis">灰烛村一夜之间杳无人烟。沿着军需运输线，率领远征军追查失踪的村民。</p>
+              <div class="cinema-actions">
+                <a class="film-play" id="trailer-start" href="assets/greytide-trailer-144s-20261204-r10.mp4" aria-controls="trailer-video"><span class="film-triangle" aria-hidden="true"></span>播放宣传片<span class="film-runtime" aria-label="2 分 24 秒">02:24</span></a>
+                <a class="cinema-download" href="#formal-download">下载游戏 <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
           </div>
-          <p class="hero-platform">完整九关战役 · <a href="#trial-windows">序章试玩</a></p>
         </div>
+        <video id="trailer-video" controls playsinline webkit-playsinline preload="none" width="1280" height="720" tabindex="0" aria-label="灰潮远征军实机宣传片《向神而行》" hidden>
+          <source src="assets/greytide-trailer-144s-20261204-r10.mp4" type="video/mp4">
+          <a href="assets/greytide-trailer-144s-20261204-r10.mp4">打开宣传片 MP4</a>
+        </video>
+      </div>
+      <div class="cinema-caption">
+        <div class="shell cinema-caption-inner">
+          <p><span class="film-mark" aria-hidden="true">▶</span> 官方宣传片 <strong>向神而行</strong></p>
+          <div class="film-tools">
+            <button id="trailer-back" type="button" hidden>返回封面</button>
+            <a href="assets/greytide-trailer-144s-20261204-r10.mp4">直接打开视频 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p id="trailer-message" class="shell" role="status"></p>
       </div>
     </section>
+
+    <nav class="shell reel-links" aria-label="实机与战役">
+      <a href="#tactics">
+        <img src="assets/tactics-ambush-before.webp" width="128" height="78" alt="">
+        <span><small>30 秒战术演示</small><strong>暮影猎径</strong></span>
+      </a>
+      <a href="#quick-clip" data-open-quick>
+        <img src="assets/twin-camps.jpg" width="128" height="78" alt="">
+        <span><small>72 秒实机速览</small><strong>三场关键战役</strong></span>
+      </a>
+      <a href="#campaign">
+        <img src="assets/titan-core.jpg" width="128" height="78" alt="">
+        <span><small>九关战役攻略</small><strong>关卡与分支</strong></span>
+      </a>
+    </nav>
 
     <section class="tactics section" id="tactics" aria-labelledby="tactics-title" data-tactics>
       <div class="shell tactics-grid">
@@ -203,120 +236,10 @@
       })();
     </script>
 
-    <section class="trial-band" id="play" aria-labelledby="trial-title">
-      <div class="shell trial">
-        <header class="trial-intro">
-          <h2 id="trial-title">下载与试玩</h2>
-          <p>正式版包含完整九关战役。序章试玩包含部署、行动顺序与元素协作教学。</p>
-          <p class="trial-scope" id="trial-wechat" hidden>微信内可点右上角菜单，选择「在浏览器打开」后再下载。</p>
-          <noscript>
-            <p><a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Trial-Windows-x64.zip">Windows 序章试玩 ZIP</a> · <a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Android-arm64.apk">Android 序章试玩 APK</a></p>
-            <p><a href="https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89">Windows 百度网盘下载</a> · 提取码 ng89</p>
-          </noscript>
-        </header>
-        <aside class="footage-download formal-download" id="formal-download" aria-labelledby="formal-download-title">
-          <div class="formal-copy">
-            <p class="trial-edition">完整九关战役</p>
-            <h3 id="formal-download-title">Windows 正式版</h3>
-            <p>Windows 64 位 · ZIP 约 664 MB · 直链免登录</p>
-            <ol class="formal-start">
-              <li>完整解压 ZIP，双击 <code>启明星-灰潮远征军.exe</code>。</li>
-              <li>首次游玩选「新游戏」，按提示完成序章。</li>
-              <li>选「接受指引 · 自由探索」→「启程」。在地图上选 03「暮影林道」，点「出发」进入「暮影猎径」。</li>
-            </ol>
-          </div>
-          <div class="footage-download-actions">
-            <a class="button button-gold" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>直接下载正式版 ZIP</a>
-            <a class="button button-outline" id="formal-baidu-download" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener" title="自动填入提取码，使用百度网盘客户端下载">百度网盘下载完整版</a>
-            <button class="button button-outline" id="full-fast-button" type="button" hidden>分段下载正式版</button>
-            <details class="download-alternatives">
-              <summary>下载遇到问题</summary>
-              <p>分段下载可保留已校验的进度。也可切换下载线路。</p>
-              <a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Windows-x64.zip">GitHub 下载</a>
-            </details>
-          </div>
-          <div class="windows-progress" id="full-progress" hidden>
-            <progress id="full-progress-bar" aria-label="正式版下载进度" value="0" max="100"></progress>
-            <p id="full-progress-message" role="status"></p>
-            <button class="button button-outline" id="full-cancel-button" type="button">暂停下载</button>
-            <a class="button button-gold" id="full-save-link" hidden>保存正式版 ZIP</a>
-          </div>
-        </aside>
-        <div class="trial-platforms" id="trial-platforms">
-          <section class="trial-instructions" id="trial-windows" aria-labelledby="trial-windows-title">
-            <h3 id="trial-windows-title"><span id="footage-download-title">Windows 序章试玩</span></h3>
-            <p class="platform-meta">序章三关 · Windows x64 · ZIP 约 643 MB</p>
-            <button class="button button-outline" id="windows-fast-button" type="button" hidden>浏览器分段下载</button>
-            <div class="windows-progress" id="windows-progress" hidden>
-              <progress id="windows-progress-bar" aria-label="下载进度" value="0" max="100"></progress>
-              <p id="windows-progress-message" role="status"></p>
-              <button class="button button-outline" id="windows-cancel-button" type="button">取消下载</button>
-              <a class="button button-gold" id="windows-save-link" hidden>保存 ZIP</a>
-            </div>
-            <div class="download-actions" id="download-actions" hidden>
-              <div class="baidu-option" id="baidu-option" hidden>
-                <a id="baidu-link" target="_blank" rel="noopener">百度网盘下载 <span class="download-arrow" aria-hidden="true">↗</span></a>
-                <div class="baidu-code" id="baidu-code" hidden>
-                  <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
-                  <button type="button" id="copy-code">复制</button>
-                  <p class="visually-hidden" id="copy-status" role="status"></p>
-                </div>
-              </div>
-              <a class="download-direct" id="download-link" hidden>
-                <span><strong>GitHub ZIP 下载</strong><small>连接 GitHub 正常时使用</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <p class="download-status" id="download-status">试玩下载链接待发布。</p>
-            <p id="windows-transfer" hidden><a class="trial-video-link" href="https://ice43.github.io/qimingxing-studio/#play" id="windows-share">复制电脑版下载页</a> <span id="windows-share-status" role="status"></span></p>
-            <p>解压 ZIP，双击 <code>Greytide-Prologue.exe</code>，在主菜单选择「开始序章试玩」。</p>
-            <a class="trial-video-link" href="assets/greytide-trial-guide.pdf">序章安装指南（PDF）</a>
-          </section>
-          <section class="trial-instructions" id="trial-android" aria-labelledby="trial-android-title">
-            <h3 id="trial-android-title">Android 序章试玩</h3>
-            <p class="platform-meta">Android 8.0 以上 · ARM64 · 横屏触控</p>
-            <div class="download-actions" id="android-download-actions" hidden>
-              <a class="download-direct" id="android-link" hidden>
-                <span><strong>下载 Android APK</strong><small id="android-size">序章三关测试版</small></span>
-                <span class="download-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <p class="download-status" id="android-status">安装包准备中。</p>
-            <p id="android-instructions" hidden>用手机浏览器下载 APK，再从「下载」打开安装。进入游戏后横屏游玩。</p>
-          </section>
-          <section class="trial-instructions" id="trial-apple" aria-labelledby="trial-apple-title">
-            <h3 id="trial-apple-title">iPhone / iPad</h3>
-            <p id="apple-status">iOS 版适配中，暂未开放下载。</p>
-            <div class="download-actions" id="apple-download-actions" hidden>
-              <a class="download-direct" id="apple-link" hidden>
-                <span><strong>通过 TestFlight 安装</strong><small>iPhone / iPad 测试版</small></span>
-                <span class="download-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="apple-preview-links">
-              <a class="trial-video-link" href="#tactics">打开 30 秒战术演示</a>
-              <a class="trial-video-link" href="#quick-clip" data-open-quick>看 72 秒实机</a>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="media-band section" id="footage" aria-labelledby="footage-title">
+    <section class="media-band section" id="recordings" aria-labelledby="recordings-title">
       <div class="shell">
         <div class="section-heading">
-          <h2 id="footage-title">实机视频</h2>
-        </div>
-        <p class="footage-links">
-          <a class="button button-outline" href="#tactics">30 秒战术演示</a>
-          <a class="button button-gold" href="#formal-download">下载 Windows 正式版</a>
-        </p>
-        <div class="trailer-panel video-panel">
-          <video id="trailer-video" controls playsinline webkit-playsinline preload="none" poster="assets/greytide-trailer-144s-20261204.webp" width="1280" height="720" aria-label="灰潮远征军 144 秒实机宣传片">
-            <source src="assets/greytide-trailer-144s-20261204-r10.mp4" type="video/mp4">
-            <a href="assets/greytide-trailer-144s-20261204-r10.mp4">打开实机宣传片</a>
-          </video>
-          <a class="trailer-direct" href="assets/greytide-trailer-144s-20261204-r10.mp4">直接打开视频</a>
+          <h2 id="recordings-title">战役实机</h2>
         </div>
         <details class="lesson-clip quick-clip" id="quick-clip">
           <summary>72 秒实机速览 <span>第 3、6、9 关</span></summary>
@@ -419,6 +342,105 @@
           </aside>
           </div>
         </details>
+      </div>
+    </section>
+
+    <section class="trial-band" id="play" aria-labelledby="trial-title">
+      <div class="shell trial">
+        <header class="trial-intro">
+          <h2 id="trial-title">下载与试玩</h2>
+          <p>正式版包含完整九关战役。序章试玩包含部署、行动顺序与元素协作教学。</p>
+          <p class="trial-scope" id="trial-wechat" hidden>微信内可点右上角菜单，选择「在浏览器打开」后再下载。</p>
+          <noscript>
+            <p><a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Trial-Windows-x64.zip">Windows 序章试玩 ZIP</a> · <a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Android-arm64.apk">Android 序章试玩 APK</a></p>
+            <p><a href="https://pan.baidu.com/s/1LnnGNrtRzJPAuf36Lw2l6w?pwd=ng89">Windows 百度网盘下载</a> · 提取码 ng89</p>
+          </noscript>
+        </header>
+        <aside class="footage-download formal-download" id="formal-download" aria-labelledby="formal-download-title">
+          <div class="formal-copy">
+            <p class="trial-edition">完整九关战役</p>
+            <h3 id="formal-download-title">Windows 正式版</h3>
+            <p>Windows 64 位 · ZIP 约 664 MB · 直链免登录</p>
+            <ol class="formal-start">
+              <li>完整解压 ZIP，双击 <code>启明星-灰潮远征军.exe</code>。</li>
+              <li>首次游玩选「新游戏」，按提示完成序章。</li>
+              <li>选「接受指引 · 自由探索」→「启程」。在地图上选 03「暮影林道」，点「出发」进入「暮影猎径」。</li>
+            </ol>
+          </div>
+          <div class="footage-download-actions">
+            <a class="button button-gold" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>直接下载正式版 ZIP</a>
+            <a class="button button-outline" id="formal-baidu-download" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener" title="自动填入提取码，使用百度网盘客户端下载">百度网盘下载完整版</a>
+            <button class="button button-outline" id="full-fast-button" type="button" hidden>分段下载正式版</button>
+            <details class="download-alternatives">
+              <summary>下载遇到问题</summary>
+              <p>分段下载可保留已校验的进度。也可切换下载线路。</p>
+              <a href="https://github.com/ice43/qimingxing-studio/releases/download/greytide-prologue-v1.0/Greytide-Prologue-Windows-x64.zip">GitHub 下载</a>
+            </details>
+          </div>
+          <div class="windows-progress" id="full-progress" hidden>
+            <progress id="full-progress-bar" aria-label="正式版下载进度" value="0" max="100"></progress>
+            <p id="full-progress-message" role="status"></p>
+            <button class="button button-outline" id="full-cancel-button" type="button">暂停下载</button>
+            <a class="button button-gold" id="full-save-link" hidden>保存正式版 ZIP</a>
+          </div>
+        </aside>
+        <div class="trial-platforms" id="trial-platforms">
+          <section class="trial-instructions" id="trial-windows" aria-labelledby="trial-windows-title">
+            <h3 id="trial-windows-title"><span id="footage-download-title">Windows 序章试玩</span></h3>
+            <p class="platform-meta">序章三关 · Windows x64 · ZIP 约 643 MB</p>
+            <button class="button button-outline" id="windows-fast-button" type="button" hidden>浏览器分段下载</button>
+            <div class="windows-progress" id="windows-progress" hidden>
+              <progress id="windows-progress-bar" aria-label="下载进度" value="0" max="100"></progress>
+              <p id="windows-progress-message" role="status"></p>
+              <button class="button button-outline" id="windows-cancel-button" type="button">取消下载</button>
+              <a class="button button-gold" id="windows-save-link" hidden>保存 ZIP</a>
+            </div>
+            <div class="download-actions" id="download-actions" hidden>
+              <div class="baidu-option" id="baidu-option" hidden>
+                <a id="baidu-link" target="_blank" rel="noopener">百度网盘下载 <span class="download-arrow" aria-hidden="true">↗</span></a>
+                <div class="baidu-code" id="baidu-code" hidden>
+                  <span id="baidu-code-label">提取码 <code id="baidu-code-value"></code></span>
+                  <button type="button" id="copy-code">复制</button>
+                  <p class="visually-hidden" id="copy-status" role="status"></p>
+                </div>
+              </div>
+              <a class="download-direct" id="download-link" hidden>
+                <span><strong>GitHub ZIP 下载</strong><small>连接 GitHub 正常时使用</small></span>
+                <span class="download-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="download-status" id="download-status">试玩下载链接待发布。</p>
+            <p id="windows-transfer" hidden><a class="trial-video-link" href="https://ice43.github.io/qimingxing-studio/#play" id="windows-share">复制电脑版下载页</a> <span id="windows-share-status" role="status"></span></p>
+            <p>解压 ZIP，双击 <code>Greytide-Prologue.exe</code>，在主菜单选择「开始序章试玩」。</p>
+            <a class="trial-video-link" href="assets/greytide-trial-guide.pdf">序章安装指南（PDF）</a>
+          </section>
+          <section class="trial-instructions" id="trial-android" aria-labelledby="trial-android-title">
+            <h3 id="trial-android-title">Android 序章试玩</h3>
+            <p class="platform-meta">Android 8.0 以上 · ARM64 · 横屏触控</p>
+            <div class="download-actions" id="android-download-actions" hidden>
+              <a class="download-direct" id="android-link" hidden>
+                <span><strong>下载 Android APK</strong><small id="android-size">序章三关测试版</small></span>
+                <span class="download-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="download-status" id="android-status">安装包准备中。</p>
+            <p id="android-instructions" hidden>用手机浏览器下载 APK，再从「下载」打开安装。进入游戏后横屏游玩。</p>
+          </section>
+          <section class="trial-instructions" id="trial-apple" aria-labelledby="trial-apple-title">
+            <h3 id="trial-apple-title">iPhone / iPad</h3>
+            <p id="apple-status">iOS 版适配中，暂未开放下载。</p>
+            <div class="download-actions" id="apple-download-actions" hidden>
+              <a class="download-direct" id="apple-link" hidden>
+                <span><strong>通过 TestFlight 安装</strong><small>iPhone / iPad 测试版</small></span>
+                <span class="download-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="apple-preview-links">
+              <a class="trial-video-link" href="#tactics">打开 30 秒战术演示</a>
+              <a class="trial-video-link" href="#quick-clip" data-open-quick>看 72 秒实机</a>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
 
