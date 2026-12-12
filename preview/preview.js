@@ -246,6 +246,13 @@ async function readRuntimeConfiguration() {
 
 async function startEngine() {
   const { loader, ...config } = await readRuntimeConfiguration();
+  const embeddedLoader = document.querySelector("#unity-loader-source");
+  if (!window.createUnityInstance && embeddedLoader) {
+    const script = document.createElement("script");
+    script.textContent = embeddedLoader.textContent;
+    document.head.append(script);
+    script.remove();
+  }
   if (!window.createUnityInstance) {
     try {
       await loadScript(loader);
@@ -331,6 +338,7 @@ for (const button of document.querySelectorAll("[data-chapter]")) {
     modeSelection.returnValue = "cancel";
     modeSelection.showModal();
   });
+  button.disabled = false;
 }
 modeSelection.addEventListener("close", () => {
   const choice = pendingChoice;
