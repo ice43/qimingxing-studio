@@ -23,6 +23,8 @@ const loading = document.querySelector("#loading");
 const loadingText = document.querySelector("#loading-text");
 const progress = document.querySelector("#loading-progress");
 const retry = document.querySelector("#retry");
+const loadDownload = document.querySelector(".load-download");
+const runtimeConfiguration = document.querySelector("#runtime-configuration");
 const choose = document.querySelector("#choose");
 const fullscreen = document.querySelector("#fullscreen");
 const guide = document.querySelector("#guide");
@@ -51,6 +53,7 @@ let chapterButton;
 let pendingChoice;
 let startWithAssist = false;
 let readyTimeout;
+let startupPhase = "loader";
 let subtitleTimer;
 let captionReadyAt = 0;
 let nextCaption = "";
@@ -95,6 +98,11 @@ function setCanvasAccessible(value) {
   canvas.setAttribute("aria-hidden", String(!value));
 }
 
+function showLoadActions(value) {
+  retry.hidden = !value;
+  if (loadDownload) loadDownload.hidden = !value;
+}
+
 function showSelection() {
   clearTimeout(readyTimeout);
   if (confirmation.open) confirmation.close("cancel");
@@ -123,8 +131,14 @@ function showLoadFailure() {
   loading.hidden = false;
   progress.hidden = true;
   setCanvasAccessible(false);
-  loadingText.textContent = "游戏载入失败。请检查网络，或换用最新版 Chrome、Edge 再试。";
-  retry.hidden = false;
+  if (startupPhase === "loader") {
+    loadingText.textContent = "游戏启动文件连接超时。请重新载入。";
+  } else if (startupPhase === "resources") {
+    loadingText.textContent = "游戏资源载入失败。请重新载入，或下载正式版。";
+  } else {
+    loadingText.textContent = "战场启动失败。请重新载入，或下载正式版。";
+  }
+  showLoadActions(true);
 }
 
 function reloadPreview(chapter) {
@@ -145,6 +159,9 @@ function sendPendingChapter() {
   if (!desiredChapter || sentChapter || returning || !engine || !engineReady) return;
   clearTimeout(readyTimeout);
   sentChapter = desiredChapter;
+  startupPhase = "battle";
+  progress.hidden = false;
+  showLoadActions(false);
   loadingText.textContent = "正在载入「" + chapters.get(desiredChapter) + "」";
   progress.removeAttribute("value");
   showMessage("");
@@ -168,6 +185,7 @@ window.greytidePublish = (kind, value) => {
     playableChapter = Number(value);
     fullscreen.disabled = !player.requestFullscreen || !document.fullscreenEnabled;
     loading.hidden = true;
+    showLoadActions(false);
     subtitleBar.hidden = false;
     showCaption(introductions.get(playableChapter), 6500);
     setCanvasAccessible(true);
@@ -200,23 +218,51 @@ window.greytidePublish = (kind, value) => {
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
+    function finish(error) {
+      clearTimeout(timeout);
+      script.onload = script.onerror = null;
+      if (error) {
+        script.remove();
+        reject(error);
+      } else {
+        resolve();
+      }
+    }
     script.src = src;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("Unity loader could not be downloaded."));
+    script.onload = () => finish(window.createUnityInstance ? null : new Error("Unity loader did not initialize."));
+    script.onerror = () => finish(new Error("Unity loader could not be downloaded."));
+    const timeout = setTimeout(() => finish(new Error("Unity loader download timed out.")), 20000);
     document.head.append(script);
   });
 }
 
-async function startEngine() {
-  const response = await fetch("runtime.json", {
-    cache: "no-cache",
-    signal: AbortSignal.timeout(30000),
-  });
+async function readRuntimeConfiguration() {
+  if (runtimeConfiguration) return JSON.parse(runtimeConfiguration.textContent);
+  // Older copies of the page can pick up this script before they refresh their HTML.
+  const response = await fetch("runtime.json", { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error("Runtime configuration could not be downloaded.");
-  const { loader, ...config } = await response.json();
-  await loadScript(loader);
+  return response.json();
+}
+
+async function startEngine() {
+  const { loader, ...config } = await readRuntimeConfiguration();
+  if (!window.createUnityInstance) {
+    try {
+      await loadScript(loader);
+    } catch {
+      if (desiredChapter) loadingText.textContent = "正在重新连接游戏";
+      await loadScript(loader);
+    }
+  }
+  startupPhase = "resources";
+  if (desiredChapter && retry.hidden) {
+    loadingText.textContent = "正在加载游戏资源";
+    progress.removeAttribute("value");
+  }
+  const versionedAssets = new Set([config.dataUrl, config.frameworkUrl, config.codeUrl]);
   engine = await window.createUnityInstance(canvas, {
     ...config,
+    cacheControl: url => versionedAssets.has(url) ? "immutable" : "no-store",
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
     showBanner(value, type) {
       if (type === "error") {
@@ -234,6 +280,27 @@ async function startEngine() {
   sendPendingChapter();
 }
 
+function startOrResume() {
+  loading.hidden = false;
+  progress.hidden = false;
+  progress.removeAttribute("value");
+  showLoadActions(false);
+  watchStartup();
+  if (!startup) {
+    startupPhase = "loader";
+    loadingText.textContent = "正在连接游戏";
+    startup = startEngine().catch(error => {
+      if (startupPhase === "loader") startup = undefined;
+      engineReady = false;
+      console.error(error);
+      showLoadFailure();
+    });
+  } else {
+    loadingText.textContent = "正在加载游戏资源";
+    sendPendingChapter();
+  }
+}
+
 function openChapter(chapter, button, assist = false) {
   if (desiredChapter || !chapters.has(chapter)) return;
   chapterButton = button;
@@ -243,11 +310,6 @@ function openChapter(chapter, button, assist = false) {
   selection.hidden = true;
   player.hidden = false;
   fullscreen.disabled = true;
-  loading.hidden = false;
-  progress.hidden = false;
-  progress.value = 0;
-  retry.hidden = true;
-  loadingText.textContent = "正在连接游戏";
   explanation.textContent = openingHint;
   subtitleBar.hidden = true;
   showMessage("");
@@ -255,14 +317,7 @@ function openChapter(chapter, button, assist = false) {
   title.focus();
   window.scrollTo(0, 0);
 
-  watchStartup();
-  if (!startup) startup = startEngine().catch(error => {
-    startup = undefined;
-    engineReady = false;
-    console.error(error);
-    showLoadFailure();
-  });
-  else sendPendingChapter();
+  startOrResume();
 }
 
 for (const button of document.querySelectorAll("[data-chapter]")) {
@@ -303,7 +358,7 @@ choose.addEventListener("click", () => {
   loadingText.textContent = "正在返回选关";
   progress.hidden = false;
   progress.removeAttribute("value");
-  retry.hidden = true;
+  showLoadActions(false);
   readyTimeout = window.setTimeout(() => reloadPreview(0), 15000);
   try {
     send("ReturnToSelection");
@@ -311,7 +366,10 @@ choose.addEventListener("click", () => {
     reloadPreview(0);
   }
 });
-retry.addEventListener("click", () => reloadPreview(desiredChapter));
+retry.addEventListener("click", () => {
+  if (startup) reloadPreview(desiredChapter);
+  else startOrResume();
+});
 agent.addEventListener("click", () => {
   if (!aiOn) {
     confirmation.returnValue = "cancel";

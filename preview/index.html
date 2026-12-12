@@ -6,8 +6,20 @@
   <meta name="theme-color" content="#101016">
   <meta name="description" content="在浏览器中任选《灰潮远征军》的序章三关、誓桥双营会师或黑暗灯塔。">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="preview.css?v=3">
-  <script src="preview.js?v=3" defer></script>
+  <link rel="stylesheet" href="preview.css?v=4">
+  <script type="application/json" id="runtime-configuration">
+{
+  "loader": "https://ice43.github.io/greytide-web-preview/runtime/preview-6ee4241eefbe/Build/build-preview-v2.loader.js",
+  "dataUrl": "https://ice43.github.io/greytide-web-preview/runtime/preview-6ee4241eefbe/Build/build-preview-v2.data.unityweb",
+  "frameworkUrl": "https://ice43.github.io/greytide-web-preview/runtime/preview-6ee4241eefbe/Build/build-preview-v2.framework.js.unityweb",
+  "codeUrl": "https://ice43.github.io/greytide-web-preview/runtime/preview-6ee4241eefbe/Build/build-preview-v2.wasm.unityweb",
+  "streamingAssetsUrl": "https://ice43.github.io/greytide-web-preview/runtime/preview-6ee4241eefbe/StreamingAssets",
+  "companyName": "启明星",
+  "productName": "灰潮远征军 · 网页试玩",
+  "productVersion": "preview-6ee4241eefbe"
+}
+  </script>
+  <script src="preview.js?v=4" defer></script>
   <title>网页试玩 · 灰潮远征军</title>
 </head>
 <body>
@@ -75,7 +87,7 @@
             </span>
           </button>
         </div>
-        <p class="availability">任意选关。第 6、8 关可选择手动指挥或 AI 辅助。</p>
+        <p class="availability">第 6、8 关可选择手动指挥或 AI 辅助。首次试玩需下载约 480 MB 游戏资源。</p>
       </section>
       <dialog id="mode-selection" aria-labelledby="mode-selection-title">
         <form method="dialog">
@@ -102,6 +114,7 @@
               <p id="loading-text">正在启动游戏</p>
               <progress id="loading-progress" value="0" max="100" aria-label="下载进度"></progress>
               <button type="button" class="primary" id="retry" hidden>重新载入</button>
+              <a class="load-download" href="../#formal-download" hidden>前往正式版下载</a>
             </div>
           </div>
           <div class="subtitle-bar" id="subtitle-bar" hidden>
