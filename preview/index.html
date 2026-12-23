@@ -56,6 +56,14 @@ button:disabled { cursor: default; opacity: .55; }
 .topbar-content { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 12px; }
 .topbar a { font-size: .92rem; text-decoration: none; }
 .topbar a:hover { color: var(--gold); }
+.quick-downloads { display: flex; align-items: center; gap: clamp(8px, 3vw, 26px); }
+.quick-downloads a { display: inline-flex; min-height: 44px; align-items: center; }
+.quick-downloads .cloud { color: var(--gold); }
+.quick-downloads .cloud:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 430px) {
+  .topbar a { font-size: .8rem; }
+  .topbar .optional { display: none; }
+}
 .back-link span { margin-right: .35em; color: var(--gold); }
 
 .hero {
@@ -234,7 +242,10 @@ progress { width: min(330px, 72%); accent-color: var(--gold); }
   <header class="topbar">
     <div class="wrap topbar-content">
       <a class="back-link" href="../#play"><span aria-hidden="true">←</span> 返回官网</a>
-      <a href="../#formal-download">下载正式版 <span aria-hidden="true">↗</span></a>
+      <nav class="quick-downloads" aria-label="正式版下载">
+        <a href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>正式版 ZIP ↓</a>
+        <a class="cloud" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener">百度网盘<span class="optional"> · f66t</span> ↗</a>
+      </nav>
     </div>
   </header>
   <main>
