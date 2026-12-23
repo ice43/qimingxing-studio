@@ -12,11 +12,16 @@
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
   <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:" && location.pathname.startsWith("/qimingxing-studio/")) {
+      navigator.serviceWorker.register("./access-sw.js").catch(() => {});
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=18">
   <script src="settings.js?v=14" defer></script>
   <script src="site.js?v=12" defer></script>
   <script src="windows-download.js?v=4" defer></script>
-  <script src="formal-download.js?v=2" defer></script>
+  <script src="formal-download.js?v=3" defer></script>
   <title>灰潮远征军 · 启明星</title>
 </head>
 <body>
@@ -70,11 +75,11 @@
             <p>完整九关 · 64 位 · ZIP 约 664 MB</p>
           </div>
           <div class="access-actions">
-            <a class="button button-gold" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>下载正式版 ZIP <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener">百度网盘 · f66t <span aria-hidden="true">↗</span></a>
+            <a class="button button-gold" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener noreferrer">国内下载 · 百度网盘 <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>免登录 ZIP <span aria-hidden="true">↓</span></a>
             <a class="button button-outline" href="preview/">网页试玩 · 选关 <span aria-hidden="true">→</span></a>
           </div>
-          <p class="access-tip">直链慢可改用百度网盘，提取码 <b>f66t</b>。<a href="#formal-download">分段续传与启动说明</a></p>
+          <p class="access-tip">提取码 <b>f66t</b> 已随链接填写。<a href="download.html">扫码下载</a><a href="download.html" download="灰潮远征军_独立下载页.html">保存备用下载页</a><a href="#formal-download">分段续传与启动说明</a></p>
         </div>
       </div>
       <div class="cinema-caption">
@@ -503,8 +508,9 @@
             </ol>
           </div>
           <div class="footage-download-actions">
-            <a class="button button-gold" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>直接下载正式版 ZIP</a>
-            <a class="button button-outline" id="formal-baidu-download" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener">百度网盘完整版 · 提取码 f66t</a>
+            <a class="button button-gold" id="formal-baidu-download" href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener noreferrer">国内下载 · 百度网盘 · f66t</a>
+            <a class="button button-outline" href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>免登录正式版 ZIP · GitHub</a>
+            <a href="download.html">扫码或复制网盘地址</a>
             <button class="button button-outline" id="full-fast-button" type="button" hidden>分段下载正式版</button>
             <details class="download-alternatives">
               <summary>下载遇到问题</summary>

@@ -310,7 +310,15 @@
       if (!paused) console.warn('Greytide formal download:', error.message);
       status.textContent = paused
         ? '已暂停。继续时会复用已校验的分段。'
-        : '下载中断。可点击「继续分段下载」，或使用上方的 ZIP 直链。';
+        : '下载中断。可点击「继续分段下载」，或改用上方的百度网盘。';
+      const cloud = document.getElementById('formal-baidu-download');
+      if (!paused && cloud) {
+        const link = cloud.cloneNode(false);
+        link.removeAttribute('id');
+        link.textContent = '百度网盘下载正式版 · f66t ↗';
+        status.textContent = '下载中断。可继续分段下载，或从网盘重新下载：';
+        status.append(link);
+      }
       button.textContent = '继续分段下载';
     } finally {
       active = undefined;
