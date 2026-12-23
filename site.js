@@ -3,8 +3,31 @@ const trailerCover = document.getElementById("trailer-cover");
 const trailerStart = document.getElementById("trailer-start");
 const trailerBack = document.getElementById("trailer-back");
 const trailerMessage = document.getElementById("trailer-message");
+let bufferTimer;
+
+function clearBufferMessage() {
+  clearTimeout(bufferTimer);
+  trailerMessage.textContent = "";
+}
+
+function watchBuffer() {
+  clearTimeout(bufferTimer);
+  if (trailer.hidden || trailer.paused) return;
+  bufferTimer = setTimeout(() => {
+    if (!trailer.hidden && !trailer.paused && trailer.readyState < 3) {
+      trailerMessage.textContent = "宣传片仍在缓冲。可以直接打开视频，也可以先下载正式版或进入网页试玩。";
+    }
+  }, 8000);
+}
+
+trailer.addEventListener("waiting", watchBuffer);
+trailer.addEventListener("playing", clearBufferMessage);
+trailer.addEventListener("pause", () => {
+  if (!trailer.hidden) clearBufferMessage();
+});
 
 function showTrailerCover() {
+  clearBufferMessage();
   trailer.pause();
   trailer.hidden = true;
   trailerBack.hidden = true;
@@ -15,7 +38,7 @@ function showTrailerCover() {
 function showTrailerError() {
   if (trailer.hidden) return;
   showTrailerCover();
-  trailerMessage.textContent = "暂时无法播放。可以重试，或选择「直接打开视频」。";
+  trailerMessage.textContent = "暂时无法播放。可重试或直接打开视频，游戏也可通过上方的百度网盘下载。";
 }
 
 trailerStart.addEventListener("click", async event => {
@@ -29,7 +52,9 @@ trailerStart.addEventListener("click", async event => {
   if (trailer.ended) trailer.currentTime = 0;
   trailer.focus({ preventScroll: true });
   try {
-    await trailer.play();
+    const started = trailer.play();
+    watchBuffer();
+    await started;
   } catch (error) {
     if (error.name !== "AbortError") showTrailerError();
   }

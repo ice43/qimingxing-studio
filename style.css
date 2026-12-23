@@ -126,7 +126,7 @@ h1, h2 { font-family: var(--serif); font-weight: 700; }
 .cinema { background: #0b1018; }
 .cinema-stage {
   position: relative;
-  block-size: clamp(440px, min(49vw, 72svh), 760px);
+  block-size: clamp(390px, min(49vw, 67svh), 760px);
   overflow: hidden;
   background: #080b10;
 }
@@ -218,6 +218,32 @@ h1, h2 { font-family: var(--serif); font-weight: 700; }
 }
 .cinema-stage video { width: 100%; height: 100%; object-fit: contain; background: #050608; }
 .cinema-stage video:focus-visible { outline-offset: -3px; }
+.game-access { background: linear-gradient(105deg, #1c2532, #141924); border-top: 1px solid #bc975b77; }
+.access-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding-block: 18px;
+}
+.access-inner h2 { color: #ffebce; font-size: clamp(1.16rem, 2vw, 1.5rem); }
+.access-inner p { color: #d2c9c3; font-size: .86rem; }
+.access-inner h2 + p { margin-top: 5px; }
+.access-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.access-actions .button { gap: 9px; min-height: 46px; }
+.access-tip { grid-column: 1 / -1; }
+.access-tip a, .access-tip b { color: var(--gold); text-underline-offset: 4px; }
+.access-tip a { margin-left: .5em; white-space: nowrap; }
+.download-alternatives { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 940px) {
+  .access-inner { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .access-actions .button { flex: 1 0 auto; }
+}
+@media (max-width: 620px) {
+  .access-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .access-actions .button { padding: 7px 4px; font-size: .82rem; gap: 4px; }
+  .access-actions .button-gold { grid-column: 1 / -1; font-size: .95rem; }
+}
 .cinema-caption { border-block: 1px solid #ebd5ba26; background: #131821; }
 .cinema-caption-inner { display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .cinema-caption-inner p { display: flex; align-items: center; gap: 12px; color: #c4b6a4; font-size: .8rem; }

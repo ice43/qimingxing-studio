@@ -75,12 +75,35 @@ button:disabled { cursor: default; opacity: .55; }
               linear-gradient(0deg, #101016 0%, transparent 42%);
   z-index: -1;
 }
-.hero-copy { padding-block: 48px; }
+.hero-copy { padding-block: 36px; }
 .eyebrow { color: var(--gold); font-weight: 700; letter-spacing: .14em; }
 .hero h1 { margin: 4px 0 10px; font-size: clamp(48px, 6.4vw, 91px); line-height: 1.12; }
 .hero-copy > p:not(.eyebrow) { color: var(--muted); }
 .hero button { margin-top: 24px; min-width: 158px; }
 .hero button span { margin-left: .65em; }
+.hero-copy .trial-size { margin-top: 12px; font-size: .88rem; color: #f1e5d8; }
+.edition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.edition h2 { font-size: 1.17rem; color: #ffe5b8; }
+.edition p { margin-top: 4px; font-size: .86rem; color: var(--muted); }
+.edition-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edition-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #b38d60; border-radius: 4px; min-height: 44px;
+  padding: 6px 14px; font-size: .9rem; color: var(--gold); text-decoration: none;
+}
+.edition-links a:first-child { background: var(--gold); color: #211813; font-weight: 700; }
+.edition-links a:last-child { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.edition-links a:hover { background: #ffdeb0; color: #211813; }
+.game-column .edition { width: 100%; }
+.loader-notice { font-size: .9rem; color: var(--gold); }
 .chapters { padding-block: clamp(24px, 4vw, 44px) 38px; }
 .chapter-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
 .chapter-heading p { color: var(--muted); font-size: .9rem; }
@@ -130,12 +153,13 @@ canvas:focus { outline-offset: -3px; }
 .subtitle-bar button { white-space: nowrap; }
 .subtitle-bar p { color: var(--foreground); line-height: 1.45; overflow-wrap: anywhere; }
 .loading {
+  overflow: auto;
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 12px;
   padding: 16px;
   text-align: center;
@@ -181,6 +205,13 @@ progress { width: min(330px, 72%); accent-color: var(--gold); }
 }
 @media (max-width: 640px) {
   .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edition-links { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edition-links a { padding-inline: 3px; font-size: .84rem; }
+  .edition-links a:last-child { grid-column: 1 / -1; min-height: 36px; }
+  .loading { padding: 8px; gap: 6px; font-size: .86rem; }
+}
+@media (max-height: 530px) {
+  .player .viewport:has(.loading:not([hidden])) { min-height: 175px; }
 }
 @media (max-width: 500px) {
   .wrap { width: calc(100% - 28px); }
@@ -214,9 +245,22 @@ progress { width: min(330px, 72%); accent-color: var(--gold); }
           <p class="eyebrow">灰潮远征军</p>
           <h1 id="title">网页试玩</h1>
           <p>看准先攻顺序，用元素联动与破盾打开战局。</p>
-          <button class="primary" type="button" data-chapter="1" disabled>快速开战 <span aria-hidden="true">→</span></button>
+          <button class="primary" type="button" data-chapter="1" disabled>从序章一开始 <span aria-hidden="true">→</span></button>
+          <p class="trial-size">下方可直接选关。首次加载约 480 MB，建议使用电脑浏览器。</p>
+          <noscript><p>网页试玩需要 JavaScript。你也可以直接下载下方的 Windows 正式版。</p></noscript>
         </div>
       </section>
+      <aside class="wrap edition" id="full-version" aria-labelledby="edition-title">
+        <div>
+          <h2 id="edition-title">Windows 正式版 · 完整九关</h2>
+          <p>64 位 · ZIP 约 664 MB。解压后运行「启明星-灰潮远征军.exe」。</p>
+        </div>
+        <div class="edition-links">
+          <a href="https://ice43.github.io/greytide-downloads/Greytide-Full-Windows-x64.zip" download>下载正式版 ZIP ↓</a>
+          <a href="https://pan.baidu.com/s/10hQ0WVx37UEAsKHYAJt9TA?pwd=f66t" target="_blank" rel="noopener">百度网盘 · 提取码 f66t</a>
+          <a href="../#formal-download" target="_blank" rel="noopener">分段续传与启动说明 ↗</a>
+        </div>
+      </aside>
       <section class="wrap chapters" aria-labelledby="chapter-picker">
         <div class="chapter-heading">
           <h2 id="chapter-picker">选择关卡</h2>
@@ -264,13 +308,14 @@ progress { width: min(330px, 72%); accent-color: var(--gold); }
             </span>
           </button>
         </div>
-        <p class="availability">第 6、8 关可选择手动指挥或 AI 辅助。首次试玩需下载约 480 MB，浏览器空间充足时可断点续传。</p>
+        <p class="availability">第 6、8 关可选择手动指挥或 AI 代理指挥，战斗中可随时接回。试玩提供解说字幕。浏览器允许缓存时，重试会复用已校验的分段。</p>
       </section>
       <dialog id="mode-selection" aria-labelledby="mode-selection-title">
         <form method="dialog">
           <h3 id="mode-selection-title">选择指挥方式</h3>
           <p>手动指挥由你操作部队。AI 辅助启用代理指挥，战斗中可以随时接回。第 6 关的援军决策由你完成。</p>
           <div class="confirmation-actions">
+            <button type="submit" value="cancel">返回选关</button>
             <button type="submit" value="manual" autofocus>手动指挥</button>
             <button type="submit" value="assist" class="primary">AI 辅助</button>
           </div>
@@ -291,9 +336,10 @@ progress { width: min(330px, 72%); accent-color: var(--gold); }
               <p id="loading-text">正在启动游戏</p>
               <progress id="loading-progress" value="0" max="100" aria-label="下载进度"></progress>
               <button type="button" class="primary" id="retry" hidden>重新载入</button>
-              <a class="load-download" href="../#formal-download" hidden>前往正式版下载</a>
+              <a class="load-download" href="#full-version" hidden>查看下方下载方式 ↓</a>
             </div>
           </div>
+          <p id="loader-notice" class="loader-notice" role="status" hidden></p>
           <div class="subtitle-bar" id="subtitle-bar" hidden>
             <button type="button" id="subtitle-toggle" aria-controls="subtitle" aria-pressed="true">解说字幕</button>
             <p id="subtitle" aria-live="polite"></p>
@@ -332,6 +378,8 @@ function createUnityInstance(t,n,l){function c(e,t){if(!c.aborted&&n.showBanner)
 const trialResourceKeys = ["frameworkUrl", "codeUrl", "dataUrl"];
 const trialPartLimit = 8 * 1024 * 1024;
 const trialConnections = 6;
+// Failed origins stay available as fallbacks, but do not delay the next 8 MB part.
+const connectionCooldown = new Map();
 
 function verifyTrialDistribution(config, distribution) {
   if (distribution.version !== config.productVersion ||
@@ -404,7 +452,6 @@ async function readTrialChunk(url, range, length, signal, progress) {
     const bytes = new Uint8Array(length);
     let received = 0;
     reader = response.body.getReader();
-    const attemptDeadline = performance.now() + 180000;
     arm(22000);
     for (;;) {
       const { done, value } = await reader.read();
@@ -413,9 +460,8 @@ async function readTrialChunk(url, range, length, signal, progress) {
       bytes.set(value, received);
       received += value.byteLength;
       progress(received);
-      const remaining = attemptDeadline - performance.now();
-      if (remaining <= 0) throw new Error("Game download segment timed out.");
-      arm(Math.min(22000, remaining));
+      // A slow but active transfer should not discard a nearly complete segment.
+      if (value.byteLength) arm(22000);
     }
     if (received !== length) throw new Error("Game download segment was incomplete.");
     return bytes;
@@ -426,7 +472,7 @@ async function readTrialChunk(url, range, length, signal, progress) {
   }
 }
 
-async function loadTrialChunk(file, part, index, cache, signal, progress) {
+async function loadTrialChunk(file, part, cache, signal, progress) {
   const key = new URL("verified/" + part.sha256, location.href);
   let cached;
   try {
@@ -445,11 +491,14 @@ async function loadTrialChunk(file, part, index, cache, signal, progress) {
     expected: "bytes " + part.offset + "-" + indexOfLastByte + "/" + file.bytes,
   };
   const sources = file.sources;
-  const attempts = sources.map((_, i) => ({
-    url: new URL(part.name, sources[(index + i) % sources.length]),
+  const attempts = sources.map(source => ({
+    url: new URL(part.name, source),
     range: null,
   }));
   attempts.push({ url: file.url, range });
+  const now = Date.now();
+  const cooldown = attempt => Math.max(0, (connectionCooldown.get(attempt.url.origin) || 0) - now);
+  attempts.sort((a, b) => cooldown(a) - cooldown(b));
   let failure;
   for (const attempt of [...attempts, ...attempts]) {
     signal.throwIfAborted();
@@ -457,6 +506,7 @@ async function loadTrialChunk(file, part, index, cache, signal, progress) {
     try {
       const bytes = await readTrialChunk(attempt.url, attempt.range, part.bytes, signal, progress);
       if (await trialChunkDigest(bytes) !== part.sha256) throw new Error("Game download segment failed SHA-256.");
+      connectionCooldown.delete(attempt.url.origin);
       const blob = new Blob([bytes], { type: "application/octet-stream" });
       try {
         await cache?.put(key, new Response(blob));
@@ -465,6 +515,9 @@ async function loadTrialChunk(file, part, index, cache, signal, progress) {
       }
       return blob;
     } catch (error) {
+      signal.throwIfAborted();
+      connectionCooldown.set(attempt.url.origin, Date.now() + 90000);
+      showTransferNotice("部分资源已切换下载线路。若等待过久，也可以改用下方的正式版。");
       failure = error;
     }
   }
@@ -492,7 +545,7 @@ async function downloadTrialRuntime(config, distribution, options) {
       const item = queue[cursor++];
       try {
         item.file.results[item.index] = await loadTrialChunk(
-          item.file, item.part, item.index, cache, signal, received => {
+          item.file, item.part, cache, signal, received => {
             loaded += received - item.received;
             item.received = received;
             report();
@@ -549,6 +602,15 @@ const loadingText = document.querySelector("#loading-text");
 const progress = document.querySelector("#loading-progress");
 const retry = document.querySelector("#retry");
 const loadDownload = document.querySelector(".load-download");
+const edition = document.querySelector("#full-version");
+const chapterPicker = document.querySelector(".chapters");
+const transferNotice = document.querySelector("#loader-notice");
+let noticeTimeout;
+function showTransferNotice(text) {
+  clearTimeout(noticeTimeout);
+  transferNotice.textContent = text;
+  transferNotice.hidden = !text;
+}
 const runtimeConfiguration = document.querySelector("#runtime-configuration");
 const choose = document.querySelector("#choose");
 const fullscreen = document.querySelector("#fullscreen");
@@ -632,6 +694,9 @@ function showLoadActions(value) {
 
 function showSelection() {
   clearTimeout(readyTimeout);
+  showTransferNotice("");
+  chapterPicker.before(edition);
+  edition.hidden = false;
   if (confirmation.open) confirmation.close("cancel");
   desiredChapter = sentChapter = playableChapter = 0;
   startWithAssist = false;
@@ -655,13 +720,14 @@ function showSelection() {
 function showLoadFailure() {
   clearTimeout(readyTimeout);
   if (!desiredChapter || returning || playableChapter) return;
+  showTransferNotice("重新载入可再次尝试。若网络连接不稳定，请使用百度网盘，提取码 f66t。");
   loading.hidden = false;
   progress.hidden = true;
   setCanvasAccessible(false);
   if (startupPhase === "loader") {
     loadingText.textContent = "游戏启动文件连接超时。请重新载入。";
   } else if (startupPhase === "resources") {
-    loadingText.textContent = "资源下载中断。已验证的分段会在重新载入时继续使用。";
+    loadingText.textContent = "资源下载中断。重试时会优先使用已缓存的分段。";
   } else {
     loadingText.textContent = "战场启动失败。请重新载入，或下载正式版。";
   }
@@ -709,6 +775,8 @@ window.greytidePublish = (kind, value) => {
   if (!desiredChapter || returning) return;
   if (kind === "playable" && Number(value) === sentChapter) {
     clearTimeout(readyTimeout);
+    showTransferNotice("");
+    edition.hidden = true;
     playableChapter = Number(value);
     fullscreen.disabled = !player.requestFullscreen || !document.fullscreenEnabled;
     loading.hidden = true;
@@ -855,6 +923,14 @@ function updateDownloadProgress() {
 }
 
 function startOrResume() {
+  showTransferNotice("");
+  transferNotice.after(edition);
+  edition.hidden = false;
+  noticeTimeout = setTimeout(() => {
+    if (desiredChapter && !playableChapter && !returning && !loading.hidden) {
+      showTransferNotice("首次加载约 480 MB。若等待过久，可返回选关停止下载，或改用下方的 Windows 正式版。");
+    }
+  }, 15000);
   loading.hidden = false;
   progress.hidden = false;
   progress.removeAttribute("value");
