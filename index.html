@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《灰潮远征军》是启明星制作的单人奇幻战棋。观看《向神而行》实机宣传片，下载 Windows 正式版或序章试玩，查看九关实机攻略。">
+  <meta name="description" content="观看《龙渊潭·玉玲镇》开发中 Demo 的敖枢战实机，体验单人战棋《灰潮远征军》，下载 Windows 版或查看九关攻略。">
   <meta name="theme-color" content="#10121b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="启明星">
-  <meta property="og:title" content="灰潮远征军 · 启明星">
-  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》。观看实机宣传片《向神而行》，下载完整战役或序章试玩。">
+  <meta property="og:title" content="启明星 · 龙渊潭·玉玲镇与灰潮远征军">
+  <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》已开放试玩。新作《龙渊潭·玉玲镇》正在开发，现可观看实机演示。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
-  <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/assets/social-cover.jpg">
+  <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/yuling/cover.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:" && location.pathname.startsWith("/qimingxing-studio/")) {
@@ -22,7 +22,9 @@
   <script src="site.js?v=12" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=3" defer></script>
-  <title>灰潮远征军 · 启明星</title>
+  <link rel="stylesheet" href="yuling/scene.css?v=1">
+  <script src="yuling/scene.js?v=1" defer></script>
+  <title>启明星 | 龙渊潭·玉玲镇 · 灰潮远征军</title>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -33,23 +35,64 @@
         <span>启明星</span>
       </a>
       <nav aria-label="主导航">
-        <a class="nav-film" href="#footage">宣传片</a>
+        <a class="nav-yu" href="yuling/">玉玲镇</a>
+        <a class="nav-film" href="#footage">灰潮远征军</a>
         <a href="#games">玩法</a>
         <a class="nav-campaign" href="#campaign">攻略</a>
         <a class="nav-recordings" href="#recordings">实机</a>
         <a class="nav-about" href="#creator">关于</a>
       </nav>
-      <a class="header-trial" href="#play">下载游戏 <span aria-hidden="true">↓</span></a>
+      <a class="header-trial" href="#play">灰潮下载 <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
   <main id="main">
+    <section class="yu-hero" aria-labelledby="yu-name" id="yuling">
+      <div class="yu-stage">
+        <div class="yu-cover">
+          <picture class="yu-art">
+            <source media="(max-width:690px)" srcset="yuling/hero-s.webp">
+            <img src="yuling/hero.webp" width="1920" height="1098" alt="云梦瑶横剑格挡敖枢倒悬的镇水塔" fetchpriority="high">
+          </picture>
+          <div class="shell yu-inner">
+            <div class="yu-copy">
+              <p class="yu-kicker"><span>武侠动作游戏</span><span>Demo 开发中</span></p>
+              <h2 id="yu-name"><img src="yuling/title.webp" width="1230" height="411" alt="龙渊潭·玉玲镇"></h2>
+              <p class="yu-sub">敖枢将镇水塔倒悬在天衡台上空。<br>塔尖落下的那一刻，云梦瑶横剑接招。</p>
+              <div class="yu-actions">
+                <a class="yu-start" href="yuling/aoshu-demo.mp4" data-when="0" aria-controls="yu-movie"><i aria-hidden="true"></i>播放实机<span>02:20</span></a>
+                <a class="yu-extra" href="yuling/#journey">探索玩法 <span aria-hidden="true">↘</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <video id="yu-movie" src="yuling/aoshu-demo.mp4" poster="yuling/arena.webp" width="1920" height="1098" aria-label="《龙渊潭·玉玲镇》开发中 Demo，最高难度敖枢挑战实机" controls playsinline webkit-playsinline preload="none" tabindex="0" hidden>
+          <track kind="captions" label="中文 · 战斗解说" srclang="zh-CN" src="yuling/battle.vtt">
+          <a href="yuling/aoshu-demo.mp4">打开敖枢战实机录像</a>
+        </video>
+      </div>
+      <div class="yu-index">
+        <div class="shell yu-rail">
+          <div class="yu-label"><strong>敖枢挑战</strong><span>最高难度 · 启明星的荣耀</span></div>
+          <nav aria-label="敖枢战视频看点">
+              <a href="yuling/aoshu-demo.mp4#t=10" data-when="10" aria-controls="yu-movie"><time datetime="PT10S">00:10</time>天衡台交锋</a>
+              <a href="yuling/aoshu-demo.mp4#t=52" data-when="52" aria-controls="yu-movie"><time datetime="PT52S">00:52</time>沉楼镇渊</a>
+              <a href="yuling/aoshu-demo.mp4#t=57" data-when="57" aria-controls="yu-movie"><time datetime="PT57S">00:57</time>格挡坠塔</a>
+              <a href="yuling/aoshu-demo.mp4#t=65" data-when="65" aria-controls="yu-movie"><time datetime="PT65S">01:05</time>一剑开天</a>
+              <a href="yuling/aoshu-demo.mp4#t=76" data-when="76" aria-controls="yu-movie"><time datetime="PT76S">01:16</time>破防追击</a>
+          </nav>
+          <button class="yu-back" type="button" hidden>返回封面</button>
+        </div>
+        <div class="shell yu-status" role="status"></div>
+      </div>
+    </section>
+
     <section class="cinema" id="footage" aria-labelledby="game-title">
       <div class="cinema-stage">
         <div class="cinema-cover" id="trailer-cover">
           <picture class="cinema-art">
             <source media="(max-width: 620px)" srcset="assets/studio-hero-mobile.webp">
-            <img src="assets/studio-hero.webp" width="2200" height="1238" fetchpriority="high" alt="">
+            <img src="assets/studio-hero.webp" width="2200" height="1238" alt="">
           </picture>
           <div class="shell cinema-inner">
             <div class="cinema-copy">

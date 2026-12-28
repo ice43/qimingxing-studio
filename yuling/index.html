@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>龙渊潭·玉玲镇 | 敖枢战实机与玩法 · 启明星</title>
+  <meta name="description" content="《龙渊潭·玉玲镇》是一款正在开发的武侠动作游戏。观看云梦瑶挑战敖枢的实机录像，了解潜行搜证、屋顶追击和飞剑战斗。">
+  <meta name="theme-color" content="#081820">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="启明星">
+  <meta property="og:title" content="龙渊潭·玉玲镇 | 开发中 Demo">
+  <meta property="og:description" content="《龙渊潭·玉玲镇》是一款正在开发的武侠动作游戏。观看云梦瑶挑战敖枢的实机录像，了解潜行搜证、屋顶追击和飞剑战斗。">
+  <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/yuling/">
+  <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/yuling/cover.jpg">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../style.css?v=18">
+  <link rel="stylesheet" href="scene.css?v=1">
+  <script src="scene.js?v=1" defer></script>
+</head>
+<body class="yu-page">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar" id="top">
+    <div class="shell yu-bar">
+      <a class="brand" href="../" aria-label="启明星首页"><span class="star" aria-hidden="true"></span><span>启明星</span></a>
+      <nav aria-label="玉玲镇导航"><a href="#yuling">实机演示</a><a href="#journey">檐上追影</a><a href="#sword">天云渡</a><a href="#counter">听澜</a></nav>
+      <a class="yu-greytide" href="../#footage">灰潮远征军 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="yu-hero" aria-labelledby="yu-name" id="yuling">
+      <div class="yu-stage">
+        <div class="yu-cover">
+          <picture class="yu-art">
+            <source media="(max-width:690px)" srcset="hero-s.webp">
+            <img src="hero.webp" width="1920" height="1098" alt="云梦瑶横剑格挡敖枢倒悬的镇水塔" fetchpriority="high">
+          </picture>
+          <div class="shell yu-inner">
+            <div class="yu-copy">
+              <p class="yu-kicker"><span>武侠动作游戏</span><span>Demo 开发中</span></p>
+              <h1 id="yu-name"><img src="title.webp" width="1230" height="411" alt="龙渊潭·玉玲镇"></h1>
+              <p class="yu-sub">敖枢将镇水塔倒悬在天衡台上空。<br>塔尖落下的那一刻，云梦瑶横剑接招。</p>
+              <div class="yu-actions">
+                <a class="yu-start" href="aoshu-demo.mp4" data-when="0" aria-controls="yu-movie"><i aria-hidden="true"></i>播放实机<span>02:20</span></a>
+                <a class="yu-extra" href="#journey">探索玩法 <span aria-hidden="true">↘</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <video id="yu-movie" src="aoshu-demo.mp4" poster="arena.webp" width="1920" height="1098" aria-label="《龙渊潭·玉玲镇》开发中 Demo，最高难度敖枢挑战实机" controls playsinline webkit-playsinline preload="none" tabindex="0" hidden>
+          <track kind="captions" label="中文 · 战斗解说" srclang="zh-CN" src="battle.vtt">
+          <a href="aoshu-demo.mp4">打开敖枢战实机录像</a>
+        </video>
+      </div>
+      <div class="yu-index">
+        <div class="shell yu-rail">
+          <div class="yu-label"><strong>敖枢挑战</strong><span>最高难度 · 启明星的荣耀</span></div>
+          <nav aria-label="敖枢战视频看点">
+              <a href="aoshu-demo.mp4#t=10" data-when="10" aria-controls="yu-movie"><time datetime="PT10S">00:10</time>天衡台交锋</a>
+              <a href="aoshu-demo.mp4#t=52" data-when="52" aria-controls="yu-movie"><time datetime="PT52S">00:52</time>沉楼镇渊</a>
+              <a href="aoshu-demo.mp4#t=57" data-when="57" aria-controls="yu-movie"><time datetime="PT57S">00:57</time>格挡坠塔</a>
+              <a href="aoshu-demo.mp4#t=65" data-when="65" aria-controls="yu-movie"><time datetime="PT65S">01:05</time>一剑开天</a>
+              <a href="aoshu-demo.mp4#t=76" data-when="76" aria-controls="yu-movie"><time datetime="PT76S">01:16</time>破防追击</a>
+          </nav>
+          <button class="yu-back" type="button" hidden>返回封面</button>
+        </div>
+        <div class="shell yu-status" role="status"></div>
+      </div>
+    </section>
+    <div class="yu-note shell">
+      <p>玩家在最高难度「启明星的荣耀」下挑战玄甲镇守敖枢。点击时间点，就能回看对应的交锋。<br>《龙渊潭·玉玲镇》仍在开发中，以下画面均取自当前游戏 Demo。</p>
+      <a href="aoshu-demo.mp4">单独打开视频 <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="yu-chapter" id="journey" aria-labelledby="journey-name">
+      <div class="shell">
+        <div class="yu-info">
+          <p class="yu-loc"><span>一</span>听雨巷</p>
+          <h2 id="journey-name">谁在替她说话？</h2>
+          <p>双穗捂住了嘴，街边的灯笼却还在喊「发水了」。云梦瑶低头一看，双穗正用指尖在干燥的石阶上写一个「灯」字。</p>
+        </div>
+        <div class="yu-gallery" data-gallery>
+          <div class="yu-slides" aria-live="polite" aria-atomic="true">
+            <figure data-frame="whisper">
+              <a class="yu-enlarge" href="pictures/whisper.webp" aria-label="放大实机截图，灯下听声">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/whisper-s.webp" srcset="pictures/whisper-s.webp 832w, pictures/whisper.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 灯下听声">
+              </a>
+              <figcaption><span>01 / 07</span><strong>灯下听声</strong><p>云梦瑶躲在晾绸后面，听见两声一模一样的洪警。按住 Ctrl 放轻脚步，靠近灯架后按 E 窃听，再沿着反接的铜丝去找回令匣。</p></figcaption>
+            </figure>
+            <figure data-frame="market">
+              <a class="yu-enlarge" href="pictures/market.webp" aria-label="放大实机截图，铜齿失窃">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/market-s.webp" srcset="pictures/market-s.webp 832w, pictures/market.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 铜齿失窃">
+              </a>
+              <figcaption><span>02 / 07</span><strong>铜齿失窃</strong><p>半张巡签把云梦瑶引到了西岸灯市。她刚和阿绫对上原令，铜齿底下的传音簧便惊动了机关枭。它叼起铜齿，直奔听雨巷。</p></figcaption>
+            </figure>
+            <figure data-frame="slide">
+              <a class="yu-enlarge" href="pictures/slide.webp" aria-label="放大实机截图，贴地过檐">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/slide-s.webp" srcset="pictures/slide-s.webp 832w, pictures/slide.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 贴地过檐">
+              </a>
+              <figcaption><span>03 / 07</span><strong>贴地过檐</strong><p>机关枭掀倒了临街的屋檐。等横梁压下来，按下 Shift 滑进檐下的空隙，云梦瑶就能从另一侧穿出去。</p></figcaption>
+            </figure>
+            <figure data-frame="guard">
+              <a class="yu-enlarge" href="pictures/guard.webp" aria-label="放大实机截图，街口接刀">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/guard-s.webp" srcset="pictures/guard-s.webp 832w, pictures/guard.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 街口接刀">
+              </a>
+              <figcaption><span>04 / 07</span><strong>街口接刀</strong><p>刀卫在巷口拦住了去路。玩家可以在蓝光刀锋逼近时弹开这一击，趁刀卫站立不稳时反击。追击途中，角色沿用主地图的生命值和技能。</p></figcaption>
+            </figure>
+            <figure data-frame="leap">
+              <a class="yu-enlarge" href="pictures/leap.webp" aria-label="放大实机截图，跃上青瓦">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/leap-s.webp" srcset="pictures/leap-s.webp 832w, pictures/leap.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 跃上青瓦">
+              </a>
+              <figcaption><span>05 / 07</span><strong>跃上青瓦</strong><p>瓦砾堵住了去路。云梦瑶跑到低檐边时，玩家可以按空格让她跃上相邻的屋顶。阿绫点亮的手摇灯不受敖枢控制，顺着灯火就能找到近路。</p></figcaption>
+            </figure>
+            <figure data-frame="roof">
+              <a class="yu-enlarge" href="pictures/roof.webp" aria-label="放大实机截图，飞檐逐枭">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/roof-s.webp" srcset="pictures/roof-s.webp 832w, pictures/roof.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 飞檐逐枭">
+              </a>
+              <figcaption><span>06 / 07</span><strong>飞檐逐枭</strong><p>机关枭从一排瓦脊上掠过，云梦瑶紧随其后。玩家自己选择落脚点，也可以从檐边跃回街上，沿着灯市继续追。</p></figcaption>
+            </figure>
+            <figure data-frame="ride">
+              <a class="yu-enlarge" href="pictures/ride.webp" aria-label="放大实机截图，御剑断街">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/ride-s.webp" srcset="pictures/ride-s.webp 832w, pictures/ride.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听雨巷 · 御剑断街">
+              </a>
+              <figcaption><span>07 / 07</span><strong>御剑断街</strong><p>机关枭炸断了前路。装备飞剑后，按 C 越过缺口，在对岸屋脊上方按 G 落下。若行装里没有飞剑，先按 B 调整配装。</p></figcaption>
+            </figure>
+          </div>
+          <div class="yu-picks" aria-label="选择实机画面" hidden>
+            <button type="button" title="灯下听声" aria-label="灯下听声"><img src="pictures/whisper-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="铜齿失窃" aria-label="铜齿失窃"><img src="pictures/market-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="贴地过檐" aria-label="贴地过檐"><img src="pictures/slide-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="街口接刀" aria-label="街口接刀"><img src="pictures/guard-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="跃上青瓦" aria-label="跃上青瓦"><img src="pictures/leap-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="飞檐逐枭" aria-label="飞檐逐枭"><img src="pictures/roof-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="御剑断街" aria-label="御剑断街"><img src="pictures/ride-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="yu-chapter" id="sword" aria-labelledby="sword-name">
+      <div class="shell">
+        <div class="yu-info">
+          <p class="yu-loc"><span>二</span>天云渡</p>
+          <h2 id="sword-name">第二剑何时落？</h2>
+          <p>第一次按下 Q，云梦瑶会展开剑域。玩家可以先绕到敌人侧面，等几名对手聚到一起、蓄力完成后，再按 Q 让巨剑落下。</p>
+        </div>
+        <div class="yu-gallery" data-gallery>
+          <div class="yu-slides" aria-live="polite" aria-atomic="true">
+            <figure data-frame="field">
+              <a class="yu-enlarge" href="pictures/field.webp" aria-label="放大实机截图，第一式 · 天云渡">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/field-s.webp" srcset="pictures/field-s.webp 832w, pictures/field.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="天云渡 · 第一式 · 天云渡">
+              </a>
+              <figcaption><span>01 / 05</span><strong>第一式 · 天云渡</strong><p>当能量攒到 100 点时，持飞剑的云梦瑶可以展开剑域。第一式不会直接造成伤害。</p></figcaption>
+            </figure>
+            <figure data-frame="mist">
+              <a class="yu-enlarge" href="pictures/mist.webp" aria-label="放大实机截图，踏空寻位">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/mist-s.webp" srcset="pictures/mist-s.webp 832w, pictures/mist.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="天云渡 · 踏空寻位">
+              </a>
+              <figcaption><span>02 / 05</span><strong>踏空寻位</strong><p>剑域展开后，云梦瑶可以凌空调整位置。飞行和空中招式消耗的能量都会计入第二式的蓄力。</p></figcaption>
+            </figure>
+            <figure data-frame="brush">
+              <a class="yu-enlarge" href="pictures/brush.webp" aria-label="放大实机截图，挥毫泼墨">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/brush-s.webp" srcset="pictures/brush-s.webp 832w, pictures/brush.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="天云渡 · 挥毫泼墨">
+              </a>
+              <figcaption><span>03 / 05</span><strong>挥毫泼墨</strong><p>在剑域内按 C，云梦瑶会挥出一道墨痕。墨痕最多能贯穿三名敌人，碰到墙就会停下。把敌人引到同一条线上，再出手。</p></figcaption>
+            </figure>
+            <figure data-frame="sky">
+              <a class="yu-enlarge" href="pictures/sky.webp" aria-label="放大实机截图，第二式 · 星河坠">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/sky-s.webp" srcset="pictures/sky-s.webp 832w, pictures/sky.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="天云渡 · 第二式 · 星河坠">
+              </a>
+              <figcaption><span>04 / 05</span><strong>第二式 · 星河坠</strong><p>飞行和空中招式累计消耗 40 点能量后，玩家可以再次按 Q，选定巨剑的落点。中途落地或切换副武器，已经攒下的蓄力仍会保留。</p></figcaption>
+            </figure>
+            <figure data-frame="splash">
+              <a class="yu-enlarge" href="pictures/splash.webp" aria-label="放大实机截图，剑落生潮">
+                <img width="1920" height="1080" loading="lazy" decoding="async" src="pictures/splash-s.webp" srcset="pictures/splash-s.webp 832w, pictures/splash.webp 1920w" sizes="(max-width: 930px) 92vw, 68vw" alt="天云渡 · 剑落生潮">
+              </a>
+              <figcaption><span>05 / 05</span><strong>剑落生潮</strong><p>巨剑砸下后，余震会扫过落点周围 8 米的范围。同一个敌人只会受到一次余震伤害。</p></figcaption>
+            </figure>
+          </div>
+          <div class="yu-picks" aria-label="选择实机画面" hidden>
+            <button type="button" title="第一式 · 天云渡" aria-label="第一式 · 天云渡"><img src="pictures/field-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="踏空寻位" aria-label="踏空寻位"><img src="pictures/mist-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="挥毫泼墨" aria-label="挥毫泼墨"><img src="pictures/brush-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="第二式 · 星河坠" aria-label="第二式 · 星河坠"><img src="pictures/sky-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="剑落生潮" aria-label="剑落生潮"><img src="pictures/splash-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="yu-chapter" id="counter" aria-labelledby="counter-name">
+      <div class="shell">
+        <div class="yu-info">
+          <p class="yu-loc"><span>三</span>听澜</p>
+          <h2 id="counter-name">趁他收枪时反击</h2>
+          <p>听澜会抬枪锁定空中的云梦瑶。等他掷出长枪，玩家就可以主动落地，趁他收枪时发起反击。</p>
+        </div>
+        <div class="yu-gallery" data-gallery>
+          <div class="yu-slides" aria-live="polite" aria-atomic="true">
+            <figure data-frame="spear">
+              <a class="yu-enlarge" href="pictures/spear.webp" aria-label="放大实机截图，投枪锁定">
+                <img width="1480" height="832" loading="lazy" decoding="async" src="pictures/spear-s.webp" srcset="pictures/spear-s.webp 832w, pictures/spear.webp 1480w" sizes="(max-width: 930px) 92vw, 68vw" alt="听澜 · 投枪锁定">
+              </a>
+              <figcaption><span>01 / 03</span><strong>投枪锁定</strong><p>红圈亮起时，听澜已经瞄准了云梦瑶。左右平移或按住 Ctrl 降低高度，都不能解除这次锁定。</p></figcaption>
+            </figure>
+            <figure data-frame="land">
+              <a class="yu-enlarge" href="pictures/land.webp" aria-label="放大实机截图，主动落地">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/land-s.webp" srcset="pictures/land-s.webp 832w, pictures/land.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听澜 · 主动落地">
+              </a>
+              <figcaption><span>02 / 03</span><strong>主动落地</strong><p>在长枪命中前按 G 主动落地，长枪就会失去目标。此时靠近听澜，等他抬手收枪。</p></figcaption>
+            </figure>
+            <figure data-frame="break">
+              <a class="yu-enlarge" href="pictures/break.webp" aria-label="放大实机截图，截断收枪">
+                <img width="1280" height="720" loading="lazy" decoding="async" src="pictures/break-s.webp" srcset="pictures/break-s.webp 832w, pictures/break.webp 1280w" sizes="(max-width: 930px) 92vw, 68vw" alt="听澜 · 截断收枪">
+              </a>
+              <figcaption><span>03 / 03</span><strong>截断收枪</strong><p>听澜需要两秒才能收回长枪。趁前 1.5 秒的蓝光还在，玩家可以近身弹刀，也可以用远程武器集中攻击。蓝光一灭，收枪就无法打断了。</p></figcaption>
+            </figure>
+          </div>
+          <div class="yu-picks" aria-label="选择实机画面" hidden>
+            <button type="button" title="投枪锁定" aria-label="投枪锁定"><img src="pictures/spear-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="主动落地" aria-label="主动落地"><img src="pictures/land-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+            <button type="button" title="截断收枪" aria-label="截断收枪"><img src="pictures/break-s.webp" alt="" loading="lazy" width="208" height="117"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="yu-last" aria-labelledby="closing">
+      <img src="lake.webp" loading="lazy" width="1280" height="732" alt="明月下，云梦瑶立于水墨群山之间">
+      <div class="shell"><p>阿绫的密信</p><h2 id="closing">「别从正门进。<br>谁也别告诉。」</h2>
+      <a href="#yuling">回到实机演示 <span aria-hidden="true">↑</span></a></div>
+    </section>
+  </main>
+  <footer class="shell yu-foot"><a href="../">启明星首页</a><span>龙渊潭·玉玲镇　/　游戏 Demo 开发中</span></footer>
+  <dialog class="yu-light" aria-label="实机画面大图">
+    <div><img alt=""></div>
+    <div class="yu-tools"><button type="button" data-prev aria-label="上一张">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="下一张">→</button><button type="button" data-close>关闭</button></div>
+  </dialog>
+</body>
+</html>
