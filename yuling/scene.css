@@ -214,3 +214,5 @@ html:has(.yu-light[open]){overflow:hidden}
  .yu-stage video{max-height:calc(100svh - var(--header))}
 }
 @media(prefers-reduced-motion:reduce){.yu-start,.yu-picks img{transition:none}.yu-start:hover{transform:none}}
+
+#creator .about-grid h2 + p + p{margin-top:12px;max-width:34em}
