@@ -10,7 +10,7 @@
   <meta property="og:title" content="启明星 | 《玉玲镇》与《灰潮远征军》">
   <meta property="og:description" content="启明星的奇幻战棋《灰潮远征军》已开放试玩。新作《玉玲镇》正在开发，现可观看实机演示。">
   <meta property="og:url" content="https://ice43.github.io/qimingxing-studio/">
-  <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/yuling/cover.jpg?v=3">
+  <meta property="og:image" content="https://ice43.github.io/qimingxing-studio/yuling/cover.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="《玉玲镇》宣传插画，云梦瑶月下飞檐追逐夺走铜齿的机关枭">
@@ -25,8 +25,8 @@
   <script src="site.js?v=12" defer></script>
   <script src="windows-download.js?v=4" defer></script>
   <script src="formal-download.js?v=3" defer></script>
-  <link rel="stylesheet" href="yuling/scene.css?v=4">
-  <script src="yuling/scene.js?v=1" defer></script>
+  <link rel="stylesheet" href="yuling/scene.css?v=5">
+  <script src="yuling/scene.js?v=2" defer></script>
   <title>启明星 | 《玉玲镇》与《灰潮远征军》</title>
 </head>
 <body>
@@ -54,9 +54,12 @@
       <div class="yu-stage">
         <div class="yu-cover">
           <picture class="yu-art">
-            <source media="(max-width:690px)" srcset="yuling/hero-s.webp?v=3">
-            <img src="yuling/hero.webp?v=3" width="2240" height="1260" alt="《玉玲镇》宣传插画，云梦瑶从青瓦屋檐跃起，追向抓着铜齿的机关枭。月下的拱桥有一艘船驶过。" fetchpriority="high">
+            <source media="(max-width:690px)" srcset="yuling/hero-s.webp?v=4">
+            <img src="yuling/hero.webp?v=4" width="2240" height="1260" alt="《玉玲镇》宣传插画，云梦瑶从青瓦屋檐跃起，追向抓着铜齿的机关枭。月下的拱桥有一艘船驶过。" fetchpriority="high">
           </picture>
+          <a class="yu-open-art" href="yuling/wallpaper.jpg" aria-haspopup="dialog" aria-controls="yu-artwork" aria-label="查看檐上逐枭原画与壁纸">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22V20H2ZM2 16l6-6 5 5 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.6"/></svg>查看原画
+          </a>
           <div class="shell yu-inner">
             <div class="yu-copy">
               <p class="yu-kicker"><span>武侠动作游戏</span><span>试玩版开发中</span></p>
@@ -1030,5 +1033,19 @@
       <a class="back-to-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <dialog class="yu-sheet" id="yu-artwork" aria-labelledby="yu-sheet-title">
+    <div class="yu-sheet-head">
+      <div><span>玉玲镇 · 宣传原画</span><h2 id="yu-sheet-title">檐上逐枭</h2></div>
+      <button type="button" data-dismiss>关闭</button>
+    </div>
+    <div class="yu-sheet-view"><img alt="《玉玲镇》檐上逐枭"></div>
+    <div class="yu-sheet-foot">
+      <div role="group" aria-label="选择壁纸尺寸">
+        <button type="button" data-art="yuling/wallpaper.jpg" aria-pressed="false">横版</button>
+        <button type="button" data-art="yuling/poster.jpg" aria-pressed="false">竖版</button>
+      </div>
+      <span role="status"></span><a href="yuling/wallpaper.jpg" download>保存壁纸 ↓</a>
+    </div>
+  </dialog>
 </body>
 </html>
