@@ -21,7 +21,6 @@
 .yu-kicker span+span:before{content:"";display:inline-block;margin-right:1em;width:5px;height:5px;transform:translateY(-3px) rotate(45deg);background:currentColor}
 .yu-copy h1,.yu-copy h2{width:min(100%,610px);padding:0;margin:8px 0 10px;border:0}
 .yu-copy h1 img,.yu-copy h2 img{width:100%;height:auto;filter:drop-shadow(0 4px 8px #04151b66)}
-.yu-sub{color:#fff4e1;font-family:var(--yl-serif);font-size:clamp(1rem,1.24vw,1.2rem);line-height:1.85;letter-spacing:.075em}
 .yu-actions{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,36px);margin-top:clamp(22px,2.1vw,36px);text-shadow:none}
 .yu-hero a{text-decoration:none}
 .yu-start,.yu-extra,.yu-back{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;line-height:1.4}
@@ -101,7 +100,6 @@ html:has(.yu-light[open]){overflow:hidden}
 }
 @media(max-width:1030px){
  .yu-copy{width:40%}
- .yu-sub{font-size:.95rem}
  .yu-rail{gap:20px}
  .yu-rail nav{gap:14px}
  .yu-rail nav a:before{display:none}
@@ -128,7 +126,6 @@ html:has(.yu-light[open]){overflow:hidden}
  .yu-copy{width:41%}
  .yu-art img{object-position:59% 51%}
  .yu-inner{width:97%}
- .yu-sub{font-size:.91rem}
  .yu-actions{gap:13px}
  .yu-extra{gap:4px;font-size:.87rem}
  .yu-start{font-size:.91rem;padding:13px 12px}
@@ -158,7 +155,6 @@ html:has(.yu-light[open]){overflow:hidden}
  .yu-actions{gap:24px;margin-top:16px}
  .yu-start{padding:12px 20px;font-size:.97rem}
  .yu-kicker{font-size:.76rem;letter-spacing:.12em}
- .yu-sub{font-size:.94rem;line-height:1.73}
  .yu-label strong{font-size:1.1rem;letter-spacing:.03em}
  .yu-label span{font-size:.74rem}
  .yu-rail nav{display:flex;justify-content:space-between;gap:3px}
